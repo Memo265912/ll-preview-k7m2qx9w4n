@@ -467,5 +467,7 @@ We are an equal opportunity employer.</div>
  ['c_rate','c_hours','c_people','c_extra','c_price'].forEach(function(id){document.getElementById(id).addEventListener('input',upd);});
 })();
 </script>
-</body>
+<!--LLBACK--><script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/(herramienta|guide)\.html(#.*)?$/.test(h))return;
+if(history.length<=1){e.preventDefault();window.close();setTimeout(function(){location.href=a.href;},300);return;}
+if(document.referrer&&/(herramienta|guide)\.html/.test(document.referrer)){e.preventDefault();history.back();}});})();</script><!--/LLBACK--></body>
 </html>
