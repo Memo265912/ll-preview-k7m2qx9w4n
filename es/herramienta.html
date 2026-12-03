@@ -4811,6 +4811,16 @@ b3Action=function(action,arg=''){
 
 
 
+
+
+
+
+
+
+
+
+
+
 <!--LLFIX-START--><script>window.LLFIX_LANG='es';</script><script>/* llfix: ayudas, flujo de decisión, listas sin contradicciones, dominios, cuenta personal, enlaces en pestaña nueva */
 (function(){
 'use strict';
@@ -5044,8 +5054,18 @@ function noJumps(d){
   const p=document.createElement('p');p.className='small llfix-nojump';p.textContent=(ES?'Esto se hace en el paso ':'This is done in step ')+(k+1)+' · '+steps[k].title+'.';
   b.replaceWith(p);});
 }
+
+/* cotizar sin visita: nota en los pasos 13 y 17 */
+function quoteNote(d){
+ const id=(typeof activeStep!=='undefined')?activeStep:null;if(!['quotes','firstquote'].includes(id)||d.querySelector('.llfix-qnote'))return;
+ const body=d.querySelector('.dialogbody');if(!body)return;
+ const n=document.createElement('p');n.className='note llfix-qnote';
+ n.textContent=ES?'Puedes cotizar después de una visita a la casa o solo con lo que el cliente te contó por teléfono o por mensaje (por ejemplo, una casa de 4 habitaciones y 2 baños). Si no viste la casa, dile que vas a confirmar el precio en la primera limpieza o con una visita rápida y que, si la casa es muy distinta a lo que te describió, lo hablarán antes de empezar.'
+ :'You can give an estimate after a visit to the home, or just from what the client told you by phone or by message (for example, a 4-bedroom, 2-bath home). If you didn’t see the home, tell the client you’ll confirm the price at the first cleaning or with a quick walk-through, and that if the home is very different from what they described, you’ll talk about it before you start.';
+ const anchor=body.querySelector('.llfix-pick')||body.querySelector('.v6-demo');if(anchor)anchor.after(n);else body.prepend(n);
+}
 let busy=false;
-function run(){if(busy)return;busy=true;try{const d=dlg();links(document);parts(d);if(d){helpBoxes(d);structureFlow(d);servicesLists(d);svcMulti(d);svcPicker(d);calcFix(d);useMarket(d);noJumps(d);domainAlt(d);bank(d);}}catch(e){console.warn('llfix',e);}finally{busy=false;}}
+function run(){if(busy)return;busy=true;try{const d=dlg();links(document);parts(d);if(d){helpBoxes(d);structureFlow(d);servicesLists(d);svcMulti(d);svcPicker(d);calcFix(d);useMarket(d);noJumps(d);quoteNote(d);domainAlt(d);bank(d);}}catch(e){console.warn('llfix',e);}finally{busy=false;}}
 document.addEventListener('click',e=>{const bo=e.target.closest&&e.target.closest('[data-llfix-bout],[data-llfix-bedit]');if(bo){const d=dlg();if(bo.dataset.llfixBedit){let fm='';try{fm=form('banking').method||'';}catch(x){}window.__llBankEdit={m:fm};run();const s=d.querySelector('#b3-banking-method');s&&s.focus();s&&s.scrollIntoView({block:'center'});return;}const oc=d.querySelector('#b3-banking-outcome');if(oc){oc.value=bo.dataset.llfixBout;oc.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(run,60);}return;}const sp=e.target.closest&&e.target.closest('[data-llfix-svc]');if(sp){try{v6SelectService(sp.dataset.llfixSvc);persist();}catch(x){}openStep(activeStep);return;}if(e.target.closest&&e.target.closest('[data-llfix-svcs]')){svcCreate();return;}const b=e.target.closest&&e.target.closest('[data-llfix-dec]');if(b){const s=dlg()&&dlg().querySelector('#b2_structure_decision');if(s){s.value=b.dataset.llfixDec;s.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(run,60);}return;}
  const st=e.target.closest&&e.target.closest('button');if(st&&/^(Usar tareas de ejemplo|Use example tasks|Use sample tasks)/.test(st.textContent.trim()))window.__llStarter=Date.now();},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='b3-banking-method')window.__llBankEdit=false;},true);
@@ -5054,6 +5074,407 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='b3-banking-me
   ['included','excluded','extras'].filter(k=>k!==t.dataset.key).forEach(k=>{const o=dlg()&&dlg().querySelector(`input[data-wf="service"][data-key="${k}"][data-multi="${t.dataset.multi}"]`);if(o&&o.checked){o.checked=false;o.dispatchEvent(new Event('change',{bubbles:true}));}});}
  setTimeout(run,40);});
 new MutationObserver(()=>{if(!busy)requestAnimationFrame(run);}).observe(document.body,{childList:true,subtree:true});
+run();
+})();
+
+/* llflow: un solo registro por cliente, etapas claras, cotización, precio, panel, navegación (ES/EN) */
+(function(){
+'use strict';
+const L=window.LLFIX_LANG||'es',ES=L==='es';
+const dlg=()=>document.getElementById('detailDialog');
+const T=s=>String(s??'').trim();
+const E=s=>esc(s);
+const st=()=>(typeof activeStep!=='undefined')?activeStep:null;
+const W=()=>b3();
+const LEADS=()=>W().leads||(W().leads=[]);
+const MO=v=>{try{return G1.money(v);}catch(e){return money(v);}};
+const SN=s=>s?(ES?(s.name):(s.nameEn||s.name)):'';
+const X=ES?{
+ stage:{asked:'Me pidió precio',sent:'Cotización enviada',thinking:'Lo está pensando',booked:'Aceptó · agendado',done:'Trabajo hecho',paid:'Cobrado',review:'Reseña y referido pedidos',declined:'No aceptó'},
+ order:['Me pidió precio','Cotización enviada','Aceptó','Trabajo hecho','Cobrado','Reseña'],
+ add:'Agregar a un cliente',name:'Nombre',address:'Dirección · opcional',phone:'Teléfono · opcional',email:'Correo · opcional',src:'¿Dónde te encontró?',
+ home:'Datos de la casa · opcional (los usamos en la cotización)',beds:'Habitaciones',baths:'Baños',size:'Tamaño en pies cuadrados · si lo sabes',cond:'¿Cómo está la casa?',freq:'¿Cada cuánto?',pets:'¿Tiene mascotas?',access:'¿Cómo vas a entrar?',svc:'Servicio',
+ addBtn:'Agregar',needName:'Escribe el nombre del cliente.',edit:'Editar',save:'Guardar cambios',cancel:'Cancelar',noHome:'Todavía no anotaste los datos de la casa.',
+ intro16:'Aquí anotas cada cliente una sola vez. La cotización usa estos datos, y cada tarjeta te dice qué sigue.',empty:'Cuando alguien te pida precio, agrégalo aquí.',
+ condO:[['usual','Normal','Se limpia seguido'],['heavy','Muy sucia','Hace mucho que no se limpia'],['unknown','Todavía no sé','Lo ves en la primera visita']],
+ freqO:[['once','Una sola vez'],['weekly','Cada semana'],['biweekly','Cada 2 semanas'],['monthly','Cada mes']],
+ petsO:[['no','No'],['yes','Sí'],['unknown','Todavía no sé']],
+ accO:[['arranged','Lo acordamos antes'],['pending','Todavía no sé'],['difficult','Es difícil entrar o estacionar']],
+ srcO:[['whatsapp','WhatsApp'],['facebook','Facebook'],['google','Google'],['nextdoor','Nextdoor'],['instagram','Instagram'],['referral','Me recomendaron'],['other','Otro']],
+ hab:n=>n+(Number(n)===1?' habitación':' habitaciones'),ban:n=>n+(Number(n)===1?' baño':' baños'),sq:n=>n+' pies²',petY:'con mascotas',petN:'sin mascotas',
+ prepQuote:'Preparar su cotización',sendQuote:'Ver y enviar su cotización',sentIt:'Ya se la envié',quoteReady:(n,p)=>`Su cotización #${n} (${p}) está lista para enviar.`,askQ:'Preguntas para darle precio',
+ accepted:'Aceptó · agendar la fecha',thinkBtn:'Lo está pensando',declined:'No aceptó',saveDate:'Guardar la fecha',dateL:'Fecha de la limpieza',timeL:'Hora',followL:'¿Cuándo le vuelves a escribir?',saveFollow:'Guardar el seguimiento',
+ followMsg:'Mensaje para preguntarle si la vio',followOn:d=>`Le vuelves a escribir el ${d}.`,
+ confirmMsg:'Mensaje para confirmar la cita',remindMsg:'Recordatorio para el día anterior',doneBtn:'Terminé el trabajo',
+ paidQ:'¿Cuánto te pagó? (USD)',paidBtn:'Ya me pagó',paidNote:'En el paso 18 ves cómo te fue y cuánto cobrar la próxima vez.',
+ thanksMsg:'Mensaje para darle las gracias',reviewMsg:'Mensaje para pedir una reseña',askedBtn:'Ya le pedí la reseña y que me recomiende',
+ reviewDone:'Muy bien. Ahora revisa cómo te fue para cobrar mejor la próxima vez y ofrécele otra limpieza.',toReview:'Revisar cómo me fue (paso 18)',
+ declinedNote:'No pasa nada. Puedes escribirle de nuevo en unas semanas.',again:'Le volví a escribir',
+ needAccept:'Para registrar un trabajo, primero un cliente tiene que aceptar tu cotización. Cuando acepte, toca «Aceptó · agendar la fecha» en su tarjeta.',
+ added:n=>`Listo: agregaste a ${n}. Su tarjeta está abajo.`,
+ qWho:'¿Para quién es la cotización?',qPick:'Elige un cliente de tu lista',qPickO:'Elegir…',qOrNew:'O agrega a un cliente nuevo (se guarda también en el paso 16):',qAddUse:'Agregar y usar',qClient:'El cliente',qChange:'Cambiar de cliente',qThis:'Esta cotización',qNeedClient:'Primero elige o agrega al cliente.',qFrom:'Datos del paso 16 · Mis clientes. Si cambias algo aquí, también cambia ahí.',
+ sendSpanish:'Enviarla en español',
+ share:'Enviar cotización',shareSms:'Enviar por mensaje de texto',shareMail:'Enviar por correo',shareNote:'Se abre la app de tu teléfono con el mensaje listo. Revísalo antes de enviarlo. Si no se abre, usa «Copiar».',shareSubject:n=>`Cotización de ${n}`,
+ calcHome:n=>`La casa${n?' de '+n:''}`,calcHomeNote:'Para cambiar estos datos, vuelve a la cotización y toca «Editar».',useThis:'Usar este precio',adjust:'Ajustarlo',more:'Más ajustes · tu pago, gastos del mes y transporte',supIdk:v=>`No sé · usar ${v} (estimado)`,helpIdk:'No sé · trabajo sin ayuda',
+ saved12:(p,s)=>`Guardaste tu precio: ${p} para «${s}».`,nextSvc:s=>`Calcular el precio de «${s}»`,go13:'Ir al paso 13 · Preparar cotizaciones',
+ svcOk:s=>`Listo: guardaste «${s}». Lo usamos en tus precios y cotizaciones.`,addSvc:'Agregar otro servicio',go12:'Ir al paso 12 · Calcular mi precio',
+ dashFirstH:'Agrega a tu primer cliente',dashFirstP:'Cuando alguien te pida precio, anótalo. Te decimos qué sigue en cada etapa.',dashAdd:'+ Agregar un cliente nuevo',dashMoreH:'Todo al día.',dashMoreP:'¿Quieres conseguir otro cliente? Pide reseñas y recomendaciones a quienes ya atendiste.',dashMore:'Pedir reseñas y recomendaciones',dashQuote:'+ Nueva cotización',dashJob:'Registrar un trabajo',dashTpl:'Abrir mi plantilla de ingresos y gastos',tpl:'recursos/plantilla.html',
+ foot:'Tu progreso se guarda solo en este dispositivo y en este navegador. Si borras los datos del navegador, se pierde.',legal:'Información general, no es asesoría legal, fiscal, de seguros ni de inmigración. Si tienes preguntas sobre cómo tu situación migratoria afecta tu negocio, consulta a un abogado de inmigración o a una organización acreditada.',
+ bkH:'Respaldo de mi progreso',bkP:'Guarda una copia en un archivo de vez en cuando. Para seguir en otro aparato, envíate el archivo y tócale «Cargar mi progreso» allá.',bkSave:'Guardar mi progreso',bkLoad:'Cargar mi progreso',bkHow:'¿Cómo funciona?',bkReset:'Borrar todo y empezar la guía otra vez',
+ nav:{roadmap:'Mi negocio',profile:'Mi perfil',services:'Mis servicios',pricing:'Mi precio',firstclient:'Mis clientes',plan:'Conseguir clientes',review:'Revisar mi trabajo',res:'Recursos extra'},
+ missH:'Qué falta en este paso',
+ locChange:'Cambiar mi ubicación',countyLink:z=>z?`Buscar el condado del código postal ${z} ↗`:'Buscar mi condado por código postal ↗',countyQ:z=>`${z} county`,
+ checkSum:'¿Ya hiciste algo de esto? Márcalo',checkP:'Marca solo lo que ya terminaste. Lo demás queda pendiente y lo ves en tu ruta.',
+ formT:'Lista para la visita · opcional',formD:'Para imprimir si visitas la casa. Después pasa los datos aquí, en Mis clientes.',
+ topBar:'abajo, en «Respaldo de mi progreso»'
+}:{
+ stage:{asked:'Asked for a price',sent:'Estimate sent',thinking:'Thinking it over',booked:'Accepted · booked',done:'Job done',paid:'Paid',review:'Review and referral asked',declined:'Said no'},
+ add:'Add a client',name:'Name',address:'Address · optional',phone:'Phone · optional',email:'Email · optional',src:'Where did they find you?',
+ home:'Home details · optional (we use them in the estimate)',beds:'Bedrooms',baths:'Bathrooms',size:'Size in square feet · if you know it',cond:'What shape is the home in?',freq:'How often?',pets:'Any pets?',access:'How will you get in?',svc:'Service',
+ addBtn:'Add',needName:'Type the client’s name.',edit:'Edit',save:'Save changes',cancel:'Cancel',noHome:'You haven’t added the home details yet.',
+ intro16:'Add each client here just once. The estimate uses these details, and each card shows you what comes next.',empty:'When someone asks you for a price, add them here.',
+ condO:[['usual','Normal','Cleaned often'],['heavy','Very dirty','Not cleaned in a long time'],['unknown','Not sure yet','You’ll see at the first visit']],
+ freqO:[['once','Just once'],['weekly','Every week'],['biweekly','Every 2 weeks'],['monthly','Every month']],
+ petsO:[['no','No'],['yes','Yes'],['unknown','Not sure yet']],
+ accO:[['arranged','We agree on it first'],['pending','Not sure yet'],['difficult','Hard to get in or park']],
+ srcO:[['whatsapp','WhatsApp'],['facebook','Facebook'],['google','Google'],['nextdoor','Nextdoor'],['instagram','Instagram'],['referral','Someone recommended me'],['other','Other']],
+ hab:n=>n+(Number(n)===1?' bedroom':' bedrooms'),ban:n=>n+(Number(n)===1?' bathroom':' bathrooms'),sq:n=>n+' sq ft',petY:'has pets',petN:'no pets',
+ prepQuote:'Make their estimate',sendQuote:'See and send their estimate',sentIt:'I already sent it',quoteReady:(n,p)=>`Their estimate #${n} (${p}) is ready to send.`,askQ:'Questions to work out the price',
+ accepted:'Accepted · set the date',thinkBtn:'Thinking it over',declined:'Said no',saveDate:'Save the date',dateL:'Cleaning date',timeL:'Time',followL:'When will you write back?',saveFollow:'Save the follow-up',
+ followMsg:'Message to ask if they saw it',followOn:d=>`You’ll write back on ${d}.`,
+ confirmMsg:'Message to confirm the appointment',remindMsg:'Reminder for the day before',doneBtn:'I finished the job',
+ paidQ:'How much did they pay you? (USD)',paidBtn:'They paid me',paidNote:'In step 18 you see how it went and what to charge next time.',
+ thanksMsg:'Thank-you message',reviewMsg:'Message to ask for a review',askedBtn:'I asked for a review and a referral',
+ reviewDone:'Nice work. Now check how it went so you charge better next time, and offer another cleaning.',toReview:'Check how it went (step 18)',
+ declinedNote:'That’s okay. You can write to them again in a few weeks.',again:'I wrote to them again',
+ needAccept:'To log a job, a client first has to accept your estimate. When they do, tap “Accepted · set the date” on their card.',
+ added:n=>`Done: you added ${n}. Their card is below.`,
+ qWho:'Who is this estimate for?',qPick:'Pick a client from your list',qPickO:'Choose…',qOrNew:'Or add a new client (it’s also saved in step 16):',qAddUse:'Add and use',qClient:'The client',qChange:'Change client',qThis:'This estimate',qNeedClient:'First pick or add the client.',qFrom:'Details from step 16 · My clients. If you change something here, it changes there too.',
+ sendSpanish:'Send it in Spanish',
+ share:'Send estimate',shareSms:'Send by text message',shareMail:'Send by email',shareNote:'Your phone’s app opens with the message ready. Check it before you send it. If it doesn’t open, use “Copy.”',shareSubject:n=>`Estimate from ${n}`,
+ calcHome:n=>n?`${n}’s home`:'The home',calcHomeNote:'To change these details, go back to the estimate and tap “Edit.”',useThis:'Use this price',adjust:'Adjust it',more:'More settings · your pay, monthly costs and travel',supIdk:v=>`I don’t know · use ${v} (estimate)`,helpIdk:'I don’t know · I work without help',
+ saved12:(p,s)=>`You saved your price: ${p} for “${s}.”`,nextSvc:s=>`Work out the price for “${s}”`,go13:'Go to step 13 · Get estimates ready',
+ svcOk:s=>`Done: you saved “${s}.” We use it in your prices and estimates.`,addSvc:'Add another service',go12:'Go to step 12 · Work out my price',
+ dashFirstH:'Add your first client',dashFirstP:'When someone asks you for a price, write them down. We show you what comes next at each stage.',dashAdd:'+ Add a new client',dashMoreH:'All caught up.',dashMoreP:'Want to get another client? Ask the people you already helped for reviews and referrals.',dashMore:'Ask for reviews and referrals',dashQuote:'+ New estimate',dashJob:'Log a job',dashTpl:'Open my income and expense template',tpl:'resources/records-template.html',
+ foot:'Your progress is saved only on this device and in this browser. If you clear your browser data, it’s lost.',legal:'General information, not legal, tax, insurance or immigration advice. If you have questions about how your immigration situation affects your business, talk to an immigration attorney or an accredited organization.',
+ bkH:'Back up my progress',bkP:'Save a copy to a file once in a while. To keep going on another device, send yourself the file and tap “Load my progress” there.',bkSave:'Save my progress',bkLoad:'Load my progress',bkHow:'How does it work?',bkReset:'Erase everything and start the guide over',
+ nav:{roadmap:'My business',profile:'My profile',services:'My services',pricing:'My price',firstclient:'My clients',plan:'Get clients',review:'Review my work',res:'Extra resources'},
+ missH:'What’s missing in this step',
+ locChange:'Change my location',countyLink:z=>z?`Look up the county for ZIP ${z} ↗`:'Look up my county by ZIP code ↗',countyQ:z=>`${z} county`,
+ checkSum:'Already did some of this? Check it off',checkP:'Check only what you’ve finished. The rest stays pending on your path.',
+ formT:'Home-visit checklist · optional',formD:'Print it if you visit the home. Afterward, add the details here, in My clients.',
+ topBar:'below, in “Back up my progress”'
+};
+/* ---------- estilos ---------- */
+const css=`html,body{overflow-x:hidden;max-width:100%}
+main,.dialogbody{overflow-wrap:break-word}
+.dialogbody table{max-width:100%}
+.dialogbody pre,.dialogbody code{white-space:pre-wrap;word-break:break-word}
+#progbar{display:none!important}
+[data-nav="connections"]{display:none!important}
+.ll-backup{margin-top:14px;padding:12px 14px;border:1px solid var(--line,#d9e2dc);border-radius:12px;background:#fff}
+.ll-backup h3{font-size:16px;margin:0 0 4px}
+.ll-danger{background:none;border:0;padding:8px 0;color:#b3261e;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.ll-sum{margin:6px 0}
+.ll-addwrap>summary{list-style:none;display:flex;align-items:center;justify-content:center;margin:8px 0;cursor:pointer}.ll-addwrap>summary::-webkit-details-marker{display:none}.ll-addwrap[open]>summary{display:none}
+.ll-stage{display:inline-block;background:#e6f0e7;color:#17634e;border-radius:999px;padding:2px 10px;font-weight:700}
+.ll-client .actions .btn,.ll-big{min-height:48px}
+.ll-big{font-size:17px}
+.ll-pipe{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;padding:0;list-style:none;font-size:12px;color:#667}
+.ll-pipe li{padding:2px 6px;border-radius:6px;background:#f2f4f3}.ll-pipe li.on{background:#17634e;color:#fff}
+.ll-switch{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.ll-switch input{width:22px;height:22px}
+.ll-ok{border-left:4px solid #17634e}
+.ll-share .btn{min-height:48px}
+.ll-adj-hide{display:none!important}
+.ll-setup input{width:22px;height:22px;flex:0 0 auto}.ll-setup{display:flex;gap:10px;align-items:center;min-height:44px}
+@media(max-width:900px){
+ .nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;overflow:visible!important;padding-right:0!important}
+ .nav button,.nav a.reclink{white-space:normal!important;min-height:48px!important;font-size:14px!important;padding:6px 4px!important;text-align:center!important;border:1px solid var(--line,#d9e2dc)!important;background:#fff;border-radius:10px!important;line-height:1.2;display:flex!important;align-items:center;justify-content:center;flex-shrink:1!important}
+ .nav .num{display:none!important}
+ .nav button.active{background:#dfebde!important;border-color:#17634e!important;color:#17634e!important}
+ .sidebar{padding:8px 10px!important}
+}`;
+function style(){if(document.getElementById('llflow-css'))return;const s=document.createElement('style');s.id='llflow-css';s.textContent=css;document.head.appendChild(s);}
+/* ---------- utilidades ---------- */
+function rel(l){try{return v10Related(l)||{};}catch(e){return {};}}
+function jobPaid(j){return !!(j&&((j.payments||[]).length||(j.review&&(()=>{try{return v5Payment(j).paid;}catch(e){return false;}})())));}
+function stage(l){let s='Lead';try{s=G2C.stageOf(l);}catch(e){}const {j}=rel(l);
+ if(s==='Declined')return 'declined';
+ if(['Completed','Recurring'].includes(s)||j?.completed){if(l.llReviewAsked)return 'review';if(l.llPaid||jobPaid(j))return 'paid';return 'done';}
+ if(s==='Booked')return 'booked';
+ if(s==='Quote sent')return l.llThink?'thinking':'sent';
+ return 'asked';}
+const PIPE=['asked','sent','booked','done','paid','review'];
+function pipe(s){const k=s==='thinking'?'sent':s==='declined'?'sent':s;const i=PIPE.indexOf(k);return `<ol class="ll-pipe" aria-hidden="true">${PIPE.map((p,n)=>`<li class="${n===i?'on':''}">${n+1}. ${E(X.stage[p].split(' · ')[0])}</li>`).join('')}</ol>`;}
+function lbl(list,v){const o=list.find(x=>x[0]===v);return o?o[1]:'';}
+function svcName(id){const s=(W().services||[]).find(x=>x.id===id);return s?(SN(s)):'';}
+function summary(l){const h=l.home||{},out=[];if(T(l.address))out.push(E(l.address));if(T(h.bedrooms))out.push(X.hab(h.bedrooms));if(T(h.bathrooms))out.push(X.ban(h.bathrooms));if(T(h.size))out.push(X.sq(h.size));
+ if(h.condition&&h.condition!=='unknown')out.push(lbl(X.condO,h.condition));if(h.frequency)out.push(lbl(X.freqO,h.frequency));if(h.pets==='yes')out.push(X.petY);if(h.pets==='no')out.push(X.petN);if(h.serviceId&&svcName(h.serviceId))out.push(E(svcName(h.serviceId)));
+ return out.join(' · ');}
+function contacts(l){return [T(l.phone)&&E(l.phone),T(l.email)&&E(l.email)].filter(Boolean).join(' · ');}
+function radios(fid,key,list,cur){return G1.cardRadio('ll-'+fid+'-'+key,fid+'|'+key,list.map(o=>({value:o[0],label:o[1],hint:o[2]||''})),cur||'');}
+function homeFields(fid){const f=form(fid),svcs=W().services||[];
+ return `<div class="grid">${field(fid,'bedrooms',X.beds,'number')}${field(fid,'bathrooms',X.baths,'number')}${field(fid,'size',X.size,'number')}</div>
+ <p class="g1-lab">${X.cond}</p>${radios(fid,'condition',X.condO,f.condition)}
+ <p class="g1-lab">${X.freq}</p>${radios(fid,'frequency',X.freqO,f.frequency)}
+ <p class="g1-lab">${X.pets}</p>${radios(fid,'pets',X.petsO,f.pets)}
+ <p class="g1-lab">${X.access}</p>${radios(fid,'access',X.accO,f.access)}
+ ${svcs.length>1?field(fid,'serviceId',X.svc,'text',svcs.map(s=>[s.id,SN(s)])):''}`;}
+function clientFields(fid,withSrc){const f=form(fid);return `${field(fid,'alias',X.name)}${field(fid,'address',X.address)}<div class="grid">${field(fid,'phone',X.phone,'tel')}${field(fid,'email',X.email,'email')}</div>${withSrc?`<p class="g1-lab">${X.src}</p>${radios(fid,'source',X.srcO,f.source)}`:''}`;}
+const HK=['bedrooms','bathrooms','size','condition','pets','frequency','access','serviceId'];
+function fromForm(fid){const f=form(fid),h={};for(const k of HK)if(f[k]!==undefined&&f[k]!==null&&f[k]!=='')h[k]=f[k];return {alias:T(f.alias),address:T(f.address),phone:T(f.phone),email:T(f.email),source:f.source||'',home:h};}
+function toForm(fid,l){const w=W();w.forms[fid]={id:l.id,alias:l.alias||'',address:l.address||'',phone:l.phone||'',email:l.email||'',source:l.source||'',...clone(l.home||{})};}
+function syncQuote(l){const f=form('firstquote'),h=l.home||{};f.leadId=l.id;f.customer=l.alias;f.propertyLabel=l.address||'';
+ for(const k of ['bedrooms','bathrooms','size'])f[k]=(h[k]===undefined||h[k]===null)?'':h[k];
+ f.condition=h.condition||'unknown';f.frequency=h.frequency||'once';f.pets=h.pets||'unknown';f.access=h.access||'arranged';}
+function newLead(d){const l={id:uid('lead'),alias:d.alias,address:d.address,phone:d.phone,email:d.email,source:d.source,home:d.home,stage:'Quote requested',g2stage:'Quote requested',addedOn:today(),createdOn:today()};LEADS().push(l);return l;}
+function msgBlock(i,l,title,open){let q=null;try{q=G2C.pseudo(l);}catch(e){q={property:{customer:l.alias}};}return `<details class="g2-msg"${open?' open':''}><summary>${E(title)}</summary>${G1.copyBlock(message(i,'es',q),message(i,'en',q),'g2copyLead',String(i),{sfx:'|'+l.id})}</details>`;}
+function followBlock(l,open){const N=G1.firstName(l.alias)||'';const es=`¡Hola${N?', '+N:''}! Espero que estés muy bien. ¿Pudiste ver la cotización? Si tienes alguna pregunta o quieres cambiar algo, con gusto te ayudo.`,en=`Hi${N?' '+N:''}! I hope you’re doing well. Did you get a chance to look at the estimate? If you have any questions or would like to change anything, I’m happy to help.`;
+ return `<details class="g2-msg"${open?' open':''}><summary>${E(X.followMsg)}</summary>${G1.copyBlock(ES?(es):(en),en,'g2copyFollow','f',{sfx:'|'+l.id})}</details>`;}
+const B=(a,label,arg,primary)=>`<button type="button" class="btn${primary?' primary':''}" data-ll="${a}" data-arg="${E(arg||'')}">${label}</button>`;
+const B3=(a,label,arg,primary)=>`<button type="button" class="btn${primary?' primary':''}" data-b3="${a}" data-arg="${E(arg||'')}">${label}</button>`;
+function dateText(d){try{return E(G1.dateParts(d)?.[ES?'es':'en']||d);}catch(e){return E(d);}}
+/* ---------- paso 16: Mis clientes ---------- */
+function card(l){const s=stage(l),{q,j}=rel(l),id=l.id,ed=form('lledit').id===id;let body='',acts='';
+ const date=j?.confirmation?.date||l.date;const when=date?` · ${dateText(date)}${(j?.confirmation?.time||l.time)?' · '+E(j?.confirmation?.time||l.time):''}`:'';
+ if(s==='asked'){if(q&&q.status==='Draft'){body=`<p>${X.quoteReady(E(q.number),MO(q.pricing?.price))}</p>`;acts=B('quote',X.sendQuote,id,1)+B3('g2stage',X.sentIt,id+'|Quote sent');}
+  else if(q){body='';acts=B('quote',X.sendQuote,id,1);}
+  else{body=summary(l)?'':msgBlock(1,l,X.askQ,0);acts=B('quote',X.prepQuote,id,1);}}
+ else if(s==='sent'||s==='thinking'){
+  if(s==='thinking')body+=`<p><b>${X.followOn(dateText(l.llThink))}</b></p>`;
+  body+=followBlock(l,s==='thinking');
+  if(l.g2booking)body+=`<div class="grid">${field('g2book','date',X.dateL,'date')}${field('g2book','time',X.timeL,'time')}</div>${B3('g2book',X.saveDate,id,1)}`;
+  else if(form('llthink').id===id)body+=`${field('llthink','date',X.followL,'date')}${B('thinkSave',X.saveFollow,id,1)}`;
+  else acts=B3('g2bookOpen',X.accepted,id,1)+(s==='sent'?B('think',X.thinkBtn,id):'')+B3('g2stage',X.declined,id+'|Declined');}
+ else if(s==='booked'){body=msgBlock(3,l,X.confirmMsg,1)+msgBlock(4,l,X.remindMsg,0);acts=B3('g2done',X.doneBtn,id,1);}
+ else if(s==='done'){const pf=form('llpay');if(pf[id]===undefined||pf[id]===''){pf[id]=Number(q?.pricing?.price)||'';}
+  body=`${field('llpay',id,X.paidQ,'number')}<p class="small">${X.paidNote}</p>`;acts=B('paid',X.paidBtn,id,1);}
+ else if(s==='paid'){body=msgBlock(7,l,X.thanksMsg,1)+msgBlock(8,l,X.reviewMsg,1);acts=B('asked',X.askedBtn,id,1);}
+ else if(s==='review'){body=`<p>${X.reviewDone}</p>`;acts=B('toReview',X.toReview,id,1);}
+ else if(s==='declined'){body=`<p class="small">${X.declinedNote}</p>`;acts=B('again',X.again,id);}
+ const sum=summary(l),ct=contacts(l);
+ const edit=ed?`<div class="ll-editbox">${clientFields('lledit',true)}<details class="ll-home" open><summary>${X.home}</summary>${homeFields('lledit')}</details><div class="actions">${B('saveEdit',X.save,id,1)}${B('cancelEdit',X.cancel,id)}</div></div>`:'';
+ return `<article class="g1-card ll-client" id="llc-${E(id)}" data-stage="${s}"><h4>${E(l.alias)}</h4><p class="small"><b class="ll-stage">${E(X.stage[s])}</b>${l.source?' · '+E(lbl(X.srcO,l.source)):''}${when}</p>${pipe(s)}
+ ${ed?'':`<p class="ll-sum">${sum||`<span class="small">${X.noHome}</span>`}${ct?`<br><span class="small">${ct}</span>`:''}</p><div class="actions">${B('edit',X.edit,id)}</div>`}${edit}
+ ${ed?'':body}${!ed&&acts?`<div class="actions">${acts}</div>`:''}</article>`;}
+function addBox(){const f=form('llnew'),has=LEADS().length;return `<details class="ll-addwrap" id="ll-addwrap"${has?'':' open'}><summary class="btn primary ll-big">+ ${X.add}</summary><section class="g1-card ll-add" id="ll-add"><h4>${X.add}</h4>${clientFields('llnew',true)}<details class="ll-home"${(f.bedrooms||f.bathrooms)?' open':''}><summary>${X.home}</summary>${homeFields('llnew')}</details><div id="ll-add-msg"></div><div class="actions">${B('add',X.addBtn,'',1)}</div></section></details>`;}
+const RANKS={booked:0,done:1,paid:2,thinking:3,sent:4,asked:5,review:6,declined:7};
+jobsUI=function(){try{G2C.migrate();}catch(e){}const list=[...LEADS()].reverse().sort((a,b)=>RANKS[stage(a)]-RANKS[stage(b)]);
+ return `<p class="g1-intro">${X.intro16}</p>${addBox()}<div id="ll-list">${list.map(card).join('')}</div>${list.length?'':`<p class="small">${X.empty}</p>`}`;};
+/* ---------- paso 17: cotización ---------- */
+const oldFQ=firstquoteUI;
+firstquoteUI=function(){const f=form('firstquote');let lead=f.leadId?LEADS().find(l=>l.id===f.leadId):null;if(f.leadId&&!lead){delete f.leadId;}
+ if(lead)syncQuote(lead);
+ let html=oldFQ.apply(this,arguments);
+ if(!ES&&!f.llLangSet&&f.language!=='en'){f.language='en';}
+ if(!html.includes('data-b3="createEstimate"'))return html;
+ const t=document.createElement('template');t.innerHTML=html;
+ const secs=[...t.content.children].filter(e=>e.matches('section.g1-card'));if(secs.length<3)return html;
+ const [cS,hS]=secs;const top=(sec,el)=>{while(el&&el.parentElement!==sec&&el.parentNode!==sec)el=el.parentElement;return el;};
+ const qs=document.createElement('section');qs.className='g1-card ll-qthis';qs.innerHTML=`<h4>${X.qThis}</h4>`;
+ if(ES){const r=cS.querySelector('[data-g1radio^="firstquote|language"]');const opts=r&&top(cS,r);if(opts){const lab=opts.previousElementSibling;if(lab&&lab.classList.contains('g1-lab'))qs.appendChild(lab);qs.appendChild(opts);}}
+ else{const sw=document.createElement('label');sw.className='ll-switch';sw.innerHTML=`<input type="checkbox" data-ll-es="1"${f.language==='es'?' checked':''}> ${X.sendSpanish}`;qs.appendChild(sw);}
+ const dt=hS.querySelector('#b3-firstquote-date');if(dt)qs.appendChild(top(hS,dt));
+ const ex=hS.querySelector('[data-key="extras"]');if(ex)qs.appendChild(top(hS,ex));
+ const det=[...hS.querySelectorAll(':scope > details')].pop();if(det){det.querySelector('#b3-firstquote-maintenance')?.closest('.field')?.remove();if(det.querySelector('input,select,textarea'))qs.appendChild(det);}
+ const cs=document.createElement('section');cs.className='g1-card ll-qclient';cs.id='ll-qclient';
+ if(lead){const ed=form('lledit').id===lead.id;const sum=summary(lead),ct=contacts(lead);
+  cs.innerHTML=`<h4>${X.qClient}</h4><p><b>${E(lead.alias)}</b> · <span class="ll-stage">${E(X.stage[stage(lead)])}</span></p>${ed?`<div class="ll-editbox">${clientFields('lledit',false)}<details class="ll-home" open><summary>${X.home}</summary>${homeFields('lledit')}</details><div class="actions">${B('saveEdit',X.save,lead.id,1)}${B('cancelEdit',X.cancel,lead.id)}</div></div>`:`<p class="ll-sum">${sum||`<b>${X.noHome}</b>`}${ct?`<br><span class="small">${ct}</span>`:''}</p><p class="small">${X.qFrom}</p><div class="actions">${B('edit',X.edit,lead.id,!sum)}${B('qchange',X.qChange,'')}</div>`}`;}
+ else{const opts=LEADS().filter(l=>!['declined','review'].includes(stage(l)));
+  cs.innerHTML=`<h4>${X.qWho}</h4>${opts.length?`<div class="field"><label for="ll-pick">${X.qPick}</label><select id="ll-pick" data-ll-pick="1"><option value="">${X.qPickO}</option>${opts.map(l=>`<option value="${E(l.id)}">${E(l.alias)}${l.address?' · '+E(l.address):''}</option>`).join('')}</select></div><p class="g1-lab">${X.qOrNew}</p>`:''}${clientFields('llnew',false)}<details class="ll-home" open><summary>${X.home}</summary>${homeFields('llnew')}</details><div id="ll-q-msg"></div><div class="actions">${B('addUse',X.qAddUse,'',1)}</div>`;}
+ cS.replaceWith(cs);hS.replaceWith(qs);
+ return t.innerHTML;};
+/* compartir la cotización */
+function shareBox(d){if(st()!=='firstquote'||d.querySelector('.ll-share'))return;const cp=d.querySelector('[data-b3="copyMessage"]');if(!cp)return;const sec=cp.closest('section');if(!sec)return;
+ const box=document.createElement('div');box.className='actions ll-share';box.innerHTML=`<button type="button" class="btn primary" data-ll="share">${X.share}</button><p class="small" style="width:100%">${X.shareNote}</p>`;sec.appendChild(box);}
+function previewQuote(){const f=form('firstquote');const id=f.selected;let q=null;try{q=id?estimate(id):null;}catch(e){}if(!q)q=W().estimates.at(-1);return q;}
+function esQuoteMsg(q){const l=q.leadId?LEADS().find(x=>x.id===q.leadId):null;const nm=T(l?.alias).split(' ')[0];const biz=T(state.profile.businessName)||'nuestro negocio';const pr=Number(q?.pricing?.price)>0?G1.money(q.pricing.price):'';return `Hola${nm?' '+nm:''}, aquí está la cotización ${q.number||''} de ${biz} para tu limpieza${pr?': '+pr:''}. Ahí ves lo que incluye y lo que no. Si tienes preguntas o quieres agendar, respóndeme por aquí. ¡Gracias!`.replace(/\s+/g,' ');}
+function esQuoteOn(q){return !ES&&q&&q.language==='es';}
+function esBox(d){if(st()!=='firstquote')return;const q=previewQuote();if(!esQuoteOn(q))return;const cp=d.querySelector('[data-b3="copyMessage"]');const sec=cp&&cp.closest('section');const bx=sec&&sec.querySelector('.g1-box');if(bx&&!bx.dataset.llEs){bx.dataset.llEs='1';bx.lang='es';bx.textContent=esQuoteMsg(q);const n=document.createElement('p');n.className='small';n.textContent='The message is in Spanish. The estimate itself stays in English.';bx.after(n);}}
+async function doShare(){const q=previewQuote();if(!q)return;const lang=q.language==='en'?'en':'es';const d=dlg();
+ const docSec=[...d.querySelectorAll('.dialogbody section')].slice(1).map(s=>s.innerText.trim()).filter(Boolean).join('\n\n');
+ const text=esQuoteOn(q)?esQuoteMsg(q):message(2,lang,q)+(docSec?'\n\n'+docSec:'');const l=q.leadId?LEADS().find(x=>x.id===q.leadId):null;const biz=T(state.profile.businessName)||'';
+ const markSent=()=>{try{if(q.status==='Draft'){b3Action('sent',q.id);}else if(l&&['asked'].includes(stage(l))){l.g2stage='Quote sent';l.stage='Quote sent';}persist();}catch(e){}};
+ if(navigator.share){try{await navigator.share({title:X.shareSubject(biz),text});markSent();return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ const ph=T(l?.phone),em=T(l?.email);const box=d.querySelector('.ll-share');if(!box)return;
+ const links=[];if(ph)links.push(`<a class="btn" href="sms:${encodeURIComponent(ph)}?&body=${encodeURIComponent(text)}">${X.shareSms}</a>`);
+ links.push(`<a class="btn" href="mailto:${encodeURIComponent(em)}?subject=${encodeURIComponent(X.shareSubject(biz))}&body=${encodeURIComponent(text)}">${X.shareMail}</a>`);
+ if(!ph)links.unshift(`<a class="btn" href="sms:?&body=${encodeURIComponent(text)}">${X.shareSms}</a>`);
+ box.querySelector('.ll-share-links')?.remove();const w=document.createElement('div');w.className='actions ll-share-links';w.innerHTML=links.join('');box.appendChild(w);
+ w.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(markSent,300)));}
+/* ---------- calculadora ---------- */
+let pSnap=null;
+const oldBridge=bridgeOpen;
+bridgeOpen=function(id){if(id==='firstquote'){try{const p=form('pricing'),sid=selectedService()?.id;pSnap=p.saved?{p:clone(p),pbs:clone(W().pricingByService?.[sid]??null),sid}:null;}catch(e){pSnap=null;}}else pSnap=null;
+ const r=oldBridge.apply(this,arguments);
+ if(id==='firstquote'){try{const d=reviewPriceDraft,c=form('firstquote').condition;if(d&&!d.g2type&&c==='heavy'){d.g2type='deep';renderPriceReview();}}catch(e){}}
+ return r;};
+function restorePricing(){if(!pSnap)return;const p=form('pricing');for(const k of Object.keys(p))delete p[k];Object.assign(p,pSnap.p);if(pSnap.sid){W().pricingByService=W().pricingByService||{};if(pSnap.pbs)W().pricingByService[pSnap.sid]=pSnap.pbs;}pSnap=null;persist();}
+function calcLayout(d){const body=d.querySelector('.dialogbody.g2-price');if(!body||!d.querySelector('#price-price'))return;let r=null;try{r=reviewPriceDraft;}catch(e){}if(!r)return;
+ const mode=(typeof calculatorSession!=='undefined'&&calculatorSession)?calculatorSession.id:'pricing';
+ /* datos que faltan: horas y productos estimados (marcados como estimado) */
+ if(!(Number(r.hours)>0)&&(r.llAutoH||0)<3){r.llAutoH=(r.llAutoH||0)+1;const sug=d.querySelector('[data-g1radio="g2|g2time|sug"]');const med=d.querySelector('[data-g1radio="g2|g2size|medium"]');const idk=d.querySelector('.llfix-idk');const fire=x=>{x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));};if(sug){fire(sug);return;}if(idk){idk.click();return;}if(med){fire(med);return;}}
+ const sup=d.querySelector('[data-b3="g2useSupplies"]');
+ if(!r.llPick){const pk=d.querySelector('#g2-suggest input[data-g1radio="g2|g2pick|market"]')||d.querySelector('#g2-suggest input[data-g1radio^="g2|g2pick|"]:checked');if(pk){r.llPick=1;pk.checked=true;pk.dispatchEvent(new Event('change',{bubbles:true}));return;}}
+ if((r.supplies===''||r.supplies==null)&&sup&&!r.llAutoS){r.llAutoS=1;window.__llSup=sup.dataset.arg;sup.click();return;}
+ if(sup&&!sup.dataset.llLab){sup.dataset.llLab=1;sup.textContent=X.supIdk(MO(sup.dataset.arg));}
+ if(body.dataset.llDone==='1'){barSync(d,r);return;}body.dataset.llDone='1';
+ const sec=el=>el&&el.closest('section');
+ const casa=sec(d.querySelector('#price-bedrooms')),time=sec(d.querySelector('#price-hours')||d.querySelector('[data-g1radio^="g2|g2time"]')||d.querySelector('[data-g1radio^="g2|g2size"]')),prod=sec(d.querySelector('#price-supplies')),help=sec(d.querySelector('[data-g1radio^="g2|laborMode"]'));
+ const adj=d.querySelector('details.g2-adjust'),sug=d.querySelector('#g2-suggest'),pf=d.querySelector('.g2-pricefield'),res=d.querySelector('#price-review-result'),err=d.querySelector('#price-review-error');
+ const firstAct=[...body.children].find(c=>c.classList&&c.classList.contains('actions')&&c.querySelector('[data-b3="reviewSavePrice"]'));
+ if(mode==='firstquote'&&casa){const fq=form('firstquote'),l=fq.leadId?LEADS().find(x=>x.id===fq.leadId):null;const s=l?summary(l):'';const n=document.createElement('section');n.className='g1-card ll-calc-home';n.innerHTML=`<h4>${E(X.calcHome(l?l.alias:''))}</h4><p>${s||E(X.noHome)}</p><p class="small">${X.calcHomeNote}</p>`;casa.replaceWith(n);}
+ const panel=document.createElement('div');panel.className='ll-adjpanel'+(r.llAdj?'':' ll-adj-hide');
+ [time,prod,help].forEach(x=>{if(x)panel.appendChild(x);});
+ if(help&&!help.querySelector('.ll-helpidk')){const b=document.createElement('button');b.type='button';b.className='btn quiet ll-helpidk';b.textContent=X.helpIdk;help.appendChild(b);}
+ if(adj){const sm=adj.querySelector('summary');if(sm)sm.textContent=X.more;panel.appendChild(adj);}
+ const bar=document.createElement('div');bar.className='actions ll-calcbar';
+ bar.innerHTML=`<button type="button" class="btn primary" data-ll="calcUse"></button><button type="button" class="btn" data-ll="calcAdj">${X.adjust}</button>`;
+ const anchor=d.querySelector('.ll-calc-home')||casa;
+ if(sug){if(anchor)anchor.after(sug);sug.after(bar);bar.after(panel);}
+ if(pf){panel.after(pf);if(res)pf.after(res);if(err)(res||pf).after(err);}
+ if(firstAct)firstAct.remove();barSync(d,r);}
+function barSync(d,r){const u=d.querySelector('#g2-suggest [data-b3="g2usePrice"]');if(u)u.classList.add('ll-adj-hide');const cu=d.querySelector('[data-ll="calcUse"]');if(!cu)return;const v=u?Number(u.dataset.arg):Number(r.price);if(v>0){cu.style.display='';const t=`${X.useThis} · ${MO(v)}`;if(cu.textContent!==t)cu.textContent=t;}else cu.style.display='none';}
+/* paso 12: después de guardar → siguiente servicio o paso 13 */
+function pricingNext(d){if(st()!=='pricing'||d.querySelector('#price-price')||d.querySelector('.ll-ok12'))return;let f={};try{f=form('pricing');}catch(e){}const s=selectedService();if(!s||!f.saved||!(Number(f.price)>0))return;
+ const pbs=W().pricingByService||{};const next=(W().services||[]).find(x=>x.id!==s.id&&!(pbs[x.id]&&pbs[x.id].saved&&Number(pbs[x.id].price)>0));
+ const box=document.createElement('section');box.className='g1-card ll-ok ll-ok12';box.setAttribute('role','status');
+ d.querySelectorAll('.llfix-saved').forEach(x=>x.remove());box.innerHTML=`<p>✓ ${X.saved12(MO(f.price),E(SN(s)))}</p><div class="actions">${next?`<button type="button" class="btn" data-ll="nextSvc" data-arg="${E(next.id)}">${X.nextSvc(E(SN(next)))}</button>`:''}<button type="button" class="btn primary" data-ll="goStep" data-arg="quotes">${X.go13}</button></div>`;
+ const b=d.querySelector('.dialogbody');b&&b.prepend(box);}
+/* paso 11: confirmar y quedarse */
+let svcMsg='';
+function servicesOk(d){if(st()!=='services'||!svcMsg||d.querySelector('.ll-ok11'))return;const box=document.createElement('section');box.className='g1-card ll-ok ll-ok11';box.setAttribute('role','status');
+ box.innerHTML=`<p>✓ ${X.svcOk(E(svcMsg))}</p><div class="actions"><button type="button" class="btn" data-ll="newSvc">${X.addSvc}</button><button type="button" class="btn primary" data-ll="goStep" data-arg="pricing">${X.go12}</button></div>`;
+ const b=d.querySelector('.dialogbody');b&&b.prepend(box);box.scrollIntoView({block:'start'});}
+/* ---------- reglas para completar pasos ---------- */
+const oldB2=b2Status;
+b2Status=function(id){const v=oldB2.apply(this,arguments);
+ try{if(id==='local'){const r=b2Record('local');if(r.hold==='waiting'||r.hold==='attention')return v;const items=complianceSummary().items||[];const res=items.map(i=>i.result||'');
+   let out;if(res.includes('clarify'))out='attention';else if(res.some(x=>['submitted','waiting'].includes(x)))out='waiting';else if(res.includes('required'))out='progress';
+   else{const main=items.filter(i=>['city','county'].includes(i.id));const ok=main.some(i=>['none','done'].includes(i.result));out=ok?'complete':res.some(Boolean)?'progress':'pending';}
+   if(out==='complete'&&(!stateCode(state.profile.state)||!state.profile.services.length||state.profile.serviceAreaScope==='other'))out='attention';
+   state.steps.local.status=out;return out;}
+  if(id==='insurance'){const r=b2Record('insurance');if(r.hold==='waiting'||r.hold==='attention')return v;let out=v;const helpers=['helper','team','sometimes'].includes(state.profile.workModel);
+   if(r.result==='not_needed')out=helpers&&!r.helpersDisclosed?'progress':'complete';
+   else if(r.result==='active')out=(r.coverageReviewed&&(!helpers||r.helpersDisclosed))?'complete':'progress';
+   state.steps.insurance.status=out;return out;}}catch(e){}
+ return v;};
+const oldB3=b3Status;
+b3Status=function(id){const v=oldB3.apply(this,arguments);try{const f=form(id);
+ if(id==='banking'&&f.touched&&f.method==='personal_first')return 'complete';
+ if(id==='plan'&&f.saved&&f.comfort&&f.network&&f.start)return 'complete';}catch(e){}return v;};
+function whyMissing(id){const out=[];try{
+ if(id==='local'){const items=complianceSummary().items||[];const main=items.filter(i=>['city','county'].includes(i.id));
+  if(!main.some(i=>['none','done'].includes(i.result)))out.push(ES?'Responde «¿Cómo vas con esto?» en el permiso de tu ciudad o del condado (puede ser «Ya confirmé que no aplica a mi caso»).':'Answer “How’s this going?” for your city or county permit (it can be “I confirmed it doesn’t apply to me”).');
+  for(const i of items){if(i.result==='required')out.push((ES?'Te falta hacer: ':'Still to do: ')+i.title+'.');if(['submitted','waiting'].includes(i.result))out.push((ES?'Esperas respuesta: ':'Waiting to hear back: ')+i.title+'.');if(i.result==='clarify')out.push((ES?'Tienes una duda: ':'You have a question: ')+i.title+'.');}
+  if(!stateCode(state.profile.state))out.push(ES?'Falta tu estado en «Completar o corregir mi ubicación».':'Your state is missing in “Complete or correct my location.”');
+  if(state.profile.serviceAreaScope==='other')out.push(ES?'Si también limpias en otro estado, revisa los requisitos de ese estado.':'If you also clean in another state, check that state’s requirements.');}
+ if(id==='insurance'){const r=b2Record('insurance');const helpers=['helper','team','sometimes'].includes(state.profile.workModel);
+  if(!['active','not_needed'].includes(r.result))out.push(ES?'Elige dónde vas con tu seguro (por ejemplo «Ya tengo seguro» o «No lo necesito por ahora»).':'Choose where you are with insurance (for example “I have insurance” or “I don’t need it for now”).');
+  if(r.result==='active'&&!r.coverageReviewed)out.push(ES?'Marca la casilla cuando sepas qué te cubre tu seguro.':'Check the box once you know what your insurance covers.');
+  if(helpers&&!r.helpersDisclosed)out.push(ES?'Marca que le dijiste al agente quiénes te ayudan.':'Check that you told the agent who helps you.');}
+ if(id==='banking'){const f=form('banking');if(!f.method||f.method==='deciding')out.push(ES?'Elige dónde vas a recibir el dinero del negocio.':'Choose where you’ll receive your business money.');else if(f.method!=='personal_first'&&f.outcome!=='ready')out.push(ES?'Marca cuando tu cuenta ya esté lista para usar.':'Mark it when your account is ready to use.');}
+ if(id==='plan'){const f=form('plan');if(!(f.saved&&f.comfort&&f.network&&f.start))out.push(ES?'Responde las preguntas, toca «Ya lo hice» en al menos un día y luego «Guardar mi plan y avance».':'Answer the questions, tap “I did it” on at least one day, then tap “Save my plan and progress.”');}
+ }catch(e){}return out;}
+function missingBox(d){const id=st();if(!['local','insurance','banking','plan'].includes(id))return;const b=d.querySelector('.dialogbody');if(!b)return;const old=b.querySelector('.ll-miss');
+ let status='';try{status=['local','insurance'].includes(id)?b2Status(id):b3Status(id);}catch(e){}
+ if(status==='complete'){old&&old.remove();b.querySelectorAll('.review-status').forEach(x=>x.remove());return;}
+ const why=whyMissing(id);const sig=why.join('|');if(old&&old.dataset.sig===sig)return;old&&old.remove();if(!why.length)return;
+ b.querySelectorAll('.review-status').forEach(x=>x.remove());
+ const s=document.createElement('section');s.className='review-status ll-miss';s.dataset.sig=sig;s.setAttribute('role','status');s.innerHTML=`<h3>${X.missH}</h3><ul>${why.map(t=>`<li>${E(t)}</li>`).join('')}</ul>`;b.prepend(s);}
+/* ---------- ubicación ---------- */
+function location(d){const p=state.profile;const full=T(p.state)&&T(p.city)&&T(p.county)&&T(p.zip);
+ const tg=document.getElementById('localLocationToggle');if(tg&&full&&tg.textContent!==X.locChange)tg.textContent=X.locChange;
+ document.querySelectorAll('input#p_county,input[data-profile="county"],input[id$="County"][id*="loc"],input[name="county"]').forEach(inp=>{const host=inp.closest('.field,label')||inp;let a=host.parentElement&&host.parentElement.querySelector(':scope > .ll-county');const z=T(p.zip)||T(document.getElementById('p_zip')?.value);
+  const href='https://www.google.com/search?q='+encodeURIComponent(X.countyQ(z||'zip code'));
+  if(!a){a=document.createElement('p');a.className='small ll-county';a.innerHTML=`<a target="_blank" rel="noopener noreferrer"></a>`;host.after(a);}
+  const link=a.querySelector('a');if(link.getAttribute('href')!==href){link.setAttribute('href',href);link.textContent=X.countyLink(z);}});}
+/* ---------- casillas en vez de listas «Pendiente» ---------- */
+function setupChecklist(){document.querySelectorAll('main details').forEach(det=>{const rows=det.querySelectorAll('label.setuprow');if(!rows.length||det.dataset.llChk)return;det.dataset.llChk='1';
+ const sm=det.querySelector('summary');if(sm)sm.textContent=X.checkSum;const p=document.createElement('p');p.className='small';p.textContent=X.checkP;sm&&sm.after(p);
+ rows.forEach(row=>{const sel=row.querySelector('select');if(!sel)return;sel.style.display='none';const cb=document.createElement('input');cb.type='checkbox';cb.checked=sel.value==='complete';row.classList.add('ll-setup');row.prepend(cb);
+  cb.addEventListener('change',()=>{sel.value=cb.checked?'complete':(sel.dataset.llPrev&&sel.dataset.llPrev!=='complete'?sel.dataset.llPrev:'pending');sel.dispatchEvent(new Event('change',{bubbles:true}));});if(sel.value!=='complete')sel.dataset.llPrev=sel.value;});});}
+/* ---------- panel «Tu negocio en marcha» ---------- */
+const oldDash=v5Dashboard;
+v5Dashboard=function(){const r=oldDash.apply(this,arguments);try{dashPost();}catch(e){console.warn(e);}return r;};
+function dashPost(){const m=document.getElementById('main');if(!m)return;const nx=m.querySelector('.v8-next');const leads=LEADS();
+ if(nx&&nx.querySelector('[data-b3="go"][data-arg="plan"]')){const eb=nx.querySelector('.eyebrow');const ebh=eb?eb.outerHTML:'';
+  nx.innerHTML=leads.length?`${ebh}<h2>${X.dashMoreH}</h2><p>${X.dashMoreP}</p>${B('more',X.dashMore,'',1)}`:`${ebh}<h2>${X.dashFirstH}</h2><p>${X.dashFirstP}</p>${B('newClient',X.dashAdd,'',1)}`;}
+ const act=[...m.querySelectorAll('.actions')].find(a=>a.querySelector('[data-b3="v5newEstimate"]'));
+ if(act&&!act.dataset.ll){act.dataset.ll='1';act.innerHTML=`<button type="button" class="btn primary ll-big" data-ll="newClient" data-arg="">${X.dashAdd}</button>${B3('v5newEstimate',X.dashQuote,'')}${B('jobs',X.dashJob,'')}<a class="btn" href="${X.tpl}" target="_blank" rel="noopener">${X.dashTpl} ↗</a>`;}}
+renderConnections=function(){view='roadmap';render(true);};
+footer=function(){return `<footer class="footer"><span>${X.foot}<br><small>${X.legal}</small></span><section class="ll-backup" aria-labelledby="ll-bk-h"><h3 id="ll-bk-h">${X.bkH}</h3><p class="small">${X.bkP}</p><div class="actions"><button class="btn quiet small" data-action="save-progress">${X.bkSave}</button><button class="btn quiet small" data-action="load-progress">${X.bkLoad}</button><button class="btn quiet small" data-action="transfer-help">${X.bkHow}</button></div><p><button type="button" class="ll-danger" data-action="g2reset">${X.bkReset}</button></p></section></footer>`;};
+function nav(){const n=document.querySelector('nav.nav');if(!n||n.dataset.ll)return;n.dataset.ll='1';
+ n.querySelectorAll('button,a').forEach(b=>{let k=b.dataset.nav||b.dataset.step||(b.classList.contains('reclink')?'res':'');if(b.dataset.step==='firstquote'){b.dataset.step='firstclient';k='firstclient';}
+  if(X.nav[k]){const num=b.querySelector('.num');b.textContent=X.nav[k];if(num)b.prepend(num);}});}
+/* ---------- abrir pasos arriba ---------- */
+const oldOpen=openStep;
+openStep=function(id){if(id!=='services')svcMsg='';const r=oldOpen.apply(this,arguments);const d=dlg();const top=()=>{if(!d)return;d.scrollTop=0;d.querySelectorAll('.dialogbody').forEach(b=>b.scrollTop=0);};top();requestAnimationFrame(top);setTimeout(top,60);return r;};
+function focusLater(sel){let n=0;const go=()=>{const el=document.querySelector(sel);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true});}else if(n++<10)setTimeout(go,60);};setTimeout(go,80);}
+/* ---------- acciones ---------- */
+function openClients(then){openStep('firstclient');then&&setTimeout(then,120);}
+function act(a,arg,t){const w=W();
+ if(a==='newClient'){openClients(()=>{const w=document.getElementById('ll-addwrap');if(w)w.open=true;focusLater('#b3-llnew-alias');});return;}
+ if(a==='jobs'){openClients(()=>{const d=dlg();const c=d&&(d.querySelector('.ll-client[data-stage="booked"]')||d.querySelector('.ll-client[data-stage="done"]'));if(c){c.scrollIntoView({block:'start'});return;}const list=d&&d.querySelector('#ll-list');if(list){const p=document.createElement('p');p.className='note';p.setAttribute('role','status');p.textContent=X.needAccept;list.prepend(p);p.scrollIntoView({block:'center'});}});return;}
+ if(a==='more'){openStep('review');setTimeout(()=>{const d=dlg();const h=d&&[...d.querySelectorAll('h4,h3')].find(x=>/reseña|review/i.test(x.textContent));if(h)h.scrollIntoView({block:'start'});},150);return;}
+ if(a==='goStep'){openStep(arg);return;}
+ if(a==='newSvc'){svcMsg='';const b=dlg()?.querySelector('[data-b3="reviewNewService"]');if(b)b.click();else{try{b3Action('reviewNewService','');}catch(e){}}setTimeout(()=>{const s=dlg()?.querySelector('#b3-service-kind,select');s&&s.scrollIntoView({block:'center'});s&&s.focus();},150);return;}
+ if(a==='nextSvc'){try{v6SelectService(arg);persist();}catch(e){}renderB3Step('pricing');setTimeout(()=>{const o=dlg()?.querySelector('[data-b3="bridgeOpen"][data-arg="pricing"]');o&&o.click();},100);return;}
+ if(a==='add'||a==='addUse'){const d=fromForm('llnew');const box=document.getElementById(a==='add'?'ll-add-msg':'ll-q-msg');
+  if(!d.alias){if(box)box.innerHTML=`<p class="g1-prompt" role="alert">${X.needName}</p>`;focusLater('#b3-llnew-alias');return;}
+  const l=newLead(d);w.forms.llnew={};touch('firstclient');
+  if(a==='addUse'){syncQuote(l);if(d.home.serviceId){try{v6SelectService(d.home.serviceId);}catch(e){}}b3Commit();renderB3Step('firstquote');return;}
+  b3Commit();renderB3Step('firstclient');setTimeout(()=>{const c=document.getElementById('llc-'+l.id);if(c){const p=document.createElement('p');p.className='note';p.setAttribute('role','status');p.textContent=X.added(l.alias);c.prepend(p);c.scrollIntoView({block:'start'});}},60);return;}
+ const l=LEADS().find(x=>x.id===arg);
+ if(a==='qchange'){const f=form('firstquote');delete f.leadId;f.customer='';f.propertyLabel='';persist();renderB3Step('firstquote');return;}
+ if(!l)return;
+ const rerender=()=>{b3Commit();renderB3Step(st()==='firstquote'?'firstquote':'firstclient');};
+ if(a==='edit'){toForm('lledit',l);persist();rerender();setTimeout(()=>focusLater('#b3-lledit-alias'),40);return;}
+ if(a==='cancelEdit'){w.forms.lledit={};persist();rerender();return;}
+ if(a==='saveEdit'){const d=fromForm('lledit');if(!d.alias){focusLater('#b3-lledit-alias');return;}Object.assign(l,{alias:d.alias,address:d.address,phone:d.phone,email:d.email,source:d.source||l.source,home:d.home});w.forms.lledit={};
+  const f=form('firstquote');if(f.leadId===l.id)syncQuote(l);if(st()==='firstquote'&&d.home.serviceId){try{v6SelectService(d.home.serviceId);}catch(e){}}
+  touch('firstclient');rerender();return;}
+ if(a==='quote'){const {q}=rel(l);const h=l.home||{};if(h.serviceId){try{if(selectedService()?.id!==h.serviceId)v6SelectService(h.serviceId);}catch(e){}}
+  if(q){try{b3Action('flowPreview',q.id);return;}catch(e){}}
+  const f=form('firstquote');if(f.leadId!==l.id){w.forms.firstquote={...clone(form('questionnaire'))};}syncQuote(l);persist();openStep('firstquote');return;}
+ if(a==='think'){w.forms.llthink={id:l.id,date:''};persist();rerender();setTimeout(()=>focusLater('#b3-llthink-date'),40);return;}
+ if(a==='thinkSave'){const dt=T(form('llthink').date);if(!dt){focusLater('#b3-llthink-date');return;}l.llThink=dt;const {q}=rel(l);if(q&&['Sent','Follow-up','Draft'].includes(q.status)){if(q.status==='Draft'){q.status='Sent';q.sentOn=q.sentOn||today();}q.status='Follow-up';q.followup=dt;q.response='thinking';}
+  l.g2stage='Quote sent';l.stage='Quote sent';w.forms.llthink={};rerender();return;}
+ if(a==='paid'){const {q,j}=rel(l);const amt=Number(form('llpay')[l.id])||Number(q?.pricing?.price)||0;l.llPaid={amount:amt,date:today()};if(j){j.payments=j.payments||[];if(!j.payments.some(p=>p.llLead===l.id))j.payments.push({date:today(),amount:amt,llLead:l.id});}rerender();return;}
+ if(a==='asked'){l.llReviewAsked=today();rerender();return;}
+ if(a==='toReview'){const {j}=rel(l);if(j){form('g2review').jobId=j.id;form('g2review').leadId=l.id;form('g2review').started=true;}persist();openStep('review');return;}
+ if(a==='again'){const {q}=rel(l);if(q&&q.status==='Declined')q.status='Follow-up';delete l.llThink;l.g2stage='Quote sent';l.stage='Quote sent';rerender();return;}
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ll]');if(t&&t.tagName!=='NAV'&&t.dataset.ll&&t.tagName==='BUTTON'){e.preventDefault();e.stopPropagation();const a=t.dataset.ll,arg=t.dataset.arg||'';
+  if(a==='share'){doShare();return;}
+  if(a==='calcUse'){const u=dlg()?.querySelector('#g2-suggest [data-b3="g2usePrice"]');const save=()=>{const s=dlg()?.querySelector('[data-b3="reviewSavePrice"]');s&&s.click();};if(u){u.click();setTimeout(save,250);}else save();return;}
+  if(a==='calcAdj'){try{reviewPriceDraft.llAdj=!reviewPriceDraft.llAdj;}catch(x){}const p=dlg()?.querySelector('.ll-adjpanel');if(p){p.classList.toggle('ll-adj-hide');if(!p.classList.contains('ll-adj-hide'))p.scrollIntoView({block:'start'});}return;}
+  try{act(a,arg,t);}catch(err){console.warn(err);}return;}
+ const b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.classList.contains('ll-helpidk')){const s=dlg()?.querySelector('[data-g1radio="g2|laborMode|solo"]');s&&s.click();return;}
+ if(b.dataset.b3==='v6selectService'&&st()==='services'){e.preventDefault();e.stopImmediatePropagation();try{v6SelectService(b.dataset.arg);persist();}catch(x){}const s=(W().services||[]).find(x=>x.id===b.dataset.arg);svcMsg=s?(SN(s)):'';renderB3Step('services');return;}
+ if(b.dataset.b3==='service'&&st()==='services'){setTimeout(()=>{const s=selectedService();if(s){svcMsg=SN(s);run();}},150);}
+ if(b.dataset.b3==='copyMessage'&&st()==='firstquote'){const q=previewQuote();if(esQuoteOn(q)){e.preventDefault();e.stopImmediatePropagation();try{navigator.clipboard.writeText(esQuoteMsg(q));b.textContent='Copied';}catch(x){}return;}}
+ if(b.dataset.b3==='createEstimate'&&st()==='firstquote'){const f=form('firstquote');if(!f.leadId){e.preventDefault();e.stopImmediatePropagation();const m=document.getElementById('ll-q-msg');if(m)m.innerHTML=`<p class="g1-prompt" role="alert">${X.qNeedClient}</p>`;document.getElementById('ll-qclient')?.scrollIntoView({block:'start'});return;}}
+ if(b.dataset.b3==='reviewSavePrice'&&pSnap){setTimeout(()=>{let still=false;try{still=!!reviewPriceDraft;}catch(x){}if(!still)restorePricing();},400);}
+ if(b.dataset.b3==='bridgeClose'&&pSnap){setTimeout(()=>{pSnap=null;},50);}
+},true);
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset&&el.dataset.llPick){const l=LEADS().find(x=>x.id===el.value);if(l){syncQuote(l);if(l.home?.serviceId){try{v6SelectService(l.home.serviceId);}catch(x){}}persist();renderB3Step('firstquote');}return;}
+ if(el.dataset&&el.dataset.llEs){const f=form('firstquote');f.language=el.checked?'es':'en';f.llLangSet=true;persist();return;}
+ const g=el.dataset&&el.dataset.g1radio;if(g&&/^(llnew|lledit)\|/.test(g)){e.stopImmediatePropagation();const [fid,key,val]=g.split('|');form(fid)[key]=val;persist();const grp=el.closest('.ll-opts');grp&&grp.querySelectorAll('.ll-opt').forEach(o=>o.classList.toggle('on',o.contains(el)));}
+},true);
+/* ---------- pasadas sobre el DOM ---------- */
+let busy=false;
+function texts(d){if(!d)return;d.querySelectorAll('a[href*="formulario-cliente"],a[href*="client-intake-form"]').forEach(a=>{if(a.dataset.ll)return;a.dataset.ll='1';const host=a.closest('li,div,p')||a.parentElement;const tt=a.querySelector('b,strong')||a;if(tt.childElementCount===0)tt.textContent=X.formT;else{const tn=[...tt.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=X.formT;}const ds=host&&[...host.querySelectorAll('small,span.small,p.small,span')].find(x=>x!==tt&&x.textContent.length>15&&!x.contains(a));if(ds)ds.textContent=X.formD;});}
+function run(){if(busy)return;busy=true;try{style();nav();const d=dlg();setupChecklist();location(d);
+ const td=document.getElementById('testDialog');if(td&&!td.dataset.ll){td.querySelectorAll('p').forEach(p=>{if(/en la barra de arriba|in the bar at the top|bar above/.test(p.innerHTML)){p.innerHTML=p.innerHTML.replace(/en la barra de arriba|in the bar at the top|in the bar above/,X.topBar);td.dataset.ll='1';}});}
+ if(!ES){const pl=document.getElementById('p_language');const fl=pl&&(pl.closest('.field')||pl.parentElement);if(fl&&fl.style.display!=='none')fl.style.display='none';}
+ if(d&&d.open){calcLayout(d);pricingNext(d);servicesOk(d);missingBox(d);shareBox(d);esBox(d);texts(d);}
+ }catch(e){console.warn('llflow',e);}finally{busy=false;}}
+new MutationObserver(()=>{if(!busy)requestAnimationFrame(run);}).observe(document.body,{childList:true,subtree:true});
+try{if(!(dlg()&&dlg().open))render();}catch(e){}
 run();
 })();
 </script><!--LLFIX-END-->

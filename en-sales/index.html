@@ -1091,7 +1091,7 @@
             opts[i].classList.toggle('sel', isSel);
             opts[i].setAttribute('aria-pressed', isSel ? 'true' : 'false');
             var lbl = opts[i].querySelector('.ql');
-            if (lbl) lbl.textContent = isSel ? 'Tu respuesta ✓' : 'My answer';
+            if (lbl) lbl.textContent = isSel ? 'Your answer ✓' : 'My answer';
           }
           optsWrap.classList.add('picked');
           vTitle.textContent = v.title;
