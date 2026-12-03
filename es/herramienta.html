@@ -4821,6 +4821,17 @@ b3Action=function(action,arg=''){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 <!--LLFIX-START--><script>window.LLFIX_LANG='es';</script><script>/* llfix: ayudas, flujo de decisión, listas sin contradicciones, dominios, cuenta personal, enlaces en pestaña nueva */
 (function(){
 'use strict';
@@ -5186,6 +5197,42 @@ main,.dialogbody{overflow-wrap:break-word}
 .ll-switch input{width:22px;height:22px}
 .ll-ok{border-left:4px solid #17634e}
 .ll-share .btn{min-height:48px}
+.ll-dash{display:grid;gap:14px;margin:4px 0 18px}
+.ll-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(24,61,54,.05),0 8px 22px rgba(24,61,54,.07)}
+.ll-dash .ll-h{font-size:12px;letter-spacing:.08em;font-weight:800;color:var(--muted);margin:0 0 10px}
+.ll-hero{background:linear-gradient(155deg,var(--green),#0e4a3a);color:#fff;border:0}
+.ll-hero .eyebrow{color:#cfe6d9;margin:0}
+.ll-hero h1{color:#fff;font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:4px 0 6px;overflow-wrap:anywhere}
+.ll-hero p{margin:0;color:#e3f0e7}
+.ll-hero .btn.ll-steps{margin-top:14px;width:100%;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+.ll-dash svg{width:24px;height:24px;flex:none}
+.ll-next{border:2px solid var(--green)}
+.ll-next h2{font-size:22px;margin:0 0 6px;letter-spacing:-.3px}
+.ll-next p{margin:10px 0 0}
+.ll-next .btn.primary{width:100%;min-height:54px;font-size:17px;margin-top:14px}
+.ll-chip{display:inline-block;background:var(--mint);color:var(--green);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:750}
+.ll-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ll-tile{background:var(--cream);border-radius:14px;padding:14px 12px;min-width:0}
+.ll-tile b{display:block;font-size:27px;line-height:1.1;color:var(--ink);letter-spacing:-.5px;overflow-wrap:anywhere}
+.ll-tile span{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:var(--muted)}
+.ll-qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ll-qa .btn{flex-direction:column;justify-content:center;min-height:88px;gap:6px;margin:0;width:100%;font-size:14.5px;line-height:1.25;text-align:center;border-radius:14px;padding:12px 8px;color:var(--ink);box-shadow:none}
+.ll-qa .btn svg{color:var(--green)}
+.ll-pipe2 details,.ll-pipe2 .ll-row0{border-top:1px solid var(--line)}
+.ll-pipe2 summary,.ll-pipe2 .ll-row0{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:4px 2px;font-weight:650;cursor:pointer}
+.ll-pipe2 .ll-row0{color:var(--muted);font-weight:500;cursor:default}
+.ll-pipe2 summary::-webkit-details-marker{display:none}
+.ll-count{min-width:32px;height:32px;border-radius:999px;background:var(--mint);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.ll-row0 .ll-count{background:var(--cream);color:var(--muted)}
+.ll-pipe2 ul{list-style:none;margin:0 0 10px;padding:0}
+.ll-linkbtn{background:none;border:0;padding:10px 2px;min-height:44px;color:var(--green);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer;text-align:left}
+.ll-pipe2 .actions{margin-top:10px}.ll-pipe2 .actions .btn{width:100%}
+.ll-empty{color:var(--muted);margin:0}
+.ll-more>summary{font-weight:750;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.ll-more>*:not(summary){margin-top:12px}
+
+@media(max-width:860px){.sidebar::before,.sidebar::after{content:none!important;display:none!important}}
+.ll-sheettext{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid #9bb;border-radius:8px}
 .ll-adj-hide{display:none!important}
 .ll-setup input{width:22px;height:22px;flex:0 0 auto}.ll-setup{display:flex;gap:10px;align-items:center;min-height:44px}
 @media(max-width:900px){
@@ -5199,7 +5246,7 @@ function style(){if(document.getElementById('llflow-css'))return;const s=documen
 /* ---------- utilidades ---------- */
 function rel(l){try{return v10Related(l)||{};}catch(e){return {};}}
 function jobPaid(j){return !!(j&&((j.payments||[]).length||(j.review&&(()=>{try{return v5Payment(j).paid;}catch(e){return false;}})())));}
-function stage(l){let s='Lead';try{s=G2C.stageOf(l);}catch(e){}const {j}=rel(l);
+function stage(l){let s='Lead';try{s=G2C.stageOf(l);}catch(e){}const j=payJob(l);
  if(s==='Declined')return 'declined';
  if(['Completed','Recurring'].includes(s)||j?.completed){if(l.llReviewAsked)return 'review';if(l.llPaid||jobPaid(j))return 'paid';return 'done';}
  if(s==='Booked')return 'booked';
@@ -5235,6 +5282,67 @@ function followBlock(l,open){const N=G1.firstName(l.alias)||'';const es=`¡Hola$
 const B=(a,label,arg,primary)=>`<button type="button" class="btn${primary?' primary':''}" data-ll="${a}" data-arg="${E(arg||'')}">${label}</button>`;
 const B3=(a,label,arg,primary)=>`<button type="button" class="btn${primary?' primary':''}" data-b3="${a}" data-arg="${E(arg||'')}">${label}</button>`;
 function dateText(d){try{return E(G1.dateParts(d)?.[ES?'es':'en']||d);}catch(e){return E(d);}}
+
+/* ---------- pagos: un solo registro (j.payments) ---------- */
+const PM=[['cash',ES?('Efectivo'):('Cash')],['zelle','Zelle'],['transfer',ES?('Transferencia'):('Bank transfer')],['card',ES?('Tarjeta'):('Card')],['check',ES?('Cheque'):('Check')],['other',ES?('Otro'):('Other')]];
+const PMT=k=>(PM.find(x=>x[0]===k)||[,''])[1];
+const PX={methodQ:ES?('¿Cómo te pagó?'):('How did they pay?'),needAmt:ES?('Escribe cuánto te pagó. Si todavía no te paga, déjalo así y vuelve cuando te pague.'):('Enter how much they paid you. If they haven’t paid yet, leave it and come back when they do.'),
+ paidLine:(a,m)=>ES?(`Te pagó ${a}${m?' · '+m:''}.`):(`They paid you ${a}${m?' · '+m:''}.`),payEdit:ES?('Cambiar el pago'):('Change the payment'),
+ sheet:ES?('Copiar para mi hoja'):('Copy for my spreadsheet'),copied:ES?('Copiado. Pégalo en tu plantilla, en la pestaña «Movimientos», en la primera fila vacía (columna Fecha).'):('Copied. Paste it into your template, on the “Transactions” tab, in the first empty row (Date column).'),
+ noClip:ES?('Tu teléfono no dejó copiar solo. Mantén el dedo sobre el texto, elige «Copiar» y pégalo en tu plantilla.'):('Your phone didn’t let us copy it. Press and hold the text, choose “Copy,” and paste it into your template.'),
+ openTpl:ES?('Abrir mi plantilla'):('Open my template'),dl:ES?('Descargar mis pagos'):('Download my payments'),dlNone:ES?('Todavía no tienes pagos anotados.'):('You don’t have any payments recorded yet.'),
+ dlNote:ES?('Se guarda un archivo CSV que abre en Excel y en Google Sheets.'):('Saves a CSV file that opens in Excel and Google Sheets.'),
+ head:ES?(['Fecha','Descripción','Cliente/Proveedor','Entró','Salió','Categoría','Recibo guardado','Nota']):(['Date','Description','Client/Vendor','Money in','Money out','Category','Receipt saved','Note']),
+ desc:sv=>/limpieza|cleaning/i.test(sv)?sv:(ES?(`Limpieza: ${sv}`):(`Cleaning: ${sv}`)),paidWith:m=>ES?(m==='Efectivo'?'Pagó en efectivo':`Pagó con ${m}`):(m==='Cash'?'Paid in cash':`Paid by ${m}`),adj:ES?('Ajuste de cobro'):('Payment adjustment'),
+ nPaid:a=>ES?(`Trabajo hecho · te pagó ${a}. Agradécele y pídele una reseña.`):(`Job done · they paid you ${a}. Thank them and ask for a review.`),nUnpaid:ES?('Trabajo hecho. Anota cuánto te pagó.'):('Job done. Write down how much they paid you.'),
+ bPaid:ES?('Ver su tarjeta'):('See their card'),bUnpaid:ES?('Anotar el pago'):('Record the payment'),fileName:ES?('mis-pagos.csv'):('my-payments.csv'),
+ catPay:ES?('Cobro de limpieza'):('Cleaning payment'),catTip:ES?('Propina'):('Tip'),catOther:ES?('Otro ingreso'):('Other income')};
+function qOf(j){try{return estimate(j.estimateId);}catch(e){return null;}}
+function payJob(l){const {j}=rel(l);if(j)return j;const nm=T(l.alias).toLowerCase();if(!nm)return null;return (W().jobs||[]).filter(x=>{const e=qOf(x);return e&&!e.leadId&&T(e.property?.customer).toLowerCase()===nm;}).at(-1)||null;}
+function leadOfJob(j){return LEADS().find(l=>payJob(l)===j)||null;}
+function paySum(j){return (j?.payments||[]).reduce((s,p)=>s+(Number(p.amount)||0),0);}
+function recordPay(l,amount,method,date){const w=W();date=date||today();amount=Number(amount)||0;const j=payJob(l);
+ if(j){j.payments=(j.payments||[]).filter(p=>p.llLead!==l.id);j.payments.push({date,amount,method:method||'',llLead:l.id});if(j.review&&j.review.receivedAmount!==undefined&&j.review.receivedAmount!=='')j.review.receivedAmount=paySum(j);}
+ else{w.ledger=(w.ledger||[]).filter(r=>r.llLead!==l.id);const q=rel(l).q;w.ledger.push({id:uid('mov'),kind:'income',date,description:PX.desc(SVN(q)),amount,category:(typeof CATEGORIES!=='undefined'?CATEGORIES[0]:''),sample:'no',llLead:l.id,method:method||''});}
+ l.llPaid={amount,date,method:method||''};persist();}
+function unPay(l){const w=W();const j=payJob(l);if(j)j.payments=(j.payments||[]).filter(p=>p.llLead!==l.id);w.ledger=(w.ledger||[]).filter(r=>r.llLead!==l.id);delete l.llPaid;persist();}
+function SVN(q){const s=q?.service;return T(s?.[ES?'name':'nameEn']||s?.name)||(ES?'limpieza de casa':'house cleaning');}
+function paySync(){let w;try{w=W();}catch(e){return false;}if(!w||!w.jobs)return false;const before=JSON.stringify(w.jobs.map(j=>[j.payments,j.review?.receivedAmount]));const L=w.ledger||[];
+ for(const r of L){if(r.kind!=='income'||r.sample==='yes'||!r.jobId)continue;const j=w.jobs.find(x=>x.id===r.jobId);if(!j)continue;j.payments=j.payments||[];const a=Number(r.amount)||0;const p=j.payments.find(p=>p.ledgerId===r.id);if(!p)j.payments.push({date:r.date||today(),amount:a,ledgerId:r.id});else{p.amount=a;p.date=r.date||p.date;}}
+ for(const j of w.jobs){if(!j.payments)continue;j.payments=j.payments.filter(p=>!p.ledgerId||L.some(r=>r.id===p.ledgerId&&r.jobId===j.id&&r.sample!=='yes'&&r.kind==='income'));
+  if(j.review&&j.review.receivedAmount!==undefined&&j.review.receivedAmount!==''&&j.payments.some(p=>p.llLead||p.ledgerId)){const base=j.payments.filter(p=>p.kind!=='recorded_collection_adjustment');const sum=base.reduce((s,p)=>s+(Number(p.amount)||0),0);const t=Number(j.review.receivedAmount)||0;
+   if(sum>=t){j.payments=base;if(sum>t)j.review.receivedAmount=sum;}else{j.payments=[...base,{date:j.review.reviewedOn||today(),amount:t-sum,kind:'recorded_collection_adjustment'}];}}}
+ const ch=before!==JSON.stringify(w.jobs.map(j=>[j.payments,j.review?.receivedAmount]));if(ch){try{persist();}catch(e){}}return ch;}
+function mdY(d){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${m[2]}/${m[3]}/${m[1]}`:T(d);}
+function catOf(c){c=T(c);if(/propina|tip/i.test(c))return PX.catTip;if(!c||/limpieza|cleaning|mudanza|move/i.test(c))return PX.catPay;return PX.catOther;}
+function payRows(only){const w=W(),out=[];const L=w.ledger||[];
+ for(const j of (w.jobs||[])){const q=qOf(j);const l=leadOfJob(j);const cl=T(q?.property?.customer)||T(l?.alias);
+  for(const p of (j.payments||[])){if(only&&!only(p,j))continue;const a=Number(p.amount)||0;if(!a)continue;const r=p.ledgerId?L.find(x=>x.id===p.ledgerId):null;
+   const m=PMT(p.method||r?.method||'');out.push({date:p.date,row:[mdY(p.date),r?T(r.description):PX.desc(SVN(q)),cl,String(a),'',r?catOf(r.category):PX.catPay,'',p.kind==='recorded_collection_adjustment'?PX.adj:(m?PX.paidWith(m):'')]});}}
+ for(const r of L){if(r.kind!=='income'||r.sample==='yes'||r.jobId)continue;if(only&&!only({llLead:r.llLead,ledger:r},null))continue;const l=r.llLead?LEADS().find(x=>x.id===r.llLead):null;const m=PMT(r.method||'');
+  out.push({date:r.date,row:[mdY(r.date),T(r.description),T(l?.alias),String(Number(r.amount)||0),'',catOf(r.category),'',m?PX.paidWith(m):'']});}
+ return out.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>x.row.map(c=>String(c).replace(/[\t\r\n]+/g,' ')));}
+function sheetBox(host,text){let box=host.querySelector('.ll-sheetbox');if(!box){box=document.createElement('div');box.className='ll-sheetbox';host.appendChild(box);}
+ const tpl=`<a href="${X.tpl}" target="_blank" rel="noopener">${PX.openTpl} ↗</a>`;
+ const fail=()=>{box.innerHTML=`<p class="small" role="status">${PX.noClip}</p><textarea readonly rows="2" class="ll-sheettext" aria-label="${E(PX.sheet)}"></textarea><p class="small">${tpl}</p>`;const ta=box.querySelector('textarea');ta.value=text;ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}};
+ const ok=()=>{box.innerHTML=`<p class="ll-ok" role="status">✓ ${PX.copied}</p><p class="small">${tpl}</p>`;};
+ try{if(navigator.clipboard&&window.isSecureContext!==false){navigator.clipboard.writeText(text).then(ok,()=>{legacy()?ok():fail();});}else{legacy()?ok():fail();}}catch(e){fail();}
+ function legacy(){try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');ta.remove();return r;}catch(e){return false;}}}
+function downloadPays(btn){const rows=payRows();const host=btn.parentElement;let note=host.querySelector('.ll-dlnote');if(!note){note=document.createElement('p');note.className='small ll-dlnote';note.setAttribute('role','status');btn.after(note);}
+ if(!rows.length){note.textContent=PX.dlNone;return;}
+ const q=c=>/[",\n;]/.test(c)?`"${c.replace(/"/g,'""')}"`:c;const csv='\ufeff'+[PX.head,...rows].map(r=>r.map(q).join(',')).join('\r\n')+'\r\n';
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=PX.fileName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);
+ note.textContent='✓ '+PX.dlNote;window.__llLastCsv=csv;}
+const oldNext=typeof v8NextActions==='function'?v8NextActions:null;
+if(oldNext)v8NextActions=function(){paySync();const items=oldNext.apply(this,arguments)||[];return items.map(it=>{if(it.action!=='v8openReview')return it;const j=(W().jobs||[]).find(x=>x.id===it.arg);if(!j||!j.completed||j.review)return it;const l=leadOfJob(j);if(!l)return it;
+ return jobPaid(j)||l.llPaid?{...it,text:PX.nPaid(MO(paySum(j)||l.llPaid?.amount||0)),action:'llLeadCard',arg:l.id,button:PX.bPaid,priority:Math.max(3,it.priority||0)}:{...it,text:PX.nUnpaid,action:'llLeadCard',arg:l.id,button:PX.bUnpaid};}).sort((a,b)=>(a.priority||0)-(b.priority||0));};
+
+/* paso 18: anotar el pago aquí también (mismo registro) */
+if(typeof reviewUI==='function'){const oldRev=reviewUI;reviewUI=function(){const html=oldRev.apply(this,arguments);try{const r=form('g2review');const w=W();const j=(w.jobs||[]).find(x=>x.id===r.jobId&&x.completed)||(w.jobs||[]).filter(x=>x.completed).at(-1);if(!j)return html;const l=(r.leadId&&LEADS().find(x=>x.id===r.leadId))||leadOfJob(j);if(!l)return html;
+ const paid=l.llPaid||paySum(j)>0;let box;
+ if(paid){const amt=l.llPaid?.amount??paySum(j);box=`<section class="g1-card ll-revpay"><h4>${ES?('Pago'):('Payment')}</h4><p><b>${PX.paidLine(MO(amt),PMT(l.llPaid?.method))}</b></p><div class="actions">${B('sheet',PX.sheet,l.id)}</div><div class="ll-sheethost" data-ll-sheet="${E(l.id)}"></div></section>`;}
+ else{const pf=form('llpay');if(pf[l.id]===undefined||pf[l.id]===''){const q=qOf(j);pf[l.id]=Number(q?.pricing?.price)||'';}box=`<section class="g1-card ll-revpay"><h4>${ES?('¿Ya te pagó?'):('Have they paid you?')}</h4>${field('llpay',l.id,X.paidQ,'number')}${field('llpaym',l.id,PX.methodQ,'text',PM)}<p class="small" id="ll-paymsg-${E(l.id)}"></p>${B('paid',X.paidBtn,l.id,1)}</section>`;}
+ return box+html;}catch(e){console.warn(e);return html;}};}
 /* ---------- paso 16: Mis clientes ---------- */
 function card(l){const s=stage(l),{q,j}=rel(l),id=l.id,ed=form('lledit').id===id;let body='',acts='';
  const date=j?.confirmation?.date||l.date;const when=date?` · ${dateText(date)}${(j?.confirmation?.time||l.time)?' · '+E(j?.confirmation?.time||l.time):''}`:'';
@@ -5249,8 +5357,9 @@ function card(l){const s=stage(l),{q,j}=rel(l),id=l.id,ed=form('lledit').id===id
   else acts=B3('g2bookOpen',X.accepted,id,1)+(s==='sent'?B('think',X.thinkBtn,id):'')+B3('g2stage',X.declined,id+'|Declined');}
  else if(s==='booked'){body=msgBlock(3,l,X.confirmMsg,1)+msgBlock(4,l,X.remindMsg,0);acts=B3('g2done',X.doneBtn,id,1);}
  else if(s==='done'){const pf=form('llpay');if(pf[id]===undefined||pf[id]===''){pf[id]=Number(q?.pricing?.price)||'';}
-  body=`${field('llpay',id,X.paidQ,'number')}<p class="small">${X.paidNote}</p>`;acts=B('paid',X.paidBtn,id,1);}
- else if(s==='paid'){body=msgBlock(7,l,X.thanksMsg,1)+msgBlock(8,l,X.reviewMsg,1);acts=B('asked',X.askedBtn,id,1);}
+  const pm=form('llpaym');if(!pm[id]){const ms=q?.payment?.methods||[];const hit=PM.find(x=>ms.some(m=>new RegExp(x[0],'i').test(String(m))));if(hit)pm[id]=hit[0];}
+  body=`${field('llpay',id,X.paidQ,'number')}${field('llpaym',id,PX.methodQ,'text',PM)}<p class="small" id="ll-paymsg-${E(id)}"></p><p class="small">${X.paidNote}</p>`;acts=B('paid',X.paidBtn,id,1);}
+ else if(s==='paid'){const pj=payJob(l);const amt=l.llPaid?.amount??paySum(pj);body=`<p><b>${PX.paidLine(MO(amt),PMT(l.llPaid?.method))}</b></p><div class="actions">${B('sheet',PX.sheet,id)}${l.llPaid?B('payEdit',PX.payEdit,id):''}</div><div class="ll-sheethost" data-ll-sheet="${E(id)}"></div>`+msgBlock(7,l,X.thanksMsg,1)+msgBlock(8,l,X.reviewMsg,1);acts=B('asked',X.askedBtn,id,1);}
  else if(s==='review'){body=`<p>${X.reviewDone}</p>`;acts=B('toReview',X.toReview,id,1);}
  else if(s==='declined'){body=`<p class="small">${X.declinedNote}</p>`;acts=B('again',X.again,id);}
  const sum=summary(l),ct=contacts(l);
@@ -5397,12 +5506,42 @@ function setupChecklist(){document.querySelectorAll('main details').forEach(det=
   cb.addEventListener('change',()=>{sel.value=cb.checked?'complete':(sel.dataset.llPrev&&sel.dataset.llPrev!=='complete'?sel.dataset.llPrev:'pending');sel.dispatchEvent(new Event('change',{bubbles:true}));});if(sel.value!=='complete')sel.dataset.llPrev=sel.value;});});}
 /* ---------- panel «Tu negocio en marcha» ---------- */
 const oldDash=v5Dashboard;
-v5Dashboard=function(){const r=oldDash.apply(this,arguments);try{dashPost();}catch(e){console.warn(e);}return r;};
-function dashPost(){const m=document.getElementById('main');if(!m)return;const nx=m.querySelector('.v8-next');const leads=LEADS();
- if(nx&&nx.querySelector('[data-b3="go"][data-arg="plan"]')){const eb=nx.querySelector('.eyebrow');const ebh=eb?eb.outerHTML:'';
-  nx.innerHTML=leads.length?`${ebh}<h2>${X.dashMoreH}</h2><p>${X.dashMoreP}</p>${B('more',X.dashMore,'',1)}`:`${ebh}<h2>${X.dashFirstH}</h2><p>${X.dashFirstP}</p>${B('newClient',X.dashAdd,'',1)}`;}
- const act=[...m.querySelectorAll('.actions')].find(a=>a.querySelector('[data-b3="v5newEstimate"]'));
- if(act&&!act.dataset.ll){act.dataset.ll='1';act.innerHTML=`<button type="button" class="btn primary ll-big" data-ll="newClient" data-arg="">${X.dashAdd}</button>${B3('v5newEstimate',X.dashQuote,'')}${B('jobs',X.dashJob,'')}<a class="btn" href="${X.tpl}" target="_blank" rel="noopener">${X.dashTpl} ↗</a>`;}}
+v5Dashboard=function(){try{paySync();}catch(e){}const r=oldDash.apply(this,arguments);try{dashPost();}catch(e){console.warn(e);}return r;};
+const IC={user:'<path d="M15 19c0-2.8-2.7-5-6-5s-6 2.2-6 5"/><circle cx="9" cy="8" r="3.5"/><path d="M19 8v6M16 11h6"/>',doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',grid:'<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5V20"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const DX={eb:ES?('MI NEGOCIO'):('MY BUSINESS'),steps:n=>ES?(`Ver los ${n} pasos`):(`See all ${n} steps`),
+ status:(d,n,c)=>ES?(`${d} de ${n} pasos listos · ${c} ${c===1?'cliente activo':'clientes activos'}`):(`${d} of ${n} steps done · ${c} active ${c===1?'client':'clients'}`),
+ next:ES?('LO PRÓXIMO'):('NEXT UP'),noneH:ES?('Todavía no tienes clientes'):('No clients yet'),noneP:ES?('Cuando alguien te pida precio, anótalo aquí. Te decimos qué sigue en cada etapa.'):('When someone asks you for a price, add them here. We show you what comes next at each stage.'),
+ okH:ES?('Todo al día'):('All caught up'),okP:ES?('Nadie espera algo de ti ahora. Pide reseñas y recomendaciones para conseguir otro cliente.'):('Nobody is waiting on you right now. Ask for reviews and referrals to get another client.'),okB:ES?('Pedir reseñas y recomendaciones'):('Ask for reviews and referrals'),
+ askedT:ES?('Te pidió precio. Prepara su cotización.'):('Asked you for a price. Prepare their estimate.'),askedB:ES?('Preparar su cotización'):('Prepare their estimate'),
+ month:ES?('ESTE MES'):('THIS MONTH'),tJobs:ES?('trabajos hechos'):('jobs done'),tCol:ES?('cobrado'):('collected'),tWait:ES?('cotizaciones esperando respuesta'):('estimates waiting'),tRep:ES?('clientes que repiten'):('repeat clients'),
+ pipe:ES?('MIS CLIENTES POR ETAPA'):('MY CLIENTS BY STAGE'),pipeNone:ES?('Todavía no tienes clientes.'):('No clients yet.'),allClients:ES?('Ver todos mis clientes'):('See all my clients'),
+ qa:ES?('ACCIONES RÁPIDAS'):('QUICK ACTIONS'),aAdd:ES?('Agregar cliente'):('Add client'),aQuote:ES?('Nueva cotización'):('New estimate'),aPay:ES?('Anotar un pago'):('Log a payment'),aDl:ES?('Descargar mis pagos'):('Download payments'),aTpl:ES?('Abrir mi plantilla'):('Open my template'),aSteps:ES?('Ver todos los pasos'):('See all steps'),
+ more:ES?('Más detalles'):('More details'),payNone:ES?('Cuando termines un trabajo, aquí anotas cuánto te pagó.'):('When you finish a job, you record what they paid you here.')};
+function dashPost(){const m=document.getElementById('main');if(!m||m.querySelector('.ll-dash'))return;const leads=LEADS();
+ const demo=m.querySelector('.v6-demo'),quiet=m.querySelector('.v8-quiet'),learn=m.querySelector('#ownerLearning'),foot=m.querySelector('footer');
+ const monthSec=[...m.querySelectorAll('section')].find(x=>x.querySelector('.v8-month'));const monthDet=monthSec&&monthSec.querySelector('details');
+ let ms={};try{ms=v5MonthStats();}catch(e){}
+ const stg={};leads.forEach(l=>{let k=stage(l);if(k==='review')k='paid';(stg[k]=stg[k]||[]).push(l);});
+ const active=leads.filter(l=>!['declined','review'].includes(stage(l))).length;const done=steps.filter(x=>state.steps[x.id]?.status==='complete').length;
+ const biz=T(state.profile.businessName)||(ES?'Mi negocio':'My business');
+ const hero=`<section class="ll-card ll-hero"><p class="eyebrow">${DX.eb}</p><h1>${E(biz)}</h1><p>${DX.status(done,steps.length,active)}</p><button type="button" class="btn ll-steps" data-b3="v5route" data-arg="">${ico('list')}<span>${DX.steps(steps.length)}</span></button></section>`;
+ let items=[];try{items=v8NextActions()||[];}catch(e){}
+ let it=items[0];if(it&&(it.priority||0)>=3&&(leads.some(l=>stage(l)==='asked')))it=null;let next;
+ const chip=l=>l?`<span class="ll-chip">${E(X.stage[stage(l)]||'')}</span>`:'';
+ if(!it&&leads.length&&!leads.some(l=>stage(l)==='asked'))it=items[0];
+ if(it){const l=leads.find(x=>T(x.alias).toLowerCase()===T(it.label).toLowerCase())||(it.action==='llLeadCard'?leads.find(x=>x.id===it.arg):null);
+  next=`<section class="ll-card ll-next"><p class="ll-h">${DX.next}</p><h2>${E(it.label||'')}</h2>${chip(l)}<p>${E(it.text||'')}</p>${B3(it.action,E(it.button||''),it.arg,1)}</section>`;}
+ else if(!leads.length)next=`<section class="ll-card ll-next"><p class="ll-h">${DX.next}</p><h2>${DX.noneH}</h2><p>${DX.noneP}</p>${B('newClient',DX.aAdd,'',1)}</section>`;
+ else{const a=(stg.asked||[])[0];next=a?`<section class="ll-card ll-next"><p class="ll-h">${DX.next}</p><h2>${E(a.alias)}</h2>${chip(a)}<p>${DX.askedT}</p>${B('quote',DX.askedB,a.id,1)}</section>`:`<section class="ll-card ll-next"><p class="ll-h">${DX.next}</p><h2>${DX.okH}</h2><p>${DX.okP}</p>${B('more',DX.okB,'',1)}</section>`;}
+ const waiting=(stg.sent||[]).length+(stg.thinking||[]).length;
+ const tiles=`<section class="ll-card"><p class="ll-h">${DX.month}</p><div class="ll-tiles"><div class="ll-tile"><b>${Number(ms.completed)||0}</b><span>${DX.tJobs}</span></div><div class="ll-tile"><b>${MO(Number(ms.collected)||0)||money(Number(ms.collected)||0)}</b><span>${DX.tCol}</span></div><div class="ll-tile"><b>${waiting}</b><span>${DX.tWait}</span></div><div class="ll-tile"><b>${Number(ms.recurring)||0}</b><span>${DX.tRep}</span></div></div></section>`;
+ const order=['asked','sent','thinking','booked','done','paid','declined'];
+ const pipe=`<section class="ll-card ll-pipe2"><p class="ll-h">${DX.pipe}</p>${leads.length?order.map(k=>{const ls=stg[k]||[];const lab=E(X.stage[k]);return ls.length?`<details><summary><span>${lab}</span><b class="ll-count">${ls.length}</b></summary><ul>${ls.map(l=>`<li><button type="button" class="ll-linkbtn" data-b3="llLeadCard" data-arg="${E(l.id)}">${E(l.alias)}</button></li>`).join('')}</ul></details>`:`<div class="ll-row0"><span>${lab}</span><b class="ll-count">0</b></div>`;}).join('')+`<div class="actions">${B('clients',DX.allClients,'')}</div>`:`<p class="ll-empty">${DX.pipeNone}</p>`}</section>`;
+ const qa=`<section class="ll-card"><p class="ll-h">${DX.qa}</p><div class="ll-qa"><button type="button" class="btn" data-ll="newClient" data-arg="">${ico('user')}<span>${DX.aAdd}</span></button><button type="button" class="btn" data-b3="v5newEstimate" data-arg="">${ico('doc')}<span>${DX.aQuote}</span></button><button type="button" class="btn" data-ll="logPay" data-arg="">${ico('cash')}<span>${DX.aPay}</span></button><button type="button" class="btn" data-ll="dlPays" data-arg="">${ico('dl')}<span>${DX.aDl}</span></button><a class="btn" href="${X.tpl}" target="_blank" rel="noopener">${ico('grid')}<span>${DX.aTpl} ↗</span></a><button type="button" class="btn" data-b3="v5route" data-arg="">${ico('list')}<span>${DX.aSteps}</span></button></div></section>`;
+ const wrap=document.createElement('div');wrap.className='ll-dash';wrap.innerHTML=hero+next+qa+tiles+pipe;
+ const det=document.createElement('details');det.className='ll-card ll-more';det.innerHTML=`<summary>${DX.more}</summary>`;[monthDet,quiet,learn].forEach(n=>n&&det.appendChild(n));if(det.children.length>1)wrap.appendChild(det);
+ m.innerHTML='';if(demo)m.appendChild(demo);m.appendChild(wrap);if(foot)m.appendChild(foot);}
 renderConnections=function(){view='roadmap';render(true);};
 footer=function(){return `<footer class="footer"><span>${X.foot}<br><small>${X.legal}</small></span><section class="ll-backup" aria-labelledby="ll-bk-h"><h3 id="ll-bk-h">${X.bkH}</h3><p class="small">${X.bkP}</p><div class="actions"><button class="btn quiet small" data-action="save-progress">${X.bkSave}</button><button class="btn quiet small" data-action="load-progress">${X.bkLoad}</button><button class="btn quiet small" data-action="transfer-help">${X.bkHow}</button></div><p><button type="button" class="ll-danger" data-action="g2reset">${X.bkReset}</button></p></section></footer>`;};
 function nav(){const n=document.querySelector('nav.nav');if(!n||n.dataset.ll)return;n.dataset.ll='1';
@@ -5429,7 +5568,7 @@ function act(a,arg,t){const w=W();
  const l=LEADS().find(x=>x.id===arg);
  if(a==='qchange'){const f=form('firstquote');delete f.leadId;f.customer='';f.propertyLabel='';persist();renderB3Step('firstquote');return;}
  if(!l)return;
- const rerender=()=>{b3Commit();renderB3Step(st()==='firstquote'?'firstquote':'firstclient');};
+ const rerender=()=>{b3Commit();renderB3Step(['firstquote','review'].includes(st())?st():'firstclient');};
  if(a==='edit'){toForm('lledit',l);persist();rerender();setTimeout(()=>focusLater('#b3-lledit-alias'),40);return;}
  if(a==='cancelEdit'){w.forms.lledit={};persist();rerender();return;}
  if(a==='saveEdit'){const d=fromForm('lledit');if(!d.alias){focusLater('#b3-lledit-alias');return;}Object.assign(l,{alias:d.alias,address:d.address,phone:d.phone,email:d.email,source:d.source||l.source,home:d.home});w.forms.lledit={};
@@ -5441,17 +5580,25 @@ function act(a,arg,t){const w=W();
  if(a==='think'){w.forms.llthink={id:l.id,date:''};persist();rerender();setTimeout(()=>focusLater('#b3-llthink-date'),40);return;}
  if(a==='thinkSave'){const dt=T(form('llthink').date);if(!dt){focusLater('#b3-llthink-date');return;}l.llThink=dt;const {q}=rel(l);if(q&&['Sent','Follow-up','Draft'].includes(q.status)){if(q.status==='Draft'){q.status='Sent';q.sentOn=q.sentOn||today();}q.status='Follow-up';q.followup=dt;q.response='thinking';}
   l.g2stage='Quote sent';l.stage='Quote sent';w.forms.llthink={};rerender();return;}
- if(a==='paid'){const {q,j}=rel(l);const amt=Number(form('llpay')[l.id])||Number(q?.pricing?.price)||0;l.llPaid={amount:amt,date:today()};if(j){j.payments=j.payments||[];if(!j.payments.some(p=>p.llLead===l.id))j.payments.push({date:today(),amount:amt,llLead:l.id});}rerender();return;}
+ if(a==='paid'){const amt=Number(form('llpay')[l.id]);if(!(amt>0)){const m=document.getElementById('ll-paymsg-'+l.id);if(m){m.innerHTML=`<span class="g1-prompt" role="alert">${PX.needAmt}</span>`;}focusLater('#b3-llpay-'+CSS.escape(l.id));return;}recordPay(l,amt,form('llpaym')[l.id]||'');rerender();return;}
+ if(a==='payEdit'){form('llpay')[l.id]=l.llPaid?.amount||'';form('llpaym')[l.id]=l.llPaid?.method||'';unPay(l);rerender();return;}
+ if(a==='sheet'){const j=payJob(l);let rows=payRows((p,jj)=>p.llLead===l.id||(jj&&jj===j));if(!rows.length&&l.llPaid)rows=[[mdY(l.llPaid.date),PX.desc(SVN(rel(l).q)),T(l.alias),String(l.llPaid.amount),'',PX.catPay,'',PMT(l.llPaid.method)?PX.paidWith(PMT(l.llPaid.method)):'']];const host=document.querySelector(`[data-ll-sheet="${CSS.escape(l.id)}"]`)||t.parentElement;sheetBox(host,rows.map(r=>r.join('\t')).join('\n'));return;}
  if(a==='asked'){l.llReviewAsked=today();rerender();return;}
  if(a==='toReview'){const {j}=rel(l);if(j){form('g2review').jobId=j.id;form('g2review').leadId=l.id;form('g2review').started=true;}persist();openStep('review');return;}
  if(a==='again'){const {q}=rel(l);if(q&&q.status==='Declined')q.status='Follow-up';delete l.llThink;l.g2stage='Quote sent';l.stage='Quote sent';rerender();return;}
 }
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ll]');if(t&&t.tagName!=='NAV'&&t.dataset.ll&&t.tagName==='BUTTON'){e.preventDefault();e.stopPropagation();const a=t.dataset.ll,arg=t.dataset.arg||'';
   if(a==='share'){doShare();return;}
+  if(a==='dlPays'){downloadPays(t);return;}
+  if(a==='clients'){openClients();return;}
+  if(a==='logPay'){const l=LEADS().find(x=>stage(x)==='done');if(l){openClients(()=>{const c=document.getElementById('llc-'+l.id);if(c){c.scrollIntoView({block:'start'});const i=c.querySelector('input[id^="b3-llpay-"]');i&&i.focus({preventScroll:true});}});}else openClients(()=>{const d=dlg();const b=d&&d.querySelector('.dialogbody');if(b&&!b.querySelector('.ll-paynote')){const p=document.createElement('p');p.className='ll-ok ll-paynote';p.setAttribute('role','status');p.textContent=DX.payNone;b.prepend(p);}});return;}
+  if(a==='sheetEntry'){const r=(W().ledger||[]).find(x=>x.id===arg);if(r){const l=r.llLead?LEADS().find(x=>x.id===r.llLead):null;let cl=T(l?.alias);if(!cl&&r.jobId){const j=W().jobs.find(x=>x.id===r.jobId);cl=T(qOf(j)?.property?.customer);}const row=[mdY(r.date),T(r.description),cl,String(Number(r.amount)||0),'',catOf(r.category),'',PMT(r.method)?PX.paidWith(PMT(r.method)):''];sheetBox(t.parentElement,row.join('\t'));}return;}
   if(a==='calcUse'){const u=dlg()?.querySelector('#g2-suggest [data-b3="g2usePrice"]');const save=()=>{const s=dlg()?.querySelector('[data-b3="reviewSavePrice"]');s&&s.click();};if(u){u.click();setTimeout(save,250);}else save();return;}
   if(a==='calcAdj'){try{reviewPriceDraft.llAdj=!reviewPriceDraft.llAdj;}catch(x){}const p=dlg()?.querySelector('.ll-adjpanel');if(p){p.classList.toggle('ll-adj-hide');if(!p.classList.contains('ll-adj-hide'))p.scrollIntoView({block:'start'});}return;}
   try{act(a,arg,t);}catch(err){console.warn(err);}return;}
  const b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.dataset.b3==='llLeadCard'){e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.arg;openClients(()=>{const c=document.getElementById('llc-'+id);if(c){c.scrollIntoView({block:'start'});const i=c.querySelector('input[id^="b3-llpay-"]');i&&i.focus({preventScroll:true});}});return;}
+ if(b.dataset.b3==='entry'){const n0=(W().ledger||[]).length;setTimeout(()=>{const L=W().ledger||[];if(L.length<=n0)return;const r=L.at(-1);paySync();try{renderB3Step('records');}catch(x){}if(r.kind!=='income'||r.sample==='yes')return;setTimeout(()=>{const d=dlg();const sb=d&&d.querySelector('[data-b3="entry"]');if(!sb||d.querySelector('.ll-entrysheet'))return;const w=document.createElement('div');w.className='actions ll-entrysheet';w.innerHTML=`<p class="ll-ok" role="status" style="width:100%">✓ ${ES?('Guardado.'):('Saved.')}</p>${B('sheetEntry',PX.sheet,r.id)}`;sb.after(w);},80);},150);}
  if(b.classList.contains('ll-helpidk')){const s=dlg()?.querySelector('[data-g1radio="g2|laborMode|solo"]');s&&s.click();return;}
  if(b.dataset.b3==='v6selectService'&&st()==='services'){e.preventDefault();e.stopImmediatePropagation();try{v6SelectService(b.dataset.arg);persist();}catch(x){}const s=(W().services||[]).find(x=>x.id===b.dataset.arg);svcMsg=s?(SN(s)):'';renderB3Step('services');return;}
  if(b.dataset.b3==='service'&&st()==='services'){setTimeout(()=>{const s=selectedService();if(s){svcMsg=SN(s);run();}},150);}
@@ -5460,6 +5607,17 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(b.dataset.b3==='reviewSavePrice'&&pSnap){setTimeout(()=>{let still=false;try{still=!!reviewPriceDraft;}catch(x){}if(!still)restorePricing();},400);}
  if(b.dataset.b3==='bridgeClose'&&pSnap){setTimeout(()=>{pSnap=null;},50);}
 },true);
+
+/* keep a tapped choice button on screen after the step re-renders (bank step bug) */
+const ANCH=['llfixBout','llfixDec','llfixKind','llfixUse'];
+let anchTop=null;const ANSEL='[data-llfix-bout],[data-llfix-dec],[data-llfix-kind],[data-llfix-use]';
+['pointerdown','touchstart','mousedown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest(ANSEL);if(t)anchTop=t.getBoundingClientRect().top;},{capture:true,passive:true}));
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(ANSEL);if(!t)return;const d=dlg();if(!d)return;
+ const k=ANCH.find(x=>t.dataset[x]!==undefined);const attr='data-'+k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase());const v=t.dataset[k];const r0=t.getBoundingClientRect();const top0=anchTop!==null?anchTop:(r0.height?r0.top:200);anchTop=null;
+ const fix=()=>{const dd=dlg();if(!dd)return;const n=[...dd.querySelectorAll('['+attr+']')].find(x=>x.getAttribute(attr)===v);if(!n)return;const diff=n.getBoundingClientRect().top-top0;if(Math.abs(diff)>2)dd.scrollTop+=diff;
+  if(k==='llfixBout'){const row=n.parentElement;if(row&&!row.parentElement.querySelector('.ll-ok')){const ok=document.createElement('p');ok.className='ll-ok';ok.setAttribute('role','status');ok.textContent=ES?'✓ Guardado.':'✓ Saved.';row.after(ok);}}};
+ setTimeout(fix,30);setTimeout(fix,120);setTimeout(fix,350);setTimeout(fix,700);},true);
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-llfix-svcs]');if(!b)return;{const d=dlg();if(d&&!d.querySelector('[data-llfix-kind]:checked:not(:disabled)')){e.preventDefault();e.stopImmediatePropagation();let n=b.parentElement.querySelector('.ll-svcnone');if(!n){n=document.createElement('p');n.className='g1-prompt ll-svcnone';n.setAttribute('role','alert');n.style.width='100%';b.after(n);}n.textContent=ES?('Marca al menos un servicio de la lista.'):('Check at least one service on the list.');return;}}},true);
 document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset&&el.dataset.llPick){const l=LEADS().find(x=>x.id===el.value);if(l){syncQuote(l);if(l.home?.serviceId){try{v6SelectService(l.home.serviceId);}catch(x){}}persist();renderB3Step('firstquote');}return;}
  if(el.dataset&&el.dataset.llEs){const f=form('firstquote');f.language=el.checked?'es':'en';f.llLangSet=true;persist();return;}
@@ -5468,13 +5626,13 @@ document.addEventListener('change',e=>{const el=e.target;
 /* ---------- pasadas sobre el DOM ---------- */
 let busy=false;
 function texts(d){if(!d)return;d.querySelectorAll('a[href*="formulario-cliente"],a[href*="client-intake-form"]').forEach(a=>{if(a.dataset.ll)return;a.dataset.ll='1';const host=a.closest('li,div,p')||a.parentElement;const tt=a.querySelector('b,strong')||a;if(tt.childElementCount===0)tt.textContent=X.formT;else{const tn=[...tt.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=X.formT;}const ds=host&&[...host.querySelectorAll('small,span.small,p.small,span')].find(x=>x!==tt&&x.textContent.length>15&&!x.contains(a));if(ds)ds.textContent=X.formD;});}
-function run(){if(busy)return;busy=true;try{style();nav();const d=dlg();setupChecklist();location(d);
+function run(){if(busy)return;busy=true;try{style();nav();paySync();const d=dlg();setupChecklist();location(d);
  const td=document.getElementById('testDialog');if(td&&!td.dataset.ll){td.querySelectorAll('p').forEach(p=>{if(/en la barra de arriba|in the bar at the top|bar above/.test(p.innerHTML)){p.innerHTML=p.innerHTML.replace(/en la barra de arriba|in the bar at the top|in the bar above/,X.topBar);td.dataset.ll='1';}});}
  if(!ES){const pl=document.getElementById('p_language');const fl=pl&&(pl.closest('.field')||pl.parentElement);if(fl&&fl.style.display!=='none')fl.style.display='none';}
  if(d&&d.open){calcLayout(d);pricingNext(d);servicesOk(d);missingBox(d);shareBox(d);esBox(d);texts(d);}
  }catch(e){console.warn('llflow',e);}finally{busy=false;}}
 new MutationObserver(()=>{if(!busy)requestAnimationFrame(run);}).observe(document.body,{childList:true,subtree:true});
-try{if(!(dlg()&&dlg().open))render();}catch(e){}
+try{paySync();if(!(dlg()&&dlg().open))render();}catch(e){}
 run();
 })();
 </script><!--LLFIX-END-->
