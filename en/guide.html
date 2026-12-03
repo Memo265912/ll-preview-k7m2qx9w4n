@@ -3998,7 +3998,7 @@ window.G2PERFIL={C,fill};
 const G=window.G1;
 const OPTS=[{value:'Spreadsheet',label:'Spreadsheet (we give you the template)',rec:1,hint:'Works in Excel and Google Sheets'},{value:'Accounting app',label:'Accounting app',hint:'For example QuickBooks or Wave'},{value:'Organized notebook',label:'Organized notebook',hint:'One page per week'}];
 function migrate(){const f=form('records');if(!f.method||f.method==='This tool'){if(f.method==='This tool')f.g2methodMigrated=true;f.method='Spreadsheet';persist();}}
-const card=`<section class="g1-card g2-res" data-resource="plantilla-registros"><h4>Download records template (Excel / Google Sheets)</h4><p class="small">It comes with the categories for a cleaning business and adds up your totals by month and year on its own.</p><p class="small">It works best on a computer. On a phone, open it with the free Excel or Google Sheets app. Save it in the Files app (iPhone) or Google Drive; on a computer, in a folder for your business.</p><p><a class="btn primary" href="resources/records-template.xlsx" download="records-template.xlsx">Download template</a></p><p class="g1-lab">To open it in Google Sheets:</p><ol class="small"><li>Go to drive.google.com, tap “New” → “File upload” and pick the template.</li><li>Tap the file and choose “Open with” → “Google Sheets.”</li></ol><p class="small">In Excel or Numbers, just double-click to open it.</p></section>`;
+const card=`<section class="g1-card g2-res" data-resource="plantilla-registros"><h4>Download records template (Excel / Google Sheets)</h4><p class="small">It comes with the categories for a cleaning business and adds up your totals by month and year on its own.</p><p class="small">It works best on a computer. On a phone, open it with the free Excel or Google Sheets app. Save it in the Files app (iPhone) or Google Drive; on a computer, in a folder for your business.</p><p><a class="btn primary" href="resources/records-template.html" target="_blank" rel="noopener">Download template</a></p><p class="g1-lab">To open it in Google Sheets:</p><ol class="small"><li>Go to drive.google.com, tap “New” → “File upload” and pick the template.</li><li>Tap the file and choose “Open with” → “Google Sheets.”</li></ol><p class="small">In Excel or Numbers, just double-click to open it.</p></section>`;
 const old=recordsUI;
 recordsUI=function(){migrate();let out=old();const f=form('records');
  out=out.replace(/<div class="field"><label for="b3-records-method">[\s\S]*?<\/select><\/div>/,`<p class="g1-lab">Where will you keep your records?</p>${G.cardRadio('g2-recmethod','records|method',OPTS,f.method||'')}${f.method==='Spreadsheet'?card:''}`);
@@ -4575,7 +4575,7 @@ if(prevRecords){
 
     const card=`<section class="g1-card g2-res" data-resource="plantilla-registros"><h4>Download records template (Excel / Google Sheets)</h4>
       <p class="small">It comes with the categories for a cleaning business and adds up your totals by month and year on its own.</p><p class="small">It works best on a computer. On a phone, open it with the free Excel or Google Sheets app. Save it in the Files app (iPhone) or Google Drive; on a computer, in a folder for your business.</p>
-      <p><a class="btn primary" href="resources/records-template.xlsx" download="records-template.xlsx">Download template</a></p>
+      <p><a class="btn primary" href="resources/records-template.html" target="_blank" rel="noopener">Download template</a></p>
       <p class="g1-lab">To open it in Google Sheets</p>
       <ol class="small"><li>Go to drive.google.com, tap “New” → “File upload” and pick the template.</li>
       <li>Tap the file and choose “Open with” → “Google Sheets.”</li></ol>
@@ -4818,8 +4818,8 @@ function servicesLists(d){
  ['excluded','extras'].forEach(k=>{const fs=Object.values(sets[k]||{})[0]?.closest('fieldset');if(!fs)return;
   Object.entries(sets[k]).forEach(([t,i])=>{const lab=i.closest('label');const other=(where[t]||[]).filter(x=>x!==k);lab.style.display=(!i.checked&&other.length)?'none':'';});
   if(!fs.querySelector('.llfix-only')){const n=document.createElement('p');n.className='small llfix-only';n.textContent=T.only;fs.querySelector('legend')?.after(n);}});
- d.querySelectorAll('.llfix-both').forEach(x=>x.remove());
- Object.entries(where).filter(([t,ks])=>ks.length>1).forEach(([t,ks])=>{const i=sets[ks[0]][t];const n=document.createElement('p');n.className='note caution llfix-both';n.textContent=T.both(i.closest('label').textContent.trim());i.closest('fieldset').prepend(n);});
+ const dup=Object.entries(where).filter(([t,ks])=>ks.length>1);const dsig=dup.map(x=>x[0]).join(',');const holder=d.querySelector('[data-llfix-dsig]');if((holder?holder.dataset.llfixDsig:'')!==dsig){d.querySelectorAll('.llfix-both').forEach(x=>x.remove());if(holder)holder.dataset.llfixDsig=dsig;else{const h=document.createElement('i');h.hidden=true;h.dataset.llfixDsig=dsig;Object.values(sets.included)[0].closest('fieldset').append(h);}
+ dup.forEach(([t,ks])=>{const i=sets[ks[0]][t];const n=document.createElement('p');n.className='note caution llfix-both';n.textContent=T.both(i.closest('label').textContent.trim());i.closest('fieldset').prepend(n);});}
  if(window.__llStarter&&Date.now()-window.__llStarter<15000&&!d.querySelector('.llfix-started')){const s=window.selectedService?selectedService():null;const n=document.createElement('p');n.className='note llfix-started';n.setAttribute('role','status');n.textContent=T.started((s&&s.name)||'');const det=sets.included[Object.keys(sets.included)[0]].closest('details');if(det){det.open=true;det.before(n);}}
 }
 function domainAlt(d){
@@ -4835,16 +4835,35 @@ function domainAlt(d){
  det.innerHTML=`<summary>${T.domT}</summary><p>${T.domTip}</p><p class="small">${T.domP}</p><ul class="where">${c.slice(0,7).map(x=>`<li>${A('https://www.namecheap.com/domains/registration/results/?domain='+encodeURIComponent(x),x)}</li>`).join('')}<li>${A('https://www.namecheap.com/domains/',T.domAny)}</li></ul>`;
  ul.after(det);
 }
+const BK={dec:'Your decision',chose:'You chose:',change:'Change my decision',q:'Where are you with the account?',
+ out:[['review','I still need to compare banks'],['waiting','I applied and I’m waiting to hear back'],['ready','My business account is ready']],
+ next:{review:'Next: compare two or three banks (monthly fee, minimum balance, mobile deposits) and apply at the one that suits you best.',waiting:'Next: when the bank tells you the account is ready, tap “My business account is ready.”',ready:'Done. Receive all your client payments here and pay your business expenses from here.',none:'Tap the option that matches where you are today.'},
+ pf:'This step stays pending until you open the business account. When your first clients pay you, come back here, tap “Change my decision” and choose “In a bank account just for the business.”',
+ dc:'Next: read “Before you choose a bank: what to compare” above and, once you know how you’ll do it, tap “Change my decision.”'};
 function bank(d){
  const s=d.querySelector('#b3-banking-method');if(!s)return;
- if(![...s.options].some(o=>o.value==='personal_first')){const o=document.createElement('option');o.value='personal_first';o.textContent=T.bankOpt;const last=[...s.options].find(o=>/haven|not decided|Not yet/i.test(o.text));s.insertBefore(o,last||null);}
- let v='';try{v=form('banking').method;}catch(e){}
- if(v==='personal_first')s.value='personal_first';
- let box=d.querySelector('.llfix-bank');
- if(s.value==='personal_first'){if(!box){box=document.createElement('div');box.className='note caution llfix-bank';box.innerHTML=T.bankRules;(s.closest('.field')||s.parentNode).after(box);}}else if(box)box.remove();
+ if(![...s.options].some(o=>o.value==='personal_first')){const o=document.createElement('option');o.value='personal_first';o.textContent=T.bankOpt;const last=[...s.options].find(o=>o.value==='deciding');s.insertBefore(o,last||null);}
+ let f={};try{f=form('banking');}catch(e){}
+ if(f.method==='personal_first')s.value='personal_first';
+ if(window.__llBankEdit&&(f.method||'')!==window.__llBankEdit.m)window.__llBankEdit=false;
+ if((f.method==='personal_first'||f.method==='deciding')&&f.outcome){f.outcome='';try{persist();}catch(e){}}
+ const v=s.value,mf=s.closest('.field')||s.parentNode,oc=d.querySelector('#b3-banking-outcome'),of=oc&&(oc.closest('.field')||oc.parentNode);
+ if(of&&of.style.display!=='none')of.style.display='none';
+ const sig=v+'|'+(oc?oc.value:'')+'|'+(window.__llBankEdit?1:0)+'|'+(s.options[s.selectedIndex]||{}).text;const ex=d.querySelector('.llfix-bdec');if(ex&&ex.dataset.sig===sig)return;
+ d.querySelectorAll('.llfix-bank,.llfix-bdec').forEach(x=>x.remove());
+ if(!v||window.__llBankEdit){if(mf.style.display)mf.style.display='';const m=document.createElement('i');m.className='llfix-bdec';m.dataset.sig=sig;m.hidden=true;mf.after(m);return;}
+ if(mf.style.display!=='none')mf.style.display='none';
+ const lab=(s.options[s.selectedIndex]||{}).text||'';
+ const box=document.createElement('section');box.className='g1-card llfix-bdec';box.dataset.sig=sig;
+ let body='';
+ if(v==='personal_first')body=`<div class="note caution llfix-bank">${T.bankRules}</div><p class="small">${BK.pf}</p>`;
+ else if(v==='deciding')body=`<p class="small">${BK.dc}</p>`;
+ else{const cur=oc?oc.value:'';body=`<p class="g1-lab">${BK.q}</p><div class="actions">${BK.out.map(([k,t])=>`<button type="button" class="btn${cur===k?' primary':''}" aria-pressed="${cur===k}" data-llfix-bout="${k}">${t}</button>`).join('')}</div><p class="small">${BK.next[cur]||BK.next.none}</p>`;}
+ box.innerHTML=`<h4>${BK.dec}</h4><p>${BK.chose} <b>${esc(lab)}</b>.</p>${body}<div class="actions"><button type="button" class="btn" data-llfix-bedit="1">${BK.change}</button></div>`;
+ mf.after(box);
 }
 function links(root){
- root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h[0]==='#'||/(herramienta|guide)\.html$/.test(h)||/^(javascript|mailto|tel|sms):/i.test(h)||a.target)return;a.target='_blank';a.rel='noopener';});
+ root.querySelectorAll('a[href]').forEach(a=>{let h=a.getAttribute('href');if(h&&/(plantilla-registros|records-template)\.xlsx$/.test(h)){h=h.replace(/plantilla-registros\.xlsx$/,'plantilla.html').replace(/records-template\.xlsx$/,'records-template.html');a.setAttribute('href',h);a.removeAttribute('download');}if(!h||h[0]==='#'||/(herramienta|guide)\.html$/.test(h)||/^(javascript|mailto|tel|sms):/i.test(h)||a.target)return;a.target='_blank';a.rel='noopener';});
 }
 
 
@@ -4948,10 +4967,22 @@ document.addEventListener('click',e=>{
     setTimeout(()=>{const sv=dlg()&&dlg().querySelector('[data-b3="reviewSavePrice"]');if(sv)sv.click();},200);},250);},300);
   return;}
 },true);
+
+
+function noJumps(d){
+ const id=(typeof activeStep!=='undefined')?activeStep:null;if(!id||typeof steps==='undefined')return;const ix=steps.findIndex(x=>x.id===id);if(ix<0)return;const next=steps[ix+1]&&steps[ix+1].id;
+ d.querySelectorAll('button[data-step],button[data-b3="go"]').forEach(b=>{
+  const tgt=b.dataset.step||b.dataset.arg;if(!tgt)return;
+  if(tgt===next&&b.closest('.actions')&&!b.closest('section,.g1-card,.note,details')){const t='Next step →';if(b.textContent!==t)b.textContent=t;return;}
+  const k=steps.findIndex(x=>x.id===tgt);if(k<0)return;
+  const p=document.createElement('p');p.className='small llfix-nojump';p.textContent=('This is done in step ')+(k+1)+' · '+steps[k].title+'.';
+  b.replaceWith(p);});
+}
 let busy=false;
-function run(){if(busy)return;busy=true;try{const d=dlg();links(document);parts(d);if(d){helpBoxes(d);structureFlow(d);servicesLists(d);svcMulti(d);svcPicker(d);calcFix(d);useMarket(d);domainAlt(d);bank(d);}}catch(e){console.warn('llfix',e);}finally{busy=false;}}
-document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('[data-llfix-svc]');if(sp){try{v6SelectService(sp.dataset.llfixSvc);persist();}catch(x){}openStep(activeStep);return;}if(e.target.closest&&e.target.closest('[data-llfix-svcs]')){svcCreate();return;}const b=e.target.closest&&e.target.closest('[data-llfix-dec]');if(b){const s=dlg()&&dlg().querySelector('#b2_structure_decision');if(s){s.value=b.dataset.llfixDec;s.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(run,60);}return;}
+function run(){if(busy)return;busy=true;try{const d=dlg();links(document);parts(d);if(d){helpBoxes(d);structureFlow(d);servicesLists(d);svcMulti(d);svcPicker(d);calcFix(d);useMarket(d);noJumps(d);domainAlt(d);bank(d);}}catch(e){console.warn('llfix',e);}finally{busy=false;}}
+document.addEventListener('click',e=>{const bo=e.target.closest&&e.target.closest('[data-llfix-bout],[data-llfix-bedit]');if(bo){const d=dlg();if(bo.dataset.llfixBedit){let fm='';try{fm=form('banking').method||'';}catch(x){}window.__llBankEdit={m:fm};run();const s=d.querySelector('#b3-banking-method');s&&s.focus();s&&s.scrollIntoView({block:'center'});return;}const oc=d.querySelector('#b3-banking-outcome');if(oc){oc.value=bo.dataset.llfixBout;oc.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(run,60);}return;}const sp=e.target.closest&&e.target.closest('[data-llfix-svc]');if(sp){try{v6SelectService(sp.dataset.llfixSvc);persist();}catch(x){}openStep(activeStep);return;}if(e.target.closest&&e.target.closest('[data-llfix-svcs]')){svcCreate();return;}const b=e.target.closest&&e.target.closest('[data-llfix-dec]');if(b){const s=dlg()&&dlg().querySelector('#b2_structure_decision');if(s){s.value=b.dataset.llfixDec;s.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(run,60);}return;}
  const st=e.target.closest&&e.target.closest('button');if(st&&/^(Use example tasks|Use sample tasks)/.test(st.textContent.trim()))window.__llStarter=Date.now();},true);
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='b3-banking-method')window.__llBankEdit=false;},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='b3-banking-method'&&e.target.value==='personal_first'){try{form('banking').method='personal_first';form('banking').touched=true;typeof persist==='function'&&persist();}catch(x){}}
  const t=e.target;if(t&&t.dataset&&t.dataset.wf==='service'&&t.checked&&['included','excluded','extras'].includes(t.dataset.key)){
   ['included','excluded','extras'].filter(k=>k!==t.dataset.key).forEach(k=>{const o=dlg()&&dlg().querySelector(`input[data-wf="service"][data-key="${k}"][data-multi="${t.dataset.multi}"]`);if(o&&o.checked){o.checked=false;o.dispatchEvent(new Event('change',{bubbles:true}));}});}
