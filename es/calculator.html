@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Calcula un precio de limpieza que cubra tu tiempo, tus gastos y el margen de tu negocio. Gratis y sin registro.">
+<title>Limpieza Lista · Calculadora de precios · V3</title>
+<style>
+:root{--ink:#183d36;--muted:#52675f;--green:#17634e;--mint:#eaf2e9;--cream:#f6f5ee;--line:#d5dfd6;--white:#fff;--amber:#78501b;--red:#9a3431}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,summary,input,select,textarea{touch-action:manipulation}button{cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid #aa641b;outline-offset:4px}[hidden]{display:none!important}.wrap{width:min(1180px,100% - 64px);margin:auto}.topbar{border-bottom:1px solid var(--line);background:#fbfcf7}.nav{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:23px;letter-spacing:-1px;font-weight:800;display:flex;align-items:center;gap:11px}.mark{display:grid;place-items:center;width:37px;height:37px;background:var(--green);color:white;border-radius:12px;font-size:24px}.free{font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase}.free:before{content:'●';color:var(--green);margin-right:8px}.hero{padding:49px 0 32px;max-width:770px}.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:750;color:var(--green);margin:0 0 13px}h1{font-size:clamp(32px,4vw,49px);line-height:1.12;letter-spacing:-1.9px;margin:0 0 19px;font-weight:750}h1 em{font-style:normal;color:var(--green)}.intro{font-size:17px;color:var(--muted);max-width:630px;margin:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}.tiny{font-size:13px;color:var(--muted)}.actions{display:flex;gap:10px}.btn{min-height:44px;padding:10px 17px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:650}.btn:hover{background:var(--mint)}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.primary:hover{background:#104d3c}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:27px;margin-bottom:18px}.section-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}h2{font-size:20px;line-height:1.3;letter-spacing:-.45px;margin:0}h3{font-size:16px;margin:0 0 10px}.step{background:var(--mint);color:var(--green);border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:12px;font-weight:750;flex-shrink:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label,legend{font-weight:650;font-size:13px}.field input,.field select,.field textarea{width:100%;min-height:46px;border:1px solid #aabdb0;background:#fff;border-radius:8px;padding:10px 11px;color:var(--ink)}input[aria-invalid=true]{border:2px solid var(--red)}.field small{font-size:12px;color:var(--muted);line-height:1.5}.span{grid-column:1/-1}.scope{background:#f4f7f1;border-left:3px solid #8eae89;padding:12px 14px;font-size:13px;margin:14px 0 20px;color:#40594b}.note{font-size:13px;color:var(--muted);margin:14px 0 0}.optional{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}summary{cursor:pointer;font-size:14px;font-weight:650;min-height:35px}details[open]>summary{margin-bottom:15px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{margin-bottom:9px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.check{display:flex;align-items:center;gap:9px;min-height:40px;font-size:13px}.check input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}.allocation{background:var(--mint);border-radius:8px;padding:11px 14px;font-size:13px;margin-top:16px;display:flex;justify-content:space-between;gap:10px}.calc{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:16px;padding:14px 18px}.errors{border:1px solid var(--red);background:#fff0ed;color:var(--red);border-radius:10px;padding:16px;margin-bottom:18px}.errors a{color:var(--red)}.errors ul{margin:8px 0 0;padding-left:21px}.sidebar{position:sticky;top:22px}.result{background:#183f35;color:white;padding:29px;border-radius:17px;overflow:hidden}.result .eyebrow{color:#c4dfb1}.private{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:28px;color:#d3e4d4}.tag{background:#305849;border:1px solid #587b63;border-radius:30px;padding:4px 8px;font-size:10px;white-space:nowrap}.amount{font-size:clamp(36px,4.5vw,55px);font-weight:750;line-height:1.15;letter-spacing:-2px;margin:8px 0 9px;overflow-wrap:anywhere}.result .sub{font-size:13px;color:#d3e4d4;margin:0 0 25px}.result hr{border:0;border-top:1px solid #4d6d5c;margin:23px 0}.row{display:flex;justify-content:space-between;gap:18px;margin:14px 0;font-size:14px}.row span{max-width:70%}.row strong{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.result small{display:block;font-size:12px;color:#d3e4d4}.empty{padding:9px 0 5px}.empty-icon{font-size:32px;color:#c4dfb1;margin-bottom:12px}.empty h2{font-size:26px;max-width:290px;margin-bottom:12px}.empty p{font-size:14px;color:#d3e4d4}.empty ol{padding-left:20px;color:#d3e4d4;font-size:13px;line-height:2}.comparison{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:13px;background:#fff}.comparison h3{font-size:17px}.comparison p{font-size:13px;margin:9px 0 0}.comparison.danger{border-color:#db9e98;background:#fff1ee;color:#852e2a}.comparison.caution{border-color:#d9bc88;background:#fff6e6;color:#765019}.comparison.success{border-color:#aac4a5;background:#edf5e8;color:#27583c}.cta{padding:25px 4px 5px}.cta h3{font-size:20px;letter-spacing:-.4px;line-height:1.4}.soon{display:inline-block;font-size:11px;background:#e4e9dd;border-radius:5px;padding:4px 7px;margin-bottom:10px;font-weight:700;letter-spacing:1px}.cta p{font-size:13px;color:var(--muted)}.method{margin:30px 0;padding:24px 0;border-top:1px solid var(--line);max-width:750px}.method p{font-size:13px;color:var(--muted)}.formula{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted)}.skip{position:absolute;left:20px;top:-100px;background:white;padding:10px;z-index:2}.skip:focus{top:10px}.status{font-size:13px;color:var(--muted);margin:0 0 14px}.print-note{display:none}@media(max-width:900px){.wrap{width:min(100% - 36px,720px)}.layout{grid-template-columns:1fr}.sidebar{position:static}.hero{padding-top:32px}.amount{font-size:48px}.result{padding:25px}}@media(max-width:480px){.wrap{width:calc(100% - 28px)}.nav{min-height:72px;gap:9px}.brand{font-size:20px}.free{font-size:10px;letter-spacing:.6px}.hero{padding:28px 0}.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}.card{padding:20px 17px}.grid{gap:16px 12px}.checks{grid-template-columns:1fr}h1{letter-spacing:-1.2px}.field label{font-size:12px}footer{flex-direction:column;gap:5px}}@media print{body>*{display:none!important}body>.print-note{display:block!important;font:18px sans-serif;color:#183d36;padding:35px}}
+
+.profile{background:#edf3e9}.profile>summary{font-size:20px;letter-spacing:-.45px}.profile .grid{margin-top:18px}.pill{display:inline-block;border-radius:20px;background:var(--mint);color:var(--green);padding:4px 10px;font-size:12px;font-weight:650}.help{font-size:13px;color:var(--muted);margin:8px 0 17px}.scope-row{display:grid;grid-template-columns:1fr 155px;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.scope-row label{font-size:13px}.scope-row select{width:100%;min-height:44px;border:1px solid #aabdb0;border-radius:7px;padding:7px;color:var(--ink);background:white}.scope-list{margin:12px 0}.provisional{background:#fff0c9;color:#65440d;border-radius:8px;padding:11px 13px;font-size:13px;margin:15px 0}.result .provisional{color:#503500}.muted-card{border-style:dashed}.field input[type=range]{padding:0;accent-color:var(--green)}.comparison .row{font-size:13px}.result .row strong{white-space:normal;overflow-wrap:anywhere}.sidebar{position:static}.comparison input{background:white}.grow{margin-top:24px}.profile-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.scope-meta{font-size:12px;color:var(--muted);margin:8px 0 14px}.inline-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;margin:12px 0}.inline-check input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}.section-title{margin-bottom:17px}.result [tabindex]{scroll-margin-top:20px}.field input:disabled{background:#edf0eb}.notice{font-size:13px;color:var(--amber)}.comparison output{font-weight:750;color:var(--green)}.field+.field{margin-top:0}.space{margin-top:18px}.result h3{color:#c4dfb1}.method{max-width:none}.print-note{display:none}@media(max-width:480px){.grid{grid-template-columns:1fr}.scope-row{grid-template-columns:minmax(0,1fr) 132px}.result{padding:23px 19px}.row{gap:12px}.amount{font-size:44px}.free{max-width:90px;text-align:right}}</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Ir a la calculadora</a>
+<header class="topbar">
+<div class="wrap nav">
+<div class="brand">
+<span class="mark" aria-hidden="true">✦</span>Limpieza Lista<span style="color:#7d976e">.</span>
+</div>
+<div class="free">Calculadora de precios</div>
+</div>
+</header>
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">Tus números, más claros</p>
+<h1>Tu trabajo vale.<br>
+<em>Calcula cuánto cobrar.</em>
+</h1>
+<p class="intro">Ya sabes limpiar. Ahora convierte esa habilidad en tu propio negocio. Calcula cuánto cobrar para cubrir tu tiempo, tus gastos y la ganancia que buscas, aunque todavía no tengas clientes.</p>
+</div>
+<div class="toolbar">
+<span class="tiny">Sin registro · Sin internet · Importes en USD</span>
+<div class="actions">
+<button class="btn" type="button" id="sample">Cargar ejemplo</button>
+<button class="btn" type="button" id="reset">Nueva cotización</button>
+</div>
+</div>
+<p class="status" id="status" role="status">
+</p>
+<form id="calculator" novalidate>
+<div id="errors" class="errors" role="alert" hidden tabindex="-1">
+</div>
+<details class="card profile" id="profile" open>
+<summary>Datos de tu negocio <span class="pill">Se reutilizan</span>
+</summary>
+<p class="help">Si estás empezando, te ayudamos a estimar. Si ya haces trabajos por tu cuenta, usa tus números conocidos y revísalos cuando cambien. Puedes guardarlos solo en este navegador; cada nueva cotización los reutiliza.</p>
+<h3>¿Qué gastos mensuales tendrás para trabajar por tu cuenta?</h3>
+<p class="help">Incluye solo la parte que usarás para el negocio. Si aún no pagas un gasto, puedes dejar 0 por ahora y revisarlo antes de confirmar tu precio. Para estimarlo, pide una cotización de seguro, consulta planes de teléfono y herramientas, decide un presupuesto de publicidad y divide los gastos anuales entre 12. Para equipo, divide su costo entre los meses que esperas usarlo. No repitas productos, transporte ni ayuda que ya cuentas por trabajo.</p>
+<div class="grid">
+<div class="field">
+<label for="insurance">Seguro del negocio (USD/mes)</label>
+<input id="insurance" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field">
+<label for="phone">Teléfono y software (USD/mes)</label>
+<input id="phone" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field">
+<label for="ads">Publicidad (USD/mes)</label>
+<input id="ads" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field">
+<label for="admin">Contabilidad y administración (USD/mes)</label>
+<input id="admin" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field">
+<label for="reserve">Reserva para reemplazar equipo (USD/mes)</label>
+<input id="reserve" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field">
+<label for="storage">Almacenamiento y otros (USD/mes)</label>
+<input id="storage" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+<div class="field span">
+<label for="jobsMode">¿Cuántas limpiezas esperas hacer al mes?</label>
+<select id="jobsMode">
+<option value="guided">Ayúdame a estimarlo por semana</option>
+<option value="direct">Ya tengo una cantidad mensual</option>
+</select>
+<small>No necesitas tener clientes todavía. Esta cantidad reparte tus gastos mensuales entre las limpiezas que esperas realizar.</small>
+</div>
+<div id="monthlyGuide" class="grid span">
+<div class="field">
+<label for="weeklyJobs">¿Cuántas limpiezas crees que podrás hacer por semana?</label>
+<input id="weeklyJobs" type="number" min="0.01" max="1000000000" step="any" value="" inputmode="decimal">
+<small>Empieza con una meta posible según tus días disponibles. Puedes cambiarla cuando consigas clientes.</small>
+</div>
+<div class="field">
+<label for="workingWeeks">Semanas de trabajo al mes</label>
+<input id="workingWeeks" type="number" min="0.01" max="1000000000" step="any" value="4" inputmode="decimal">
+<small>4 es un punto de partida editable; descuenta descansos o semanas sin trabajo.</small>
+</div>
+<p id="monthlyEstimate" class="scope span" role="status">
+</p>
+</div>
+<div id="monthlyDirect" class="span" hidden>
+<div class="field">
+<label for="jobs">Limpiezas esperadas al mes</label>
+<input id="jobs" type="number" min="0.01" max="1000000000" step="any" value="" inputmode="decimal">
+<small>Es una estimación de trabajos, aunque aún no tengas clientes.</small>
+</div>
+</div>
+</div>
+<div class="allocation">
+<span>Total mensual / por trabajo</span>
+<strong id="allocated">—</strong>
+</div>
+<p class="help">Dividimos el total mensual entre las limpiezas esperadas.</p>
+<div class="grid">
+<div class="field">
+<label for="rate">¿Cuánto quieres pagarte por cada hora de trabajo? (USD)</label>
+<input id="rate" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required aria-describedby="rateHelp">
+<small id="rateHelp">Tu pago por trabajar, separado de la ganancia del negocio. Puedes partir de lo que quisieras ganar por día y dividirlo entre todas tus horas de trabajo, incluido viaje y preparación. Luego prueba distintos valores en los escenarios.</small>
+</div>
+<div class="field">
+<label for="margin">Ganancia deseada del negocio (%)</label>
+<input id="margin" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required aria-describedby="marginHelp">
+<small id="marginHelp">Es lo que quieres que quede para el negocio después de pagarte y cubrir gastos. Ejemplo de planificación: 20% deja $20 por cada $100 cobrados. Puedes probar ese porcentaje y ajustarlo; no es una recomendación de mercado.</small>
+</div>
+</div>
+<details class="optional">
+<summary>Mis cálculos de productos para estimar</summary>
+<p class="help">Cálculos iniciales, provisionales. Son ejemplos de planificación, no promedios de la industria. Edita cada valor y reemplázalo con tu consumo real con el tiempo. No incluyen artículos que se dejan al cliente.</p>
+<div class="grid" id="assumptionFields">
+</div>
+</details>
+<div class="profile-buttons">
+<button type="button" class="btn primary" id="saveProfile">Guardar mis números</button>
+<button type="button" class="btn" id="clearAll">Restablecer todo y borrar guardado</button>
+</div>
+<p class="note" id="saveNote">El trabajo actual no se guarda. Los alcances de servicio y tus cálculos se pueden guardar con tus números. Sin cuenta ni envío de datos.</p>
+</details>
+<div class="layout">
+<div>
+<section class="card" aria-labelledby="title01">
+<div class="section-title">
+<span class="step">01</span>
+<h2 id="title01">El trabajo que vas a hacer</h2>
+</div>
+<div class="field">
+<label for="servicePath">¿Qué tipo de servicio vas a cotizar?</label>
+<select id="servicePath" aria-describedby="servicePathHelp">
+<option value="residential">Residencial · disponible ahora</option>
+<option value="turnover" disabled>Limpieza entre huéspedes de alquiler (Rental Turnover) · no disponible aquí</option>
+<option value="construction" disabled>Limpieza después de construcción (Post-Construction / New Construction) · no disponible aquí</option>
+<option value="commercial" disabled>Limpieza comercial (Commercial) · no disponible aquí</option>
+</select>
+<small id="servicePathHelp">Hoy puedes cotizar servicios residenciales. La limpieza entre huéspedes de alquiler (Rental Turnover), la limpieza después de construcción (Post-Construction / New Construction) y la limpieza comercial (Commercial) tendrán sus propios alcances y cálculos; todavía no están disponibles.</small>
+</div>
+<div class="field space">
+<label for="service">Servicio residencial</label>
+<select id="service">
+<option value="regular">Limpieza regular / estándar (Regular / Standard)</option>
+<option value="deep">Limpieza profunda (Deep Cleaning)</option>
+<option value="move">Limpieza al mudarse: entrada / salida (Move-in / Move-out)</option>
+</select>
+</div>
+<p class="help">Revisa y personaliza el alcance residencial de abajo.</p>
+<div class="grid">
+<div class="field">
+<label for="bedrooms">Habitaciones</label>
+<input id="bedrooms" type="number" min="0" max="1000000000" step="1" inputmode="decimal" value=""  aria-describedby="bedroomsHelp">
+<small id="bedroomsHelp">Sirven para revisar el alcance y tus horas; no suman un cargo fijo.</small>
+</div>
+<div class="field">
+<label for="baths">Baños completos</label>
+<input id="baths" type="number" min="0" max="1000000000" step="1" inputmode="decimal" value=""  aria-describedby="bathsHelp">
+<small id="bathsHelp">Necesarios para la estimación guiada.</small>
+</div>
+<div class="field">
+<label for="halfBaths">Medios baños</label>
+<input id="halfBaths" type="number" min="0" max="1000000000" step="1" inputmode="decimal" value="0" required>
+</div>
+<div class="field span">
+<label for="knowsSqft">¿Sabes aproximadamente los pies cuadrados?</label>
+<select id="knowsSqft">
+<option value="no">No, continuar sin este dato</option>
+<option value="yes">Sí, tengo un tamaño aproximado</option>
+</select>
+<small>Puedes buscar el tamaño en un anuncio inmobiliario o registro público. No lo calculamos a partir de las habitaciones.</small>
+</div>
+<div id="sqftFields" class="span" hidden>
+<div class="field">
+<label for="sqft">Superficie aproximada (pies cuadrados, sq ft)</label>
+<input id="sqft" type="number" min="1" max="1000000000" step="any" value="" inputmode="decimal">
+<small>Dato adicional para estimar productos; no añade un precio fijo por superficie.</small>
+</div>
+</div>
+<div class="field">
+<label for="condition">¿Cómo está la propiedad?</label>
+<select id="condition">
+<option value="normal">Normal · limpieza periódica</option>
+<option value="light">Ligera · poco uso</option>
+<option value="heavy">Intensa · acumulación visible</option>
+</select>
+</div>
+<div class="field">
+<label for="frequency">Frecuencia</label>
+<select id="frequency">
+<option value="once">Una sola vez</option>
+<option value="weekly">Semanal</option>
+<option value="biweekly">Cada 2 semanas</option>
+<option value="monthly">Mensual</option>
+</select>
+</div>
+</div>
+<details class="optional">
+<summary>Otros detalles de la propiedad</summary>
+<div class="grid">
+<div class="field">
+<label for="zip">Código postal (ZIP, opcional)</label>
+<input id="zip" maxlength="10" inputmode="numeric" placeholder="Ej. 33101">
+</div>
+<div class="field">
+<label for="occupancy">Ocupación</label>
+<select id="occupancy">
+<option value="unspecified">Sin especificar</option>
+<option value="occupied">Ocupada</option>
+<option value="empty">Vacía</option>
+</select>
+</div>
+<div class="field">
+<label for="pets">Mascotas</label>
+<select id="pets">
+<option value="unspecified">Sin especificar</option>
+<option value="no">No</option>
+<option value="yes">Sí</option>
+</select>
+</div>
+<div class="field">
+<label for="floors">Plantas / pisos</label>
+<input id="floors" type="number" min="1" max="1000000000" step="1" inputmode="decimal" value="" >
+</div>
+</div>
+</details>
+<details class="optional" open>
+<summary>Qué incluye este servicio y qué es extra</summary>
+<p class="help" id="scopeHelp">
+</p>
+<div id="scopeRows">
+</div>
+<div class="scope" id="scopeSummary">
+</div>
+<p class="scope-meta">Puedes cambiar cualquier tarea: incluida, extra opcional o fuera de alcance. Las incluidas forman parte de tus horas; los extras seleccionados también deben contarse. No sumamos precios ni horas automáticamente.</p>
+<fieldset>
+<legend>Extras para este trabajo</legend>
+<div class="checks" id="addons">
+</div>
+</fieldset>
+<div class="field space">
+<label for="otherScope">Otros detalles o exclusiones</label>
+<textarea id="otherScope" rows="2" maxlength="1000">
+</textarea>
+</div>
+</details>
+</section>
+<section class="card" aria-labelledby="title02">
+<div class="section-title">
+<span class="step">02</span>
+<h2 id="title02">El tiempo de cada persona cuenta</h2>
+</div>
+<div class="field">
+<label for="laborMode">¿Quién va a hacer esta limpieza?</label>
+<select id="laborMode"><option value="solo">Yo solo/a</option><option value="helper">Yo + otra persona</option><option value="team">Yo + 2 o más personas</option><option value="assigned">Otra persona/equipo sin mí · avanzado</option></select>
+</div>
+<div class="field">
+<label for="knowsTime">¿Sabes aproximadamente cuánto tiempo te tomará?</label>
+<select id="knowsTime">
+<option value="yes">Sí, tengo una estimación</option>
+<option value="no">No estoy seguro/a todavía</option>
+</select>
+</div>
+<p class="scope" id="timeHelp">Incluye el alcance elegido y todos los extras en tus horas de limpieza.</p>
+<div class="grid">
+<div class="field">
+<label for="hours">Duración de la limpieza en el lugar (horas)</label>
+<input id="hours" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" value="" required aria-describedby="hoursHelp">
+<small id="hoursHelp">Tiempo de principio a fin, no la suma de horas de las personas. 4.5 = 4 horas y 30 minutos.</small>
+</div>
+<div class="field" id="ownerPrepField">
+<label for="prep">Tus horas de viaje y preparación</label>
+<input id="prep" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required aria-describedby="prepHelp">
+<small id="prepHelp">El tiempo de viaje es tu trabajo; el transporte de abajo es el costo del vehículo.</small>
+</div>
+</div>
+<div id="ownerHoursFields" class="optional">
+<label class="inline-check"><input id="ownerDifferent" type="checkbox">Yo trabajaré menos horas que la duración completa</label>
+<div id="ownerHoursOverride" hidden><div class="field"><label for="ownerHours">Mis horas personales de limpieza</label><input id="ownerHours" type="number" min="0" max="1000000000" step="any" value=""></div></div>
+</div>
+<div id="workerFields" class="optional" hidden>
+<h3>La persona o personas que ayudan</h3>
+<p class="help">Para simplificar, este grupo comparte horas y forma de pago. Si trabajan tiempos o tarifas diferentes, usa sus horas promedio por persona y el pago fijo total acordado para el grupo.</p>
+<div class="grid">
+<div class="field" id="workerCountField"><label for="workerCount">Número de personas, sin contarte a ti</label><input id="workerCount" type="number" min="1" max="100" step="1" value="2"></div>
+<div class="field"><label for="workerMethod">¿Cómo les pagarás?</label><select id="workerMethod"><option value="unknown">Todavía no lo sé — ayúdame a calcularlo</option><option value="hourly">Por hora</option><option value="fixed">Cantidad fija por esta limpieza</option><option value="percent">Porcentaje de lo que paga el cliente</option></select></div>
+</div>
+<label class="inline-check"><input id="workerDifferent" type="checkbox">Trabajarán un tiempo distinto de la duración completa</label>
+<div id="workerHoursOverride" hidden><div class="field"><label for="workerHours">Horas de limpieza por persona (o promedio del grupo)</label><input id="workerHours" type="number" min="0.01" max="1000000000" step="any" value=""></div></div>
+<div class="grid space">
+<div class="field"><label for="workerPrep">Horas adicionales pagadas por persona: viaje/preparación</label><input id="workerPrep" type="number" min="0" max="1000000000" step="any" value="0"></div>
+<div class="field"><label for="workerPay">Pago provisional total del grupo (USD)</label><input id="workerPay" type="number" min="0" max="1000000000" step="any" value=""><small id="workerPayHelp"></small></div>
+</div>
+<div id="workerGuide" class="scope"><p>No necesitas conocer una tarifa todavía. Conversa con la persona sobre tareas, tiempo y pago esperado. Escribe un presupuesto total que quieras explorar; puedes cambiarlo cuantas veces necesites. No es una tarifa de mercado ni un salario requerido.</p><p>Comparamos ese presupuesto con 20% menos y 20% más. Son variaciones matemáticas de tu propio cálculo. Confirma el pago antes de cotizar.</p></div>
+<p id="workerScenarios" role="status"></p>
+</div>
+<p id="personHours" class="scope" role="status"></p>
+<p class="note">El pago a otras personas, tu compensación y la ganancia del negocio son distintos. Usa aquí todo el costo de ayuda; no lo repitas en otros costos. Esta herramienta no determina la clasificación laboral ni calcula nómina.</p>
+</section>
+<section class="card" aria-labelledby="title03">
+<div class="section-title">
+<span class="step">03</span>
+<h2 id="title03">Productos y artículos para el cliente</h2>
+</div>
+<div class="field">
+<label for="supplyMode">¿Sabes aproximadamente cuánto gastas en productos para este trabajo?</label>
+<select id="supplyMode">
+<option value="guided">No estoy seguro/a, ayúdame a estimarlo</option>
+<option value="manual">Sí, ingresar monto</option>
+</select>
+</div>
+<div id="manualSupplies" class="space">
+<div class="field">
+<label for="supplies">Productos de limpieza usados para hacer el trabajo (USD)</label>
+<input id="supplies" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+</div>
+<div id="guidedSupplies" hidden>
+<div class="provisional">Estimación provisional: usa cálculos provisionales editables, no precios ni consumos comprobados de la industria.</div>
+<p id="supplyFormula" class="scope">
+</p>
+<label class="inline-check">
+<input type="checkbox" id="supplyOverride">Ajustar el total estimado para este trabajo</label>
+<div id="supplyOverrideFields" hidden>
+<div class="field">
+<label for="supplyAdjusted">Tu estimación ajustada de productos (USD)</label>
+<input id="supplyAdjusted" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+</div>
+<p class="help">Los valores se editan en «Datos de tu negocio → Mis cálculos de productos». Si cambias el alcance, revisa el consumo y el tiempo.</p>
+</div>
+<div class="optional">
+<h3>Artículos que se dejan o reponen para el cliente</h3>
+<p class="help">Son costos directos de este trabajo, separados de los productos usados para limpiar.</p>
+<label class="inline-check">
+<input type="checkbox" id="clientProvides">El cliente los proporciona (costo para ti: $0)</label>
+<div class="checks" id="restockChecks">
+</div>
+<div id="restockFields" class="space" hidden>
+<div class="field">
+<label for="restock">Total estimado de los artículos seleccionados (USD)</label>
+<input id="restock" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required aria-describedby="restockHelp">
+<small id="restockHelp">Ingresa el total que tú gastarás. No asumimos cantidades ni precios por artículo.</small>
+</div>
+</div>
+</div>
+<div class="optional">
+<div class="field">
+<label for="other">Otros costos directos (USD)</label>
+<input id="other" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required aria-describedby="otherHelp">
+<small id="otherHelp">Ejemplo: renta de equipo especial. La ayuda se calcula en la sección de personas; no repitas ese costo aquí.</small>
+</div>
+</div>
+</section>
+<section class="card" aria-labelledby="title04">
+<div class="section-title">
+<span class="step">04</span>
+<h2 id="title04">Transporte y gastos fijos</h2>
+</div>
+<div class="field">
+<label for="includeTravel">¿Quieres incluir el costo de transporte en este trabajo?</label>
+<select id="includeTravel">
+<option value="no">No, prefiero no calcularlo</option>
+<option value="yes">Sí, quiero calcularlo</option>
+</select>
+</div>
+<p class="notice" id="travelExcluded">No estás incluyendo transporte. Tu ganancia real puede ser un poco menor.</p>
+<div id="travelFields" hidden>
+<div class="field space">
+<label for="travelMode">¿Cómo prefieres calcularlo?</label>
+<select id="travelMode">
+<option value="reference">Ayúdame: millas × tarifa de referencia</option>
+<option value="mileage">Ya sé aproximadamente cuánto me cuesta por milla</option>
+<option value="manual">Ingresar un monto de viaje manual</option>
+</select>
+</div>
+<div id="distanceFields" class="space">
+<div class="field">
+<label for="miles">Millas totales, ida y vuelta</label>
+<input id="miles" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="milesHelp">
+<small id="milesHelp">Consulta una ruta en tu mapa y suma ida y regreso. Si solo ves la ida, multiplícala por 2.</small>
+</div>
+</div>
+<div id="referenceFields" class="space">
+<div class="field">
+<label for="referenceRate">Tarifa de referencia por milla (USD)</label>
+<input id="referenceRate" type="number" min="0" max="1000000000" step="any" value="0.76" inputmode="decimal">
+<small>Editable. Es una referencia para planificar, no tu costo real del vehículo.</small>
+</div>
+<div class="grid space">
+<div class="field">
+<label for="referenceFrom">Aplicable desde</label>
+<input type="date" id="referenceFrom" value="2026-07-01">
+</div>
+<div class="field">
+<label for="referenceUntil">Aplicable hasta</label>
+<input type="date" id="referenceUntil" value="2026-12-31">
+</div>
+<div class="field">
+<label for="referenceChecked">Fecha de consulta de la fuente</label>
+<input type="date" id="referenceChecked" value="2026-09-14">
+</div>
+<div class="field">
+<label for="referenceSource">Fuente / nota de tu tarifa</label>
+<input id="referenceSource" maxlength="500" value="IRS · uso de negocio · julio–diciembre 2026">
+</div>
+</div>
+<p class="help">Referencia incluida: $0.76/milla para julio–diciembre de 2026, consultada el 14 de septiembre de 2026 en <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener noreferrer">la tabla de tarifas del IRS</a>. Esta tarifa vence el 31 de diciembre de 2026: el IRS la cambia cada año, así que revísala en enero. Si cambias la tarifa, actualiza su fuente y fechas. Este archivo no consulta internet ni actualiza la tarifa automáticamente.</p>
+<p class="help">La tarifa estándar del IRS es un método fiscal por millaje que aquí usamos como referencia de planificación; puede ser distinta de tu costo real. Evita contar dos veces gastos del vehículo que ya estén incluidos en otra parte.</p>
+<p class="notice" id="referenceNotice" role="status">
+</p>
+</div>
+<div id="mileageFields" class="space" hidden>
+<div class="field">
+<label for="mileRate">Tu costo de negocio por milla (USD)</label>
+<input id="mileRate" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="mileRateHelp">
+<small id="mileRateHelp">Usa tus registros de combustible y otros costos del vehículo divididos entre las millas correspondientes. No hay un costo universal. Evita repetir gastos incluidos en tus gastos mensuales.</small>
+</div>
+</div>
+<div id="manualTravelFields" class="space" hidden>
+<div class="field">
+<label for="manualTravel">Monto del viaje, sin peajes ni estacionamiento (USD)</label>
+<input id="manualTravel" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="manualTravelHelp">
+<small id="manualTravelHelp">Usa un gasto conocido de un viaje parecido o un recibo. Añade peajes y estacionamiento abajo una sola vez.</small>
+</div>
+</div>
+<div class="space">
+<div class="field">
+<label for="parking">Peajes y estacionamiento (USD)</label>
+<input id="parking" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" aria-describedby="parkingHelp">
+<small id="parkingHelp">Opcional: deja 0 si no aplica o no los vas a incluir. Si aún no conoces el importe, revisa la ruta y la tarifa del estacionamiento antes de confirmar.</small>
+</div>
+</div>
+<p class="scope" id="travelTotal" role="status">
+</p>
+</div>
+<div class="optional">
+<h3>La parte de gastos fijos de este trabajo</h3>
+<p id="quoteOverhead" class="help">
+</p>
+<label class="inline-check">
+<input type="checkbox" id="overheadOverride">Usar un monto distinto solo para este trabajo</label>
+<div id="overheadOverrideFields" hidden>
+<div class="field">
+<label for="overheadAmount">Gastos fijos asignados a este trabajo (USD)</label>
+<input id="overheadAmount" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required>
+</div>
+</div>
+</div>
+</section>
+<section class="card" aria-labelledby="title05">
+<div class="section-title">
+<span class="step">05</span>
+<h2 id="title05">Cómo te pagarán</h2>
+</div>
+<div class="field">
+<label for="payment">¿Cómo esperas que te pague este cliente?</label>
+<select id="payment">
+<option value="cash">Efectivo · Cash</option>
+<option value="check">Cheque · Check</option>
+<option value="bank">Zelle / transferencia bancaria</option>
+<option value="card">Tarjeta de crédito / débito</option>
+<option value="other">Otro método con costos editables</option>
+</select>
+</div>
+<p class="help" id="paymentHelp">
+</p>
+<div class="grid" id="feeFields" hidden>
+<div class="field">
+<label for="feePct">Porcentaje que cobra tu proveedor (%)</label>
+<input id="feePct" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required aria-describedby="feePctHelp">
+<small id="feePctHelp">Consulta tu proveedor; no hay una tarifa universal.</small>
+</div>
+<div class="field">
+<label for="fixed">Monto fijo por pago (USD)</label>
+<input id="fixed" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required aria-describedby="fixedHelp">
+<small id="fixedHelp">Si no existe cargo fijo, ingresa 0.</small>
+</div>
+</div>
+<div class="space">
+<div class="field">
+<label for="considered">¿Qué precio pensabas cobrar? (USD)</label>
+<input id="considered" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value=""  aria-describedby="consideredHelp">
+<small id="consideredHelp">Opcional. Compara tu idea con el mínimo y tus metas.</small>
+</div>
+</div>
+<button type="submit" class="btn primary calc">
+<span>Calcular mi precio</span>
+<span aria-hidden="true">→</span>
+</button>
+<p class="note">No se usa IA para elegir precios. Resultados internos antes de impuestos; no incluyen impuesto sobre ventas ni comisiones sobre ese impuesto.</p>
+</section>
+</div>
+<aside class="sidebar" aria-label="Resultado de tu cálculo">
+<div class="result">
+<div class="private">
+<span>Solo para tu negocio</span>
+<span class="tag">Cálculo interno</span>
+</div>
+<div id="empty" class="empty">
+<div class="empty-icon" aria-hidden="true">↗</div>
+<h2>Un precio con sentido empieza aquí.</h2>
+<p>Completa tus números y el trabajo para conocer el precio que requieren tus metas.</p>
+<ol>
+<li>Cubre tu tiempo y tus gastos.</li>
+<li>Reserva ganancia para tu negocio.</li>
+<li>Compáralo con tu realidad local.</li>
+</ol>
+<hr>
+<small>Prueba «Cargar ejemplo» para explorar todos los pasos.</small>
+</div>
+<div id="results" hidden tabindex="-1">
+<p class="eyebrow">Precio basado en tus metas</p>
+<div class="amount" id="target">—</div>
+<p class="sub">Es el precio que necesitas según tus números. No indica automáticamente lo que acepta tu mercado local.</p>
+<div id="provisional" class="provisional" hidden>
+</div>
+<div class="row">
+<span>Pago/costo de las personas que ayudan</span><strong id="helperTotal"></strong></div><div class="row"><span>Tu compensación por trabajar</span>
+<strong id="ownerPay">
+</strong>
+</div>
+<div class="row">
+<span>Otros costos, gastos fijos y cobro</span><strong id="otherTotal"></strong></div><div class="row"><span>Ganancia que queda para el negocio</span>
+<strong id="profit">
+</strong>
+</div>
+<small id="effective">
+</small>
+<hr>
+<div class="row">
+<span>Costo estimado del trabajo (C)</span>
+<strong id="cost">
+</strong>
+</div>
+<div class="row">
+<span>Mínimo que cubre tu tiempo y gastos</span>
+<strong id="floor">
+</strong>
+</div>
+<small>El mínimo incluye pagos a personas, tu compensación y otros gastos; no reserva ganancia. Si hay pago porcentual de ayuda, se recalcula para cada precio.</small>
+<details class="optional">
+<summary>Ver desglose interno</summary>
+<div id="breakdown">
+</div>
+<small>El costo C no incluye el cobro del pago; el mínimo y el precio basado en tus metas sí. Redondeo hacia arriba al centavo; margen recalculado con ese precio.</small>
+</details>
+</div>
+</div>
+<div id="comparison" class="comparison" hidden>
+</div>
+<section class="comparison" aria-labelledby="scenarioTitle">
+<h3 id="scenarioTitle">Prueba otras metas</h3>
+<p>Cambia solo el pago por hora o el margen. Tu cotización original se mantiene para comparar.</p>
+<label class="inline-check">
+<input id="scenarioEnabled" type="checkbox">Comparar un escenario alternativo</label>
+<div id="scenarioFields" hidden>
+<div class="grid">
+<div class="field">
+<label for="scenarioRate">Pago alternativo por hora (USD)</label>
+<input id="scenarioRate" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required>
+</div>
+<div class="field">
+<label for="scenarioMargin">Margen alternativo (%)</label>
+<input id="scenarioMargin" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required>
+</div>
+</div>
+<div class="profile-buttons">
+<button class="btn" type="button" id="scenarioPreset">Probar $50/h + 30%</button>
+<button class="btn" type="button" id="scenarioCopy">Copiar mis metas</button>
+</div>
+<p id="scenarioResult" role="status">
+</p>
+</div>
+</section>
+<section class="comparison" aria-labelledby="realityTitle">
+<span class="pill">Comparación local</span>
+<h3 id="realityTitle" class="space">¿Cómo encaja en tu mercado?</h3>
+<div class="field space">
+<label for="marketMode">¿Sabes cuánto cobran otros negocios por un trabajo similar en tu área?</label>
+<select id="marketMode">
+<option value="research">No estoy seguro/a — ayúdame a investigarlo</option>
+<option value="known">Sí, tengo precios para comparar</option>
+<option value="later">Prefiero hacerlo después</option>
+</select>
+</div>
+<p class="help">Compara trabajos similares en ubicación, tipo de servicio, habitaciones/baños o tamaño conocido, condición, frecuencia, alcance y posicionamiento (básico o premium). Una tarifa “desde” o un paquete distinto puede no ser comparable.</p>
+<div id="researchFields">
+<div id="researchGuide">
+<p>Esta hoja funciona sin internet: no busca competidores ni inventa precios. Puedes investigar por tu cuenta y volver para registrar 2–3 referencias.</p>
+<ol class="help">
+<li>Busca negocios que atiendan tu ciudad o código postal (ZIP) y el mismo servicio. Prueba: “limpieza profunda + tu ciudad + precios” o “deep cleaning + ZIP + pricing”.</li>
+<li>Revisa precios publicados, presupuestos disponibles o cotizaciones reales de trabajos similares. Si no publican precios, consulta el alcance y pide información con honestidad.</li>
+<li>Anota tamaño, condición, frecuencia y lo incluido. Compara el precio por visita con las mismas condiciones (extras e impuestos). No conviertas una tarifa por hora sin saber las horas.</li>
+<li>Guarda fuente y fecha. Deja el precio vacío si no lo encuentras: tu cálculo interno sigue funcionando.</li>
+</ol>
+</div>
+<fieldset class="optional">
+<legend>Referencia 1 · opcional</legend>
+<div class="grid">
+<div class="field">
+<label for="comp1Name">Negocio / referencia (opcional)</label>
+<input id="comp1Name" maxlength="300" placeholder="">
+</div>
+<div class="field">
+<label for="comp1Price">Precio de la visita (USD)</label>
+<input id="comp1Price" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="comp1PriceHelp">
+<small id="comp1PriceHelp">Solo un precio real y comparable; deja vacío si aún no lo tienes.</small>
+</div>
+<div class="field">
+<label for="comp1Service">Tipo de servicio</label>
+<input id="comp1Service" maxlength="300" placeholder="Ej. limpieza profunda">
+</div>
+<div class="field">
+<label for="comp1Size">Tamaño aproximado</label>
+<input id="comp1Size" maxlength="300" placeholder="Ej. 1,800 pies²; 3 hab. / 2 baños">
+</div>
+<div class="field">
+<label for="comp1Location">Ciudad / código postal (ZIP)</label>
+<input id="comp1Location" maxlength="300" placeholder="Misma área de servicio">
+</div>
+<div class="field">
+<label for="comp1Frequency">Frecuencia / condición</label>
+<input id="comp1Frequency" maxlength="300" placeholder="Ej. mensual; suciedad normal">
+</div>
+<div class="field span">
+<label for="comp1Notes">Qué incluye / notas</label>
+<textarea id="comp1Notes" rows="2" maxlength="1000" placeholder="Extras, exclusiones, impuestos o diferencias con este trabajo">
+</textarea>
+</div>
+<div class="field">
+<label for="comp1Source">Fuente / fecha</label>
+<input id="comp1Source" maxlength="300" placeholder="Enlace, cotización o fecha de consulta">
+</div>
+</div>
+</fieldset>
+<fieldset class="optional">
+<legend>Referencia 2 · opcional</legend>
+<div class="grid">
+<div class="field">
+<label for="comp2Name">Negocio / referencia (opcional)</label>
+<input id="comp2Name" maxlength="300" placeholder="">
+</div>
+<div class="field">
+<label for="comp2Price">Precio de la visita (USD)</label>
+<input id="comp2Price" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="comp2PriceHelp">
+<small id="comp2PriceHelp">Solo un precio real y comparable; deja vacío si aún no lo tienes.</small>
+</div>
+<div class="field">
+<label for="comp2Service">Tipo de servicio</label>
+<input id="comp2Service" maxlength="300" placeholder="Ej. limpieza profunda">
+</div>
+<div class="field">
+<label for="comp2Size">Tamaño aproximado</label>
+<input id="comp2Size" maxlength="300" placeholder="Ej. 1,800 pies²; 3 hab. / 2 baños">
+</div>
+<div class="field">
+<label for="comp2Location">Ciudad / código postal (ZIP)</label>
+<input id="comp2Location" maxlength="300" placeholder="Misma área de servicio">
+</div>
+<div class="field">
+<label for="comp2Frequency">Frecuencia / condición</label>
+<input id="comp2Frequency" maxlength="300" placeholder="Ej. mensual; suciedad normal">
+</div>
+<div class="field span">
+<label for="comp2Notes">Qué incluye / notas</label>
+<textarea id="comp2Notes" rows="2" maxlength="1000" placeholder="Extras, exclusiones, impuestos o diferencias con este trabajo">
+</textarea>
+</div>
+<div class="field">
+<label for="comp2Source">Fuente / fecha</label>
+<input id="comp2Source" maxlength="300" placeholder="Enlace, cotización o fecha de consulta">
+</div>
+</div>
+</fieldset>
+<fieldset class="optional">
+<legend>Referencia 3 · opcional</legend>
+<div class="grid">
+<div class="field">
+<label for="comp3Name">Negocio / referencia (opcional)</label>
+<input id="comp3Name" maxlength="300" placeholder="">
+</div>
+<div class="field">
+<label for="comp3Price">Precio de la visita (USD)</label>
+<input id="comp3Price" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" value="" aria-describedby="comp3PriceHelp">
+<small id="comp3PriceHelp">Solo un precio real y comparable; deja vacío si aún no lo tienes.</small>
+</div>
+<div class="field">
+<label for="comp3Service">Tipo de servicio</label>
+<input id="comp3Service" maxlength="300" placeholder="Ej. limpieza profunda">
+</div>
+<div class="field">
+<label for="comp3Size">Tamaño aproximado</label>
+<input id="comp3Size" maxlength="300" placeholder="Ej. 1,800 pies²; 3 hab. / 2 baños">
+</div>
+<div class="field">
+<label for="comp3Location">Ciudad / código postal (ZIP)</label>
+<input id="comp3Location" maxlength="300" placeholder="Misma área de servicio">
+</div>
+<div class="field">
+<label for="comp3Frequency">Frecuencia / condición</label>
+<input id="comp3Frequency" maxlength="300" placeholder="Ej. mensual; suciedad normal">
+</div>
+<div class="field span">
+<label for="comp3Notes">Qué incluye / notas</label>
+<textarea id="comp3Notes" rows="2" maxlength="1000" placeholder="Extras, exclusiones, impuestos o diferencias con este trabajo">
+</textarea>
+</div>
+<div class="field">
+<label for="comp3Source">Fuente / fecha</label>
+<input id="comp3Source" maxlength="300" placeholder="Enlace, cotización o fecha de consulta">
+</div>
+</div>
+</fieldset>
+<div id="marketStats" class="scope" hidden>
+</div>
+</div>
+<p id="realityResult" role="status">
+</p>
+<p id="marketInterpretation">Una diferencia no significa que debas bajar tu precio. Revisa horas y productividad, compensación deseada, margen, servicios incluidos, posicionamiento premium y si los trabajos realmente son comparables. Estas referencias no validan toda la demanda local ni garantizan que acepten el precio.</p>
+</section>
+
+</aside>
+</div>
+</form>
+<details class="card muted-card grow" id="growth">
+<summary>Crecimiento</summary>
+<p class="help">Solo → Dueño + persona/equipo → Equipo sin dueño: disponibles arriba.</p>
+<h3>Explora la economía de asignar un trabajo</h3>
+<p class="help">Mini escenario independiente: no cambia el precio anterior. Incluye todos los costos que sigues pagando, incluso administración, productos, seguros y cobro del pago. El remanente no equivale automáticamente a ganancia neta.</p>
+<form id="growthForm" novalidate>
+<label class="inline-check">
+<input id="growthEnabled" type="checkbox">Activar comparación económica</label>
+<div id="growthFields" hidden>
+<div class="grid">
+<div class="field">
+<label for="growthPrice">Precio al cliente (USD)</label>
+<input id="growthPrice" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" value="" required>
+</div>
+<div class="field">
+<label for="growthMethod">Pago a quien hace la limpieza</label>
+<select id="growthMethod">
+<option value="percent">Porcentaje del precio</option>
+<option value="fixed">Cantidad fija</option>
+<option value="hourly">Por hora × horas</option>
+</select>
+</div>
+<div class="field">
+<label for="growthPay">Pago a otra persona (%)</label>
+<input id="growthPay" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required>
+</div>
+<div id="growthHoursField" hidden>
+<div class="field">
+<label for="growthHours">Horas de la otra persona</label>
+<input id="growthHours" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="" required>
+</div>
+</div>
+<div class="field">
+<label for="growthCosts">Costos que sigues pagando tú (USD)</label>
+<input id="growthCosts" type="number" min="0" max="1000000000" step="any" inputmode="decimal" value="0" required aria-describedby="growthCostsHelp">
+<small id="growthCostsHelp">Incluye tu compensación por tareas que aún haces y todo costo pendiente.</small>
+</div>
+</div>
+<p id="growthResult" class="scope" role="status">
+</p>
+</div>
+</form>
+<p class="note">Solo economía. La clasificación depende de la relación real; esta herramienta no determina si corresponde empleado o contratista/1099 ni su tratamiento fiscal. No calcula nómina.</p>
+</details>
+<details class="method">
+<summary>Cómo hacemos el cálculo</summary>
+<p>Los tipos de servicio definen tareas. No usamos multiplicadores universales de precio ni IA. Las horas las confirmas tú; los productos guiados usan cálculos provisionales editables.</p>
+<p class="formula">Horas-persona = horas personales de limpieza del dueño + suma de horas de limpieza de cada persona.<br>Compensación del dueño = tarifa personal × (sus horas de limpieza + viaje/preparación); es 0 si no participa.<br>Pago por hora = tarifa × horas pagadas por persona × personas. Pago fijo y porcentaje: total del grupo.<br>C inicial = compensación del dueño + pagos fijos/por hora del grupo + productos + reposición + transporte + otros costos + gastos fijos asignados.<br>Mínimo = (C inicial + cargo fijo de cobro) ÷ (1 − porcentaje de cobro − porcentaje del grupo).<br>Precio meta = (C inicial + cargo fijo de cobro) ÷ (1 − porcentaje de cobro − porcentaje del grupo − margen deseado).<br>Ganancia del negocio = precio − todos los pagos a otras personas − compensación del dueño − otros costos − gastos fijos − costos de cobro.</p>
+<p>Los porcentajes se convierten a decimales. Porcentajes de ayuda + cobro + margen deben sumar menos de 100%. Los resultados son antes de impuestos. Un margen de 20% significa que quedan $20 por cada $100 de ingreso; no es sumar 20% al costo.</p>
+</details>
+<footer>
+<span>✦ Limpieza Lista · V3</span>
+<span>Tus números. Tus decisiones.</span>
+</footer>
+</main>
+<div class="print-note">Esta es una calculadora interna. Úsala para preparar tu cotización; no la compartas con el cliente.</div><script>
+'use strict';
+const embeddedCalculator=window.parent && window.parent!==window;
+const localStorage=embeddedCalculator?{getItem:()=>null,setItem(){throw Error('Guarda desde Mi Negocio.');},removeItem(){}}:window.localStorage;
+// All illustrative starter assumptions live here. No industry validation is implied.
+const V3_CONFIG = {
+ version:3, storageKey:'limpieza-lista.reconciled.calculator.20261026',
+ assumptions:{base:2,area:0.003,unknownArea:4,bath:1,half:0.5,regular:0,deep:2,move:3,light:0,normal:1,heavy:3,fridge:1,oven:1.5,cabinets:1,laundry:2,windows:0.5,blinds:0.5,baseboards:0.5},
+ assumptionLabels:{base:'Monto inicial por trabajo (USD)',area:'Por pie² conocido (USD)',unknownArea:'Sin pies²: consumo adicional provisional (USD)',bath:'Por baño completo (USD)',half:'Por medio baño (USD)',regular:'Trabajo regular: consumo adicional (USD)',deep:'Limpieza profunda: consumo adicional (USD)',move:'Entrada/salida: consumo adicional (USD)',light:'Suciedad ligera: adicional (USD)',normal:'Suciedad normal: adicional (USD)',heavy:'Suciedad intensa: adicional (USD)',fridge:'Interior de refrigerador (USD)',oven:'Interior de horno (USD)',cabinets:'Interiores de gabinetes (USD)',laundry:'Lavandería (USD)',windows:'Ventanas interiores (USD)',blinds:'Persianas (USD)',baseboards:'Zócalos / rodapiés (USD)'},
+ tasks:{bathrooms:'Baños',kitchen:'Superficies de cocina',floors:'Pisos',dust:'Polvo y superficies',fridge:'Interior de refrigerador',oven:'Interior de horno',cabinets:'Interiores de gabinetes',laundry:'Lavandería',windows:'Ventanas interiores',blinds:'Persianas',baseboards:'Zócalos / rodapiés'},
+ servicePaths:{
+ residential:{label:'Limpieza residencial (Residential)',status:'active',services:['regular','deep','move']},
+ turnover:{label:'Limpieza entre huéspedes de alquiler (Rental Turnover)',status:'planned',services:[]},
+ construction:{label:'Limpieza después de construcción (Post-Construction / New Construction)',status:'planned',services:[]},
+ commercial:{label:'Limpieza comercial (Commercial)',status:'planned',services:[]}
+ },
+ services:{
+ regular:{included:['bathrooms','kitchen','floors','dust'],optional:['fridge','oven','cabinets','laundry','windows','blinds','baseboards'],help:'Regular: baños, superficies de cocina, pisos y polvo como punto de partida. Interiores de electrodomésticos y otras tareas quedan como extras configurables.'},
+ deep:{included:['bathrooms','kitchen','floors','dust','windows','blinds','baseboards'],optional:['fridge','oven','cabinets','laundry'],help:'Profunda: este alcance inicial incluye más detalle, ventanas interiores, persianas y zócalos. Confirma qué cubre tu servicio; electrodomésticos, gabinetes y lavandería son configurables.'},
+ move:{included:['bathrooms','kitchen','floors','dust','fridge','oven','cabinets','baseboards'],optional:['laundry','windows','blinds'],help:'Entrada/salida: proponemos interiores de electrodomésticos y gabinetes incluidos. Puedes cambiarlos: no son una regla universal. Confirma que la propiedad esté lista y accesible.'},
+ turnover:{planned:true},construction:{planned:true},commercial:{planned:true}
+ },
+ restocking:{paper:'Papel higiénico',bags:'Bolsas de basura',towels:'Toallas de papel',soap:'Jabón de manos',kitchen:'Artículos de cocina',other:'Otros'},
+ example:{insurance:100,phone:70,ads:80,admin:100,reserve:100,storage:150,jobs:30,rate:30,margin:20,sqft:1800,bedrooms:4,baths:2,halfBaths:0,hours:6,prep:1,miles:18,mileRate:0.45,parking:2,restock:12,other:0,feePct:2.9,fixed:0.30,considered:300,comp1Price:260,comp2Price:330,comp3Price:295}
+};
+const $=id=>document.getElementById(id), money=x=>new Intl.NumberFormat('es-US',{style:'currency',currency:'USD'}).format(x), pct=x=>Number.isFinite(x)?x.toFixed(2)+'%':'No aplica (precio $0)';
+const overheadKeys=['insurance','phone','ads','admin','reserve','storage'];
+const profileKeys=[...overheadKeys,'jobs','rate','margin'];
+const settingKeys=['jobsMode','weeklyJobs','workingWeeks','referenceRate','referenceFrom','referenceUntil','referenceChecked','referenceSource'];
+const assumptionKeys=Object.keys(V3_CONFIG.assumptions);
+let scopes={}, extras={}, hasCalculated=false,lastResult=null;
+const val=id=>$(id).value;
+const n=id=>Number(val(id));
+const show=(id,visible)=>{$(id).hidden=!visible;};
+const say=t=>{$('status').textContent=t;};
+function defaults(){scopes={};extras={};for(const [service,data] of Object.entries(V3_CONFIG.services)){if(data.planned)continue;scopes[service]=Object.fromEntries(Object.keys(V3_CONFIG.tasks).map(k=>[k,data.included.includes(k)?'included':data.optional.includes(k)?'optional':'excluded']));extras[service]=[];}}
+// Exact rational arithmetic from decimal input strings; cents are rounded only for final prices.
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function Q(v){if(Array.isArray(v))return v;let s=String(v);if(/[eE]/.test(s))s=Number(s).toFixed(12);let sign=s.startsWith('-')?-1n:1n;s=s.replace(/^[-+]/,'');const [a,b='']=s.split('.');return norm([sign*BigInt((a||'0')+b),10n**BigInt(b.length)]);}
+function norm([a,b]){if(!b)throw Error('Denominador inválido');if(b<0n){a=-a;b=-b;}const g=gcd(a<0n?-a:a,b);return [a/g,b/g];}
+const add=(x,y)=>{const[a,b]=Q(x),[c,d]=Q(y);return norm([a*d+c*b,b*d]);};
+const sub=(x,y)=>{const[c,d]=Q(y);return add(x,[-c,d]);};
+const mul=(x,y)=>{const[a,b]=Q(x),[c,d]=Q(y);return norm([a*c,b*d]);};
+const div=(x,y)=>{const[c,d]=Q(y);return mul(x,[d,c]);};
+const number=q=>Number(q[0])/Number(q[1]);
+const ceilCent=q=>{const[a,b]=Q(q);return norm([((a*100n+b-1n)/b),100n]);};
+const sum=xs=>xs.reduce((s,x)=>add(s,x),Q(0));
+function laborEngine(input){
+ const mode=input.laborMode||'solo';
+ if(!['solo','helper','team','assigned'].includes(mode))throw Error('Modo de trabajo inválido.');
+ const valid=v=>v!==''&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0;
+ const ownerHours=mode==='assigned'?0:(input.ownerHours??input.hours),ownerPrep=mode==='assigned'?0:input.prep;
+ if(!valid(ownerHours)||!valid(ownerPrep)||Number(ownerHours)>Number(input.hours))throw Error('Revisa las horas personales del dueño.');
+ const workers=mode==='solo'?[]:input.workers;
+ if(!Array.isArray(workers))throw Error('Completa los datos de las personas.');
+ let count=0,workerHours=Q(0),workerPrep=Q(0),fixed=Q(0),share=Q(0);
+ for(const w of workers){
+  if(!Number.isInteger(Number(w.count))||Number(w.count)<1||Number(w.count)>100||!valid(w.hours)||Number(w.hours)<=0||Number(w.hours)>Number(input.hours)||!valid(w.prep)||!valid(w.pay)||!['hourly','fixed','percent','unknown'].includes(w.method))throw Error('Completa horas, número de personas y pago válidos.');
+  count+=Number(w.count);workerHours=add(workerHours,mul(w.count,w.hours));workerPrep=add(workerPrep,mul(w.count,w.prep));
+  if(w.method==='percent')share=add(share,div(w.pay,100));
+  else fixed=add(fixed,w.method==='hourly'?mul(w.pay,mul(w.count,add(w.hours,w.prep))):w.pay);
+ }
+ if(mode==='helper'&&count!==1||mode==='team'&&count<2||mode==='assigned'&&count<1)throw Error('Revisa cuántas personas harán el trabajo.');
+ return {ownerHours:Number(ownerHours),ownerPrep:Number(ownerPrep),workerHours:number(workerHours),workerPrep:number(workerPrep),personHours:number(add(ownerHours,workerHours)),paidPersonHours:number(sum([ownerHours,ownerPrep,workerHours,workerPrep])),ownerCost:mul(mode==='assigned'?0:input.rate,add(ownerHours,ownerPrep)),fixed,share};
+}
+function priceEngine(input){
+ const required=['hours','supplies','restock','travel','other','overhead','feePct','fixed','margin',...(input.laborMode==='assigned'?[]:['rate','prep'])];
+ for(const k of required)if(input[k]===''||input[k]==null||!Number.isFinite(Number(input[k]))||Number(input[k])<0)throw Error('Dato inválido: '+k);
+ if(Number(input.hours)<=0)throw Error('Las horas deben ser mayores que 0.');
+ const l=laborEngine(input),f=div(input.feePct,100),m=div(input.margin,100),available=sub(sub(1,f),l.share),den=sub(available,m);
+ if(number(available)<=0||number(den)<=0)throw Error('Los porcentajes de personas, pago y margen deben sumar menos de 100%.');
+ const labor=l.ownerCost,baseCost=sum([labor,l.fixed,input.supplies,input.restock,input.travel,input.other,input.overhead]);
+ const floor=ceilCent(div(add(baseCost,input.fixed),available)),target=ceilCent(div(add(baseCost,input.fixed),den));
+ const at=price=>{const p=Q(price),fees=add(mul(p,f),input.fixed),workerCost=add(l.fixed,mul(p,l.share)),C=add(baseCost,mul(p,l.share)),profit=sub(sub(p,fees),C);return {price:number(p),fees:number(fees),workerCost:number(workerCost),C:number(C),profit:number(profit),effective:number(p)>0?number(div(profit,p))*100:NaN};};
+ const result={labor:number(labor),ownerHours:l.ownerHours,ownerPrep:l.ownerPrep,workerHours:l.workerHours,workerPrep:l.workerPrep,personHours:l.personHours,paidPersonHours:l.paidPersonHours,elapsedHours:Number(input.hours),floor:number(floor),target:number(target),...at(target),at};
+ if(!Number.isFinite(result.target)||result.target>1e12)throw Error('Los valores producen un precio demasiado grande; revisa tus números.');
+ return result;
+}
+function guideEngine(context,a){
+ const tasks=context.tasks.filter(k=>Object.hasOwn(a,k));
+ const terms=[['Monto inicial',Q(a.base)],...(context.sqft!==null&&context.sqft!==undefined&&context.sqft!==''?[['Superficie conocida',mul(context.sqft,a.area)]]:[['Consumo adicional sin pies² (cálculo editable)',Q(a.unknownArea)]]),['Baños completos',mul(context.baths,a.bath)],['Medios baños',mul(context.halfBaths,a.half)],[V3_CONFIG.services[context.service]?'Tipo de servicio':'Servicio',Q(a[context.service])],['Condición',Q(a[context.condition])],...tasks.map(k=>[V3_CONFIG.tasks[k],Q(a[k])])];
+ return {amount:number(sum(terms.map(x=>x[1]))),terms:terms.map(([label,v])=>({label,value:number(v)}))};
+}
+function travelEngine(method,miles,rate,manual,parking){
+ if(!['reference','mileage','manual'].includes(method))throw Error('Método de transporte no disponible.');
+ const inputs=method==='manual'?[manual,parking]:[miles,rate,parking];
+ if(inputs.some(v=>v===''||v==null||!Number.isFinite(Number(v))||Number(v)<0))throw Error('Completa los datos válidos de transporte.');
+ return number(add(method==='manual'?Q(manual):mul(miles,rate),parking));
+}
+function travelIds(){return ['parking',...(val('travelMode')==='reference'?['miles','referenceRate']:val('travelMode')==='mileage'?['miles','mileRate']:['manualTravel'])];}
+function quoteTravel(){return travelEngine(val('travelMode'),val('miles'),val(val('travelMode')==='reference'?'referenceRate':'mileRate'),val('manualTravel'),val('parking'));}
+function marketEngine(prices){
+ if(prices.some(v=>v===''||!Number.isFinite(Number(v))||Number(v)<=0))throw Error('Usa precios mayores que 0.');
+ const sorted=prices.map(Number).sort((a,b)=>a-b),count=sorted.length;
+ if(!count)return {count:0};
+ return {count,low:sorted[0],high:sorted[count-1],average:number(div(sum(prices),count)),median:count%2?sorted[(count-1)/2]:number(div(add(sorted[count/2-1],sorted[count/2]),2))};
+}
+function growthEngine(price,method,pay,hours,costs){const payment=method==='percent'?div(mul(price,pay),100):method==='hourly'?mul(pay,hours):Q(pay);const remaining=sub(sub(price,payment),costs);return{payment:number(payment),remaining:number(remaining),margin:number(div(remaining,price))*100};}
+function renderAssumptions(){ $('assumptionFields').innerHTML=assumptionKeys.map(k=>`<div class="field"><label for="a_${k}">${V3_CONFIG.assumptionLabels[k]}</label><input type="number" id="a_${k}" min="0" max="1000000000" step="any" inputmode="decimal" required value="${V3_CONFIG.assumptions[k]}"></div>`).join('');}
+function scopeTasks(){const s=val('service');return Object.keys(scopes[s]).filter(k=>scopes[s][k]==='included'||scopes[s][k]==='optional'&&extras[s].includes(k));}
+function renderScope(){const s=val('service');$('scopeHelp').textContent=V3_CONFIG.services[s].help;$('scopeRows').innerHTML=Object.entries(V3_CONFIG.tasks).map(([k,label])=>`<div class="scope-row"><label for="scope_${k}">${label}</label><select id="scope_${k}" data-task="${k}">${[['included','Incluida'],['optional','Extra opcional'],['excluded','Fuera de alcance']].map(([v,t])=>`<option value="${v}" ${scopes[s][k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('');renderExtras();}
+function renderExtras(){const s=val('service');extras[s]=extras[s].filter(k=>scopes[s][k]==='optional');$('addons').innerHTML=Object.entries(scopes[s]).filter(([,v])=>v==='optional').map(([k])=>`<label class="check"><input type="checkbox" data-extra="${k}" ${extras[s].includes(k)?'checked':''}>${V3_CONFIG.tasks[k]}</label>`).join('')||'<p class="help">No hay extras opcionales en este alcance.</p>';updateScopeSummary();}
+function updateScopeSummary(){const s=val('service');const included=Object.keys(scopes[s]).filter(k=>scopes[s][k]==='included');$('scopeSummary').textContent='Incluido: '+(included.map(k=>V3_CONFIG.tasks[k]).join(', ')||'ninguna tarea')+'. Extras elegidos: '+(extras[s].map(k=>V3_CONFIG.tasks[k]).join(', ')||'ninguno')+'.';}
+function assumptions(){return Object.fromEntries(assumptionKeys.map(k=>[k,val('a_'+k)]));}
+function guide(){return guideEngine({sqft:val('knowsSqft')==='yes'?val('sqft'):null,baths:val('baths'),halfBaths:val('halfBaths'),service:val('service'),condition:val('condition'),tasks:scopeTasks()},assumptions());}
+function overhead(){return number(div(sum(overheadKeys.map(k=>val(k))),val('jobs')));}
+function restockSelected(){return [...document.querySelectorAll('[data-restock]')].some(e=>e.checked);}
+function feeBased(){return ['card','other'].includes(val('payment'));}
+function validSimple(id){const e=$(id);return e.value!==''&&Number.isFinite(e.valueAsNumber)&&e.valueAsNumber>=Number(e.min||0)&&e.validity.valid;}
+function syncMonthly(){
+ const guided=val('jobsMode')==='guided';show('monthlyGuide',guided);show('monthlyDirect',!guided);
+ if(guided){const ok=['weeklyJobs','workingWeeks'].every(validSimple);$('jobs').value=ok?number(mul(val('weeklyJobs'),val('workingWeeks'))):'';$('monthlyEstimate').textContent=ok?`${val('weeklyJobs')} limpiezas × ${val('workingWeeks')} semanas = ${val('jobs')} limpiezas al mes. Puedes ajustar esta meta cuando tengas más información.`:'Ingresa las limpiezas que esperas hacer por semana. No necesitas tener clientes todavía.';}
+}
+function syncReference(){
+ const a=val('referenceFrom'),b=val('referenceUntil'),today=new Date().toLocaleDateString('en-CA');
+ $('referenceNotice').textContent=!a||!b||!val('referenceChecked')||!val('referenceSource').trim()?'Faltan fechas o fuente: tu referencia no está documentada. Revísala antes de confirmar.':a>b?'Revisa las fechas: el inicio no puede ser posterior al fin.':today<a||today>b?'La fecha actual está fuera del período indicado. Verifica y actualiza la tarifa, fuente y fechas antes de confirmar.':'Comprueba que el período indicado corresponda a tu trabajo. La tarifa no se actualiza automáticamente.';
+}
+function sync(){
+ const guided=val('supplyMode')==='guided',travel=val('includeTravel')==='yes',mileage=val('travelMode')==='mileage',reference=val('travelMode')==='reference';
+ syncLabor();syncMonthly();show('sqftFields',val('knowsSqft')==='yes');
+ show('manualSupplies',!guided);show('guidedSupplies',guided);show('supplyOverrideFields',guided&&$('supplyOverride').checked);
+ document.querySelectorAll('[data-restock]').forEach(e=>e.disabled=$('clientProvides').checked);
+ show('restockFields',!$('clientProvides').checked&&restockSelected());
+ show('travelExcluded',!travel);show('travelFields',travel);show('distanceFields',reference||mileage);show('referenceFields',reference);show('mileageFields',mileage);show('manualTravelFields',!mileage&&!reference);show('researchFields',val('marketMode')!=='later');show('researchGuide',val('marketMode')==='research');syncReference();show('marketInterpretation',val('marketMode')!=='later');show('overheadOverrideFields',$('overheadOverride').checked);
+ show('feeFields',feeBased());$('paymentHelp').textContent=feeBased()?'Ingresa el costo real de tu proveedor por un pago. Puedes usar 0 si no hay cargo.':'Costo de procesamiento: $0 en este cálculo. Si tu cuenta cobra por recibir este pago, elige «Otro método».';
+ show('scenarioFields',$('scenarioEnabled').checked);
+ $('timeHelp').textContent=val('knowsTime')==='no'?'Estimación provisional: recorre cada área y tarea, calcula sus minutos y suma. Convierte solo el tiempo de limpieza a horas. Escribe el viaje y la preparación por separado en sus campos; no los sumes a la duración en el lugar. Confirma tus horas antes de cotizar y compáralas con un trabajo real; no inventamos una velocidad de limpieza.':'Incluye el alcance elegido y todos los extras en tus horas de limpieza.';
+ const ohValid=[...overheadKeys,'jobs'].every(validSimple);
+ $('allocated').textContent=ohValid?money(number(sum(overheadKeys.map(k=>val(k)))))+' / '+money(overhead()):'Completa tus gastos y limpiezas esperadas';
+ $('quoteOverhead').textContent=ohValid?money(overhead())+' por trabajo, según tus números del negocio.':'Completa las limpiezas esperadas al mes en Datos de tu negocio.';
+ if(guided){const ok=[...(val('knowsSqft')==='yes'?['sqft']:[]),'baths','halfBaths',...assumptionKeys.map(k=>'a_'+k)].every(validSimple);$('supplyFormula').textContent=ok?guide().terms.map(x=>x.label+': '+money(x.value)).join(' + ')+' = '+money(guide().amount)+'. Suma por consumo estimado; no es un multiplicador de precio. Sin pies² usamos un consumo adicional provisional editable, nunca una superficie inventada. Revisa productos y horas según habitaciones, baños, condición, ocupación, mascotas y alcance.':'Completa baños y cálculos válidos; la superficie solo se usa si la conoces.';}
+ if(travel){$('travelTotal').textContent=travelIds().every(validSimple)?((reference||mileage)?`${val('miles')} millas × $${val(reference?'referenceRate':'mileRate')}/milla`:money(n('manualTravel')))+` + ${money(n('parking'))} de peajes / estacionamiento = ${money(quoteTravel())}`:'Completa los datos de transporte o elige otro método.';}
+
+
+}
+function laborInput(){const mode=val('laborMode');return {laborMode:mode,ownerHours:mode==='assigned'?0:$('ownerDifferent').checked?val('ownerHours'):val('hours'),workers:mode==='solo'?[]:[{count:mode==='helper'?1:val('workerCount'),hours:$('workerDifferent').checked?val('workerHours'):val('hours'),prep:val('workerPrep'),method:val('workerMethod'),pay:val('workerPay')}]};}
+function syncLabor(){
+ const owner=val('laborMode')!=='assigned',workers=val('laborMode')!=='solo',method=val('workerMethod');
+ show('ownerPrepField',owner);show('ownerHoursFields',owner);show('ownerHoursOverride',owner&&$('ownerDifferent').checked);show('workerFields',workers);show('workerCountField',val('laborMode')!=='helper');show('workerHoursOverride',$('workerDifferent').checked);show('workerGuide',method==='unknown');
+ $('workerCount').min=val('laborMode')==='team'?'2':'1';
+ document.querySelector('label[for="workerPay"]').textContent=method==='hourly'?'Pago por hora por persona (USD)':method==='percent'?'Porcentaje total para el grupo (%)':method==='fixed'?'Pago fijo total para el grupo (USD)':'Presupuesto provisional total para el grupo (USD)';
+ $('workerPayHelp').textContent=method==='hourly'?'Se multiplica por todas las horas pagadas de cada persona.':'Este importe o porcentaje es para todo el grupo, no por persona. Incluye el acuerdo completo de limpieza, viaje y preparación.';
+ try{const l=laborEngine({...getInput()});$('personHours').textContent=`Duración: ${val('hours')} h. Limpieza: ${l.ownerHours} h del dueño + ${l.workerHours} h de otras personas = ${l.personHours} horas-persona. Viaje/preparación pagados: ${l.ownerPrep+l.workerPrep} h adicionales. No reducimos el tiempo automáticamente al agregar personas.`;}catch{$('personHours').textContent='Ejemplo: tú + una persona durante 3 horas = 3 horas tuyas + 3 de ayuda = 6 horas-persona. Confirma la duración con el equipo.';}
+}
+function getInput(){return {...laborInput(),servicePath:val('servicePath'),service:val('service'),rate:val('rate'),margin:val('margin'),hours:val('hours'),prep:val('prep'),supplies:val('supplyMode')==='guided'?$('supplyOverride').checked?val('supplyAdjusted'):guide().amount:val('supplies'),restock:!$('clientProvides').checked&&restockSelected()?val('restock'):0,travel:val('includeTravel')==='yes'?quoteTravel():0,other:val('other'),overhead:$('overheadOverride').checked?val('overheadAmount'):overhead(),feePct:feeBased()?val('feePct'):0,fixed:feeBased()?val('fixed'):0};}
+function activeRequired(){let ids=[...profileKeys,'hours','prep','bedrooms','baths','halfBaths','other'];if(val('jobsMode')==='guided')ids.push('weeklyJobs','workingWeeks');if(val('knowsSqft')==='yes')ids.push('sqft');if(val('supplyMode')==='manual')ids.push('supplies');else {ids.push(...assumptionKeys.map(k=>'a_'+k));if($('supplyOverride').checked)ids.push('supplyAdjusted');}if(!$('clientProvides').checked&&restockSelected())ids.push('restock');if(val('includeTravel')==='yes')ids.push(...travelIds());if($('overheadOverride').checked)ids.push('overheadAmount');if(feeBased())ids.push('feePct','fixed');if(val('laborMode')==='assigned')ids=ids.filter(id=>!['rate','prep'].includes(id));else if($('ownerDifferent').checked)ids.push('ownerHours');if(val('laborMode')!=='solo'){ids.push('workerPay','workerPrep');if(val('laborMode')!=='helper')ids.push('workerCount');if($('workerDifferent').checked)ids.push('workerHours');}return [...new Set(ids)];}
+function validate(){document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));const errors=[];const ids=activeRequired();['floors','considered'].forEach(id=>{if((val(id)!==''||$(id).validity.badInput)&&!ids.includes(id))ids.push(id);});for(const id of ids){if(!validSimple(id)){const e=$(id);e.setAttribute('aria-invalid','true');errors.push({id:id==='jobs'&&val('jobsMode')==='guided'?'weeklyJobs':id,text:document.querySelector(`label[for="${id==='jobs'&&val('jobsMode')==='guided'?'jobsMode':id}"]`).textContent+': ingresa un número válido'+(Number(e.min)>0?' mayor o igual a '+e.min:' de 0 o más')+'.'});}}
+ if(validSimple('margin')&&(!feeBased()||validSimple('feePct'))&&n('margin')+(feeBased()?n('feePct'):0)>=100){$('margin').setAttribute('aria-invalid','true');errors.push({id:'margin',text:'El porcentaje del pago y el margen deben sumar menos de 100%.'});}
+ if(!V3_CONFIG.servicePaths[val('servicePath')]?.services.includes(val('service')))errors.push({id:'servicePath',text:'Elige un servicio residencial disponible.'});if(!scopeTasks().length)errors.push({id:'service',text:'Selecciona al menos una tarea incluida o un extra para este trabajo.'});return errors;
+}
+function clearResults(){lastResult=null;$('workerScenarios').textContent='';show('results',false);show('empty',true);show('comparison',false);$('scenarioResult').textContent='Calcula una cotización válida para comparar.';updateReality();}
+function row(label,value){return `<div class="row"><span>${label}</span><strong>${money(value)}</strong></div>`;}
+function calculate(focus=false){sync();const errors=validate();if(errors.length){$('errors').innerHTML='<strong>Revisa estos datos para calcular:</strong><ul>'+errors.map(e=>`<li><a href="#${e.id}" data-error-target="${e.id}">${e.text}</a></li>`).join('')+'</ul>';show('errors',true);clearResults();if(focus)$('errors').focus();return false;}
+ try{const input=getInput(),r=priceEngine(input);lastResult={input,r};show('errors',false);show('empty',false);show('results',true);$('target').textContent=money(r.target);$('ownerPay').textContent=money(r.labor);$('helperTotal').textContent=money(r.workerCost);$('otherTotal').textContent=money(r.C-r.labor-r.workerCost+r.fees);$('profit').textContent=money(r.profit);$('cost').textContent=money(r.C);$('floor').textContent=money(r.floor);$('effective').textContent='Margen efectivo: '+pct(r.effective)+' · Meta: '+val('margin')+'% · Antes de impuestos.';
+ const flags=[];if(val('laborMode')!=='solo'&&val('workerMethod')==='unknown')flags.push('Pago de ayuda: presupuesto provisional por confirmar');if(val('supplyMode')==='guided')flags.push('Productos: estimación provisional'+($('supplyOverride').checked?' ajustada por ti':' con cálculos provisionales'));if(val('knowsTime')==='no')flags.push('Horas: estimación provisional');if(val('includeTravel')==='yes'&&val('travelMode')==='reference')flags.push('Transporte: referencia editable, no costo real; revisa fuente y fechas');if(val('includeTravel')==='no')flags.push('Transporte excluido: tu ganancia real puede ser menor');show('provisional',flags.length>0);$('provisional').textContent=flags.join('. ')+'.';
+ $('breakdown').innerHTML=row('Pago/costo de personas que ayudan',r.workerCost)+row('Tu compensación ('+(r.ownerHours+r.ownerPrep)+' h personales)',r.labor)+row('Productos usados al limpiar',Number(input.supplies))+row('Artículos de reposición',Number(input.restock))+row('Transporte',Number(input.travel))+row('Otros costos directos',Number(input.other))+row('Gastos fijos asignados',Number(input.overhead))+row('Costo de recibir el pago al precio meta',r.fees);
+ updateWorkerScenarios();updateConsidered();updateScenario();updateReality();if(focus)$('results').focus();return true;
+ }catch(e){show('errors',true);$('errors').textContent=e.message;clearResults();if(focus)$('errors').focus();return false;}
+}
+function updateWorkerScenarios(){
+ $('workerScenarios').textContent='';if(!lastResult||val('laborMode')==='solo'||val('workerMethod')!=='unknown')return;
+ $('workerScenarios').textContent=[0.8,1,1.2].map(factor=>{const input=lastResult.input,pay=number(mul(input.workers[0].pay,factor)),r=priceEngine({...input,workers:[{...input.workers[0],pay}]});return `Presupuesto ${money(pay)} → precio meta ${money(r.target)}; tu compensación ${money(r.labor)}; ganancia del negocio ${money(r.profit)}.`;}).join(' ');
+}
+function updateConsidered(){if(!lastResult||val('considered')===''){show('comparison',false);return;}const r=lastResult.r,p=n('considered'),c=r.at(p);const type=p<r.floor?'danger':p<r.target?'caution':'success';$('comparison').className='comparison '+type;$('comparison').innerHTML='<h3>'+ (p<r.floor?'Tu idea no cubre todo tu tiempo y gastos':p<r.target?'Cubre el mínimo, pero no alcanza tu meta':'Tu idea alcanza el precio basado en tus metas')+'</h3>'+row('Precio que pensabas cobrar',p)+row('Pago/costo de personas que ayudan',c.workerCost)+row('Tu compensación personal',r.labor)+row('Otros costos, gastos fijos y cobro',c.C-r.labor-c.workerCost+c.fees)+row('Ganancia del negocio',c.profit)+'<p>Margen efectivo: '+pct(c.effective)+'. Tu compensación prevista sigue siendo '+money(r.labor)+'.</p>';show('comparison',true);}
+function updateScenario(){if(!$('scenarioEnabled').checked)return;if(!lastResult){$('scenarioResult').textContent='Calcula una cotización válida para comparar.';return;}try{if(!['scenarioRate','scenarioMargin'].every(validSimple))throw Error('Ingresa pago por hora y margen alternativos válidos.');const r=priceEngine({...lastResult.input,rate:val('scenarioRate'),margin:val('scenarioMargin')});$('scenarioResult').textContent=`Precio alternativo: ${money(r.target)} (${r.target>=lastResult.r.target?'+':''}${money(r.target-lastResult.r.target)} frente al original). Compensación: ${money(r.labor)}. Ganancia: ${money(r.profit)}. Margen efectivo: ${pct(r.effective)}. También se basa en tus números, no en precios locales.`;}catch(e){$('scenarioResult').textContent=e.message;}}
+function updateReality(){
+ const mode=val('marketMode'),out=$('realityResult');show('marketStats',false);$('marketStats').textContent='';
+ Array.from({length:3},(_,i)=>`comp${i+1}Price`).forEach(id=>$(id).removeAttribute('aria-invalid'));
+ if(mode==='later'){out.textContent='Puedes hacerlo después. Tu precio calculado sigue basado en tus costos y metas internas; todavía no tiene validación del mercado local.';return;}
+ let l,h,description;
+ if(mode==='research'||mode==='known'){
+  const ids=Array.from({length:3},(_,i)=>`comp${i+1}Price`),entered=ids.filter(id=>val(id)!==''||$(id).validity.badInput),invalid=entered.filter(id=>!validSimple(id));
+  if(invalid.length){invalid.forEach(id=>$(id).setAttribute('aria-invalid','true'));out.textContent='Revisa los precios de las referencias marcadas: usa un importe mayor que 0 o deja el campo vacío. Tu precio interno no cambia.';return;}
+  const stats=marketEngine(entered.map(val));
+  if(!stats.count){out.textContent='Aún no hay precios para comparar. Reúne 2–3 referencias de trabajos similares cuando puedas. Puedes calcular tu precio interno sin llenar esta hoja.';return;}
+  if(stats.count===1){out.textContent=`Solo 1 referencia: ${money(stats.low)}. Evidencia limitada e insuficiente para establecer un rango de mercado. Agrega 1–2 precios comparables más cuando los tengas. ${lastResult?`Tu precio interno es ${money(lastResult.r.target)}; está ${lastResult.r.target>stats.low?'por encima de':lastResult.r.target<stats.low?'por debajo de':'al mismo nivel que'} esta única referencia.`:'Calcula tu precio interno cuando estés listo/a.'}`;return;}
+  l=stats.low;h=stats.high;description=`rango observado de ${stats.count} referencias ingresadas por ti`;
+  $('marketStats').textContent=`${stats.count} referencias · Mínimo: ${money(l)} · Máximo: ${money(h)} · Promedio simple: ${money(stats.average)} · Mediana: ${money(stats.median)}. Muestra pequeña; no representa todo el mercado local.`;show('marketStats',true);
+ }
+ if(!lastResult){out.textContent='Calcula un precio válido para compararlo con las referencias. Puedes investigar antes o después de calcular.';return;}
+ const target=lastResult.r.target;
+ out.textContent=`Tu precio basado en metas (${money(target)}) está ${target<l?'por debajo':target>h?'por encima':'dentro'} del ${description}: ${money(l)}–${money(h)}. ${target>h?'La diferencia sobre el máximo es '+money(target-h)+'. ':''}La comparación solo es útil si los trabajos son equivalentes; no valida demanda ni garantiza aceptación. Tu precio meta se mantiene: no lo bajamos automáticamente.`;
+}
+function updateGrowth(){const on=$('growthEnabled').checked;show('growthFields',on);const method=val('growthMethod');show('growthHoursField',method==='hourly');document.querySelector('label[for="growthPay"]').textContent=method==='percent'?'Pago a otra persona (%)':method==='hourly'?'Pago por hora a otra persona (USD)':'Pago fijo a otra persona (USD)';if(!on)return;const ids=['growthPrice','growthPay','growthCosts',...(method==='hourly'?['growthHours']:[])];if(!ids.every(validSimple)||method==='percent'&&n('growthPay')>100){$('growthResult').textContent='Completa los valores válidos: precio mayor que 0, costos no negativos y porcentaje entre 0 y 100.';return;}const r=growthEngine(val('growthPrice'),method,val('growthPay'),val('growthHours')||0,val('growthCosts'));$('growthResult').textContent=`Pago a otra persona: ${money(r.payment)}. Remanente después de tus costos declarados: ${money(r.remaining)}. Margen del escenario: ${pct(r.margin)}. Antes de impuestos y cualquier costo no incluido.`;}
+function captureProfile(){return {version:3,settings:Object.fromEntries(settingKeys.map(k=>[k,val(k)])),values:Object.fromEntries([...profileKeys,...assumptionKeys.map(k=>'a_'+k)].map(k=>[k,val(k)])),scopes:structuredClone(scopes)};}
+function applyProfile(p){if(p?.version!==3||!p.values||!p.scopes||!p.settings)throw Error('Perfil incompatible');for(const id of [...profileKeys,...assumptionKeys.map(k=>'a_'+k)]){const v=p.values[id];if(typeof v!=='string'||v.length>25||v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))throw Error('Perfil no válido');}for(const service of Object.keys(scopes))for(const task of Object.keys(V3_CONFIG.tasks))if(!['included','optional','excluded'].includes(p.scopes[service]?.[task]))throw Error('Alcance guardado no válido');for(const[id,v]of Object.entries(p.values))if([...profileKeys,...assumptionKeys.map(k=>'a_'+k)].includes(id))$(id).value=v;for(const id of settingKeys){if(typeof p.settings[id]!=='string'||p.settings[id].length>500)throw Error('Configuración guardada no válida');$(id).value=p.settings[id];}scopes=structuredClone(p.scopes);}
+function newQuote(){const profile=captureProfile();$('calculator').reset();for(const [id,v] of Object.entries({...profile.values,...profile.settings}))$(id).value=v;scopes=structuredClone(profile.scopes);extras=Object.fromEntries(Object.keys(scopes).map(k=>[k,[]]));$('growthForm').reset();hasCalculated=false;renderScope();sync();clearResults();show('errors',false);updateGrowth();say('Nueva cotización lista. Conservamos tus números y alcances del negocio.');}
+function sample(){newQuote();for(const[id,v]of Object.entries(V3_CONFIG.example))$(id).value=v;$('service').value='deep';$('supplyMode').value='guided';$('includeTravel').value='yes';$('payment').value='card';$('jobsMode').value='direct';$('knowsSqft').value='yes';$('travelMode').value='reference';for(const id of ['referenceRate','referenceFrom','referenceUntil','referenceChecked','referenceSource'])$(id).value=$(id).defaultValue;$('marketMode').value='known';for(let i=1;i<=3;i++){$('comp'+i+'Name').value='Ejemplo ficticio '+i;$('comp'+i+'Service').value='Limpieza profunda';$('comp'+i+'Size').value='4 habitaciones / 2 baños; 1800 pies²';$('comp'+i+'Source').value='Demostración ficticia, no precio de mercado';}$('restock_paper').checked=true;$('restock_soap').checked=true;defaults();extras.deep=['fridge','laundry'];for(const k of assumptionKeys)$('a_'+k).value=V3_CONFIG.assumptions[k];renderScope();hasCalculated=true;calculate();say('Ejemplo ficticio cargado: 4 habitaciones / 2 baños, limpieza profunda. Todos los importes, tarifas y comparables son datos de demostración. No se guardó sobre tu perfil.');}
+function initialize(){defaults();renderAssumptions();$('restockChecks').innerHTML=Object.entries(V3_CONFIG.restocking).map(([k,t])=>`<label class="check"><input type="checkbox" id="restock_${k}" data-restock="${k}">${t}</label>`).join('');try{const saved=localStorage.getItem(V3_CONFIG.storageKey);if(saved){applyProfile(JSON.parse(saved));say('Tus números guardados se cargaron en este navegador.');$('profile').open=false;}}catch(e){say('No pudimos recuperar un perfil guardado. Puedes usar la calculadora sin guardar.');defaults();}renderScope();sync();updateGrowth();}
+$('calculator').addEventListener('submit',e=>{e.preventDefault();hasCalculated=true;calculate(true);});
+$('calculator').addEventListener('input',e=>{if(e.target.dataset.task)return;sync();if(hasCalculated)calculate();else{updateReality();updateScenario();}});
+$('calculator').addEventListener('change',e=>{const el=e.target,s=val('service');if(el.id==='service')renderScope();if(el.dataset.task){scopes[s][el.dataset.task]=el.value;renderExtras();}if(el.dataset.extra){extras[s]=[...document.querySelectorAll('[data-extra]:checked')].map(e=>e.dataset.extra);updateScopeSummary();}if(el.id==='supplyOverride'&&el.checked){try{$('supplyAdjusted').value=guide().amount.toFixed(2);}catch{}}if(el.id==='overheadOverride'&&el.checked&&validSimple('jobs'))$('overheadAmount').value=overhead().toFixed(2);if(el.id==='scenarioEnabled'&&el.checked&&val('scenarioRate')===''){$('scenarioRate').value=val('rate');$('scenarioMargin').value=val('margin');}sync();if(hasCalculated)calculate();else{updateReality();updateScenario();}});
+$('errors').addEventListener('click',e=>{const id=e.target.dataset.errorTarget;if(id){e.preventDefault();let p=$(id).parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}$(id).focus();}});
+$('sample').addEventListener('click',sample);$('reset').addEventListener('click',newQuote);
+$('scenarioPreset').addEventListener('click',()=>{$('scenarioRate').value=50;$('scenarioMargin').value=30;updateScenario();});$('scenarioCopy').addEventListener('click',()=>{$('scenarioRate').value=val('rate');$('scenarioMargin').value=val('margin');updateScenario();});
+$('saveProfile').addEventListener('click',()=>{sync();const ids=[...profileKeys,...assumptionKeys.map(k=>'a_'+k)];if(!ids.every(validSimple)||n('margin')>=100){say('Revisa tus números del negocio antes de guardar: gastos válidos, limpiezas esperadas mayores que 0 y margen menor que 100%.');$('profile').open=true;return;}try{localStorage.setItem(V3_CONFIG.storageKey,JSON.stringify(captureProfile()));$('profile').open=false;say('Números, estimación mensual, referencia de millaje, cálculos y alcances guardados solo en este navegador. El trabajo actual no se guarda.');}catch{say('Este navegador no permite guardar aquí. Tus datos siguen disponibles mientras mantengas abierta la página.');}});
+$('clearAll').addEventListener('click',()=>{if(!confirm('¿Restablecer todos los datos y borrar tus números guardados en este navegador?'))return;try{localStorage.removeItem(V3_CONFIG.storageKey);}catch{}$('calculator').reset();$('growthForm').reset();defaults();renderAssumptions();renderScope();hasCalculated=false;show('errors',false);sync();clearResults();updateGrowth();$('profile').open=true;say('Todo restablecido. Los cálculos iniciales siguen siendo provisionales.');});
+$('growthForm').addEventListener('input',updateGrowth);$('growthForm').addEventListener('change',updateGrowth);$('growthForm').addEventListener('submit',e=>e.preventDefault());
+// Stable domain boundary for future service catalogs and labor modes.
+window.LimpiezaLista={version:3,priceEngine,laborEngine,guideEngine,travelEngine,marketEngine,growthEngine,config:V3_CONFIG};
+initialize();
+updateReality();
+
+// Explicit handoff; no parent data is written until the user clicks the button.
+let bridgeSession=null;
+const bridgeBox=document.createElement('section');
+bridgeBox.className='card';bridgeBox.id='bridgeHandoff';bridgeBox.hidden=true;
+bridgeBox.innerHTML='<h2>Usar este cálculo en tu cotización</h2><p id="bridgeScope"></p><p>Las selecciones de esta calculadora no cambian automáticamente tu servicio guardado ni los extras del cliente. Incluye todas las tareas del servicio en tus horas y productos, también las que no aparecen en los cálculos de esta calculadora.</p><label class="inline-check"><input type="checkbox" id="bridgeScopeChecked">Revisé que el tiempo, los productos y los extras cubren el alcance indicado arriba.</label><label for="bridgePriceChoice">Precio que llevarás a la cotización</label><select id="bridgePriceChoice"><option value="target">Usar el precio meta calculado</option><option value="considered">Usar el precio que pensaba cobrar</option></select><p>Los costos y la ganancia son internos. Confirma el precio y revisa el documento antes de compartirlo.</p><button type="button" id="bridgeApply">Usar cálculo y volver a Mi Negocio</button><p id="bridgeFeedback" role="status"></p>';
+document.querySelector('main').appendChild(bridgeBox);
+function bridgeSnapshot(){const values={},checks={};document.querySelectorAll('#calculator input[id],#calculator select[id],#calculator textarea[id]').forEach(e=>{if(e.type==='checkbox')checks[e.id]=e.checked;else values[e.id]=e.value;});return {values,checks,scopes:structuredClone(scopes),extras:structuredClone(extras)};}
+function bridgeRestore(snapshot){if(!snapshot)return;const assign=()=>{for(const [id,v] of Object.entries(snapshot.values||{})){const e=$(id);if(e&&e.closest('#calculator')&&typeof v==='string')e.value=v;}for(const [id,v]of Object.entries(snapshot.checks||{})){const e=$(id);if(e&&e.type==='checkbox'&&e.closest('#calculator'))e.checked=!!v;}};assign();if(snapshot.scopes)scopes=structuredClone(snapshot.scopes);if(snapshot.extras)extras=structuredClone(snapshot.extras);renderScope();assign();hasCalculated=true;calculate();}
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.data?.type!=='limpieza:init'||typeof e.data.token!=='string')return;bridgeSession={token:e.data.token};$('calculator').reset();defaults();renderAssumptions();renderScope();hasCalculated=false;sync();clearResults();bridgeRestore(e.data.snapshot);$('bridgePriceChoice').value='target';if(e.data.snapshot&&Number.isFinite(Number(e.data.price))&&Number(e.data.price)>0){$('considered').value=e.data.price;$('bridgePriceChoice').value='considered';updateConsidered();}$('bridgeScope').textContent=e.data.scope||'';bridgeBox.hidden=false;$('saveProfile').hidden=true;$('clearAll').hidden=true;$('bridgeScopeChecked').checked=false;});
+$('bridgeApply').addEventListener('click',()=>{if(!bridgeSession)return;const feedback=$('bridgeFeedback');if(!calculate(true)){feedback.textContent='Revisa los datos marcados antes de continuar.';return;}if(!$('bridgeScopeChecked').checked){feedback.textContent='Confirma primero el alcance del servicio.';return;}const price=val('bridgePriceChoice')==='considered'?Number(val('considered')):lastResult.r.target;if(!Number.isFinite(price)||price<=0){feedback.textContent='Escribe un precio al cliente mayor que cero.';return;}window.parent.postMessage({type:'limpieza:apply',token:bridgeSession.token,input:structuredClone(lastResult.input),price,snapshot:bridgeSnapshot(),marketText:$('realityResult').textContent,statsText:$('marketStats').textContent,provisional:$('provisional').textContent},'*');});
+if(window.parent!==window)window.parent.postMessage({type:'limpieza:ready'},'*');
+
+</script></body></html>

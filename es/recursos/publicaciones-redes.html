@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>Publicaciones para redes · Limpieza Lista</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#183d36;--muted:#52675f;--green:#17634e;--green-dark:#153d34;--mint:#eaf2e9;--cream:#f6f5ee;--line:#d5dfd6;--white:#fff;--amber:#78501b;--red:#9a3431}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bc6e17;outline-offset:3px}
+.top{background:#fbfcf7;border-bottom:1px solid var(--line)}
+.topin{max-width:1000px;padding:18px 28px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:22px;letter-spacing:-1px;color:var(--ink);text-decoration:none}
+.mark{background:var(--green);color:#fff;border-radius:12px;width:36px;height:36px;display:grid;place-items:center;font-size:22px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;letter-spacing:.6px;font-weight:650}
+.toplinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+main{max-width:1000px;margin:0 auto;padding:44px 28px 88px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin:.25em 0 .45em}
+h2{font-size:1.4rem;letter-spacing:-.015em;line-height:1.25;margin:52px 0 16px}
+h3{font-size:1.12rem;margin:30px 0 10px;line-height:1.3}
+p{margin:.75em 0}
+.eyebrow{letter-spacing:.14em;font-size:.76rem;font-weight:800;color:var(--green);margin:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:68ch}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin:28px 0}
+.note{background:var(--mint);border-radius:14px;padding:24px 26px;margin:28px 0}
+.warn{background:#fff2cf;color:#553f11;border:1px solid #dcc890;border-radius:14px;padding:22px 26px;margin:28px 0}
+.danger{background:#fff2eb;border:2px solid #a53b24;color:#5b1d10;border-radius:14px;padding:22px 26px;margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;margin:28px 0}
+.grid .card{margin:0}
+.btn,button.btn{display:inline-block;padding:13px 22px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-weight:750;font-size:1rem;border:0;cursor:pointer;line-height:1.25;text-align:center}
+.btn.quiet{background:#fff;color:var(--green);border:1px solid #9fb8a8}
+.btn.small{padding:7px 12px;font-size:.88rem}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 8px}
+.disc{border-left:5px solid #c8aa61;background:#fbf7e9;padding:18px 24px;border-radius:0 10px 10px 0;margin:28px 0;font-size:.95rem}
+.src li{margin:10px 0}
+li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;margin:20px 0}
+th,td{border:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+th{background:var(--mint)}
+/* fillable */
+label.l{display:block;font-weight:650;font-size:.97rem;margin:0 0 6px}
+label.l small{font-weight:400;color:var(--muted)}
+input.f,textarea.f,select.f{width:100%;font:inherit;color:#000;background:#fbfcf7;border:1px solid #a9bbae;border-radius:8px;padding:12px 14px}
+label.l input.f,label.l textarea.f{display:block;margin-top:3px}
+textarea.f{min-height:6.5em;resize:vertical;line-height:1.7}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 28px;margin:18px 0}
+.fg .w2{grid-column:span 2}.fg .wall{grid-column:1/-1}
+@media(max-width:560px){.fg .w2{grid-column:auto}}
+.cb{display:flex;gap:13px;align-items:flex-start;margin:11px 0}
+.cb input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.cbrow{display:flex;flex-wrap:wrap;gap:6px 32px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px;margin-top:30px}
+.sigline{border-bottom:1.5px solid #000;height:2.6em}
+.copybox{border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.65;background:#fbfcf7;white-space:pre-wrap}
+footer.pg{max-width:1000px;margin:0 auto;padding:0 28px 56px;color:var(--muted);font-size:.9rem}
+.printonly{display:none}
+.nowrap{white-space:nowrap}
+@media(max-width:600px){table{table-layout:fixed;width:100%}td,th{overflow-wrap:anywhere;padding:10px}main{padding:28px 18px 64px}.topin{padding:14px 18px}.card{padding:22px 20px}.note,.warn,.danger{padding:18px 18px}.disc{padding:14px 16px}footer.pg{padding:0 18px 40px}h2{margin-top:40px}.btn{width:100%}.actions .btn{flex:1 1 100%}}
+
+/* color layer */
+:root{--acc:#17634e;--lime:#d8eda7;--amberbg:#fff4d6;--amberln:#c58a1d;--redbg:#fdeeea;--greenbg:#e9f3e6}
+*{--tint:color-mix(in srgb,var(--acc) 9%,#fff);--tint2:color-mix(in srgb,var(--acc) 16%,#fff);--accd:color-mix(in srgb,var(--acc) 82%,#000)}
+.top{border-bottom:4px solid var(--acc);background:#fbfcf7}
+.mark{background:var(--acc)}
+.tag{background:var(--lime);border-color:#b7d27a;color:var(--green-dark)}
+main>.eyebrow:first-child{display:inline-block;background:var(--lime);color:var(--green-dark);padding:5px 14px;border-radius:99px;font-size:.74rem;margin-bottom:8px}
+h1{color:var(--green-dark)}
+h2{border-left:6px solid var(--acc);padding:7px 14px 7px 16px;background:linear-gradient(90deg,var(--tint) 0,rgba(255,255,255,0) 85%);color:var(--green-dark);border-radius:0 8px 8px 0}
+h3{color:var(--accd)}
+.card h2:first-child,.card>h2{margin-top:0}
+.grid>.card{border-top:6px solid var(--acc)}
+.grid>.card .badge{margin-bottom:10px}
+.grid>.card h2{border-left:0;background:none;padding:0;color:var(--accd);margin-top:.3em}
+.badge{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:1.15rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{display:inline-block;padding:2px 11px;border-radius:99px;background:var(--tint2);color:var(--accd);font-weight:750;font-size:.82rem;vertical-align:middle}
+.note{background:var(--greenbg);border-left:6px solid #3f8f6a;border-radius:0 14px 14px 0}
+.warn{background:var(--amberbg);border-left:6px solid var(--amberln);border-radius:0 14px 14px 0;color:#4b3410}
+.danger{background:var(--redbg);border:2px solid #b0442c;border-left-width:8px;color:#4d1a0f}
+.disc{background:#fbf4dc;border-left:6px solid var(--amberln)}
+th{background:var(--acc);color:#fff;border-color:var(--acc)}
+td{border-color:#cfd9d1}
+tbody tr:nth-child(even) td{background:var(--tint)}
+label.l{color:var(--green-dark)}
+input.f,textarea.f,select.f{border-color:#9fb6a6;background:#fff}
+input.f:focus,textarea.f:focus{border-color:var(--acc)}
+.copybox{border-left:6px solid var(--acc);background:#fff}
+.copybox.sms{background:#f1f8e0;border-color:#c5dc92;border-left:6px solid #7ea32c}
+.sigline{border-bottom-color:var(--accd)}
+footer.pg{border-top:1px solid var(--line);padding-top:18px}
+.btn{background:var(--acc)}
+.btn.quiet{background:#fff;color:var(--accd);border-color:var(--acc)}
+.cb input{accent-color:var(--acc)}
+/* print */
+@page{size:letter;margin:.7in}
+@media print{
+ html,body{background:#fff!important}
+ body{font-size:11pt;line-height:1.5;color:#000;orphans:3;widows:3}
+ .top,.noprint,footer.pg,.actions,.btn{display:none!important}
+ .printonly{display:block}
+ main{max-width:none;padding:0;margin:0}
+ p{margin:.5em 0} li{margin:.15em 0}
+ .small{font-size:10pt}
+ .lead{font-size:12pt;max-width:none}
+ h1{font-size:22pt;margin:0 0 8pt;line-height:1.2}
+ h2{font-size:15pt;margin:18pt 0 7pt;break-after:avoid;break-inside:avoid}
+ h3{font-size:12.5pt;margin:14pt 0 5pt;break-after:avoid;break-inside:avoid}
+ .card,.note,.warn,.danger,.disc{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{border:0;padding:0;margin:14pt 0;background:none}
+ .note{background:#f2f2f2;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .warn{background:#f6f6f6;color:#000;border:1px solid #888;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .danger{background:#fff;color:#000;border:2px solid #000;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .disc{padding:9pt 14pt;margin:11pt 0;font-size:10.5pt}
+ a{color:#000;text-decoration:none}
+ th,td{padding:4.5pt 8pt}
+ th{background:#e8e8e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr,.keep{break-inside:avoid} table{break-inside:auto;margin:10pt 0;orphans:1;widows:1} tr{orphans:1;widows:1} table,thead,tbody{display:block;width:100%}
+ tr{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}
+ table:has(th:nth-child(3)) tr{grid-template-columns:.62fr 1.1fr 1.1fr}
+ th,td{display:block;border-width:0 1px 1px 0;border-style:solid;border-color:#9fb0a5;vertical-align:top}
+ th{border-color:var(--acc)}
+ tr>:first-child{border-left:1px solid #9fb0a5}
+ thead tr>:first-child{border-left-color:var(--acc)}
+ thead tr>*{border-top:1px solid var(--acc)}
+ tbody tr:first-child>*{border-top:0}
+ thead tr{break-after:avoid}
+ label.l{font-size:11pt;margin:0 0 2pt;break-inside:avoid}
+ label.l small{font-size:10pt}
+ input.f,select.f{border:0;border-bottom:1px solid #000;border-radius:0;background:none;padding:7pt 3pt 2pt;height:2.4em;font-size:11pt}
+ textarea.f{border:0;border-radius:0;background:repeating-linear-gradient(transparent,transparent calc(2em - 1px),#555 calc(2em - 1px),#555 2em);padding:0 3px;resize:none;overflow:hidden;min-height:6em;line-height:2em;font-size:11pt;field-sizing:content;height:auto!important}
+ .fg{gap:10pt 24pt;margin:8pt 0}
+ .fg>div{break-inside:avoid}
+ .cb{margin:4.5pt 0;gap:10pt}
+ .cb input{width:15pt;height:15pt;margin-top:1.5pt}
+ .cbrow{gap:6pt 24pt;break-inside:avoid}
+ input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sigline{height:3.4em}
+ .sig{gap:30pt;margin-top:18pt}
+ p:has(+ .cbrow),p:has(+ .fg),p:has(+ .cb),p:has(+ ul),p:has(+ ol),p:has(+ .sig),p:has(+ table),p:has(+ .copybox),p:has(+ .two),p:has(+ .grid),p:has(+ .card),p:has(+ details),p:has(+ .note){break-after:avoid}
+ .pagebreak{break-before:page}
+ .eyebrow,main>.eyebrow:first-child{display:none!important}
+ .contract,.formulario,.lista,.showurls section.card{break-inside:auto!important}
+ 
+ :root{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{border-left:9pt solid var(--acc);padding:7pt 0 7pt 13pt;background:linear-gradient(90deg,var(--tint2),rgba(255,255,255,0) 90%);border-radius:0}
+ h2{border-left:6pt solid var(--acc);padding:4pt 0 4pt 11pt;background:linear-gradient(90deg,var(--tint),rgba(255,255,255,0) 90%);border-radius:0}
+ .note{background:var(--greenbg);border-left:6pt solid #3f8f6a;border-radius:0}
+ .warn{background:var(--amberbg);border:0;border-left:6pt solid var(--amberln);border-radius:0;color:#000}
+ .danger{background:var(--redbg);border:1.5pt solid #b0442c;border-left-width:7pt;border-radius:0;color:#000}
+ .disc{background:#fbf4dc;border-left:6pt solid var(--amberln)}
+ th{background:var(--acc)!important;color:#fff!important}
+ tbody tr:nth-child(even) td{background:var(--tint)!important}
+ .copybox{border:1px solid #9aa;border-left:5pt solid var(--acc);background:#fff}
+ .copybox.sms{background:#f1f8e0;border-left:5pt solid #7ea32c}
+ .grid>.card{border-top:0}
+ .grid>.card h2{border-left:0;background:none;padding:0}
+ .showurls a[href^="http"]::after{content:" (" attr(href) ")";font-size:10pt;word-break:break-all}
+}
+
+.fill{background:#fff3c4;border:1.5px dashed #b07d12;border-radius:4px;padding:0 4px;color:#6b4a06;font-style:normal}
+.datos{background:#fff;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:0 14px 14px 0;padding:20px 24px;margin:24px 0}
+.datos .fg{margin:10px 0 0}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.seg label{display:flex;gap:8px;align-items:center;border:1px solid #9fb6a6;border-radius:99px;padding:6px 14px;background:#fff;cursor:pointer;font-weight:650}
+.seg input{accent-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin:18px 0}
+@media(max-width:700px){.two{grid-template-columns:1fr;gap:20px}}
+.two>div h3{margin:10px 0 8px;font-size:1rem}
+.copyrow{margin-top:10px}
+.purpose{color:var(--muted);font-size:.9rem;font-weight:400;line-height:1.45;margin:-2px 0 18px 16px;max-width:68ch}
+h2:has(+ .purpose){margin-bottom:8px}
+.srcs li{margin:8px 0;font-size:.95rem}
+@media print{.datos,.noprint{display:none!important}.fill{background:#fff3c4!important;border:1px dashed #b07d12}}
+</style>
+</head>
+<body >
+<header class="top"><div class="topin"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">✓</span>Limpieza Lista <span class="tag">RECURSOS</span></a><nav class="toplinks" aria-label="Navegación"><a href="index.html">← Recursos extra</a><a href="../herramienta.html">Volver a la guía</a></nav></div></header>
+<main>
+
+<p class="eyebrow">RECURSOS · CONSEGUIR CLIENTES</p>
+<h1>12 publicaciones para Facebook e Instagram</h1>
+<p class="lead">Textos cortos en español y en inglés, listos para copiar. Úsalos en tu página, en grupos de tu zona (si las reglas del grupo lo permiten) o en Instagram.</p>
+<section class="datos noprint" aria-label="Tus datos para las publicaciones"><h2 style="margin:0;border:0;background:none;padding:0">Tus datos para las publicaciones</h2>
+<p class="small">Si abriste esta página desde la herramienta, ya trae tus datos. Si no, escríbelos aquí: los textos de abajo se llenan solos. Se guardan solo en este aparato.</p>
+<div class="fg"><div><label class="l">Tu nombre<input class="f" type="text" data-d="o" placeholder="Ej. María"></label></div><div><label class="l">Nombre de tu negocio<input class="f" type="text" data-d="b" placeholder="Ej. Brillo Total"></label></div><div><label class="l">Teléfono para clientes<input class="f" type="text" data-d="p" placeholder="Ej. (555) 555-0100"></label></div><div><label class="l">Ciudad o zona<input class="f" type="text" data-d="c" placeholder="Ej. Phoenix"></label></div></div></section>
+<div class="note"><b>Antes de publicar</b>
+<ul>
+<li>Publica 2 o 3 veces por semana. Es mejor poco y seguido que mucho de golpe.</li>
+<li>Acompaña cada texto con una foto tuya o de tu trabajo. Las fotos de casas de clientes, solo con su permiso.</li>
+<li>Publica solo lo que es verdad: no inventes opiniones ni descuentos.</li>
+<li>Contesta los mensajes y comentarios pronto y con amabilidad.</li>
+</ul></div>
+<h2>1. Presentarte</h2><p class="purpose">Para conseguir clientes.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p1-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p1-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p1-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p1-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>2. Qué limpieza ofrezco</h2><p class="purpose">Para conseguir clientes.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p2-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p2-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p2-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p2-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>3. Consejo: paños de colores</h2><p class="purpose">Consejo.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p3-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p3-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p3-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p3-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>4. Consejo: de arriba hacia abajo</h2><p class="purpose">Consejo.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p4-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p4-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p4-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p4-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>5. Cuando tienes espacio para clientes nuevos</h2><p class="purpose">Para conseguir clientes.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p5-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p5-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p5-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p5-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>6. Limpieza de mudanza</h2><p class="purpose">Para conseguir clientes.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p6-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p6-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p6-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p6-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>7. Profunda o normal</h2><p class="purpose">Para conseguir clientes.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p7-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p7-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p7-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p7-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>8. Tu equipo</h2><p class="purpose">Cuando ya tienes trabajos.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p8-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p8-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p8-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p8-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>9. Antes y después</h2><p class="purpose">Cuando ya tienes trabajos. Úsala solo con fotos reales y el permiso del cliente.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p9-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p9-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p9-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p9-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>10. Consejo: la cocina entre limpiezas</h2><p class="purpose">Consejo.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p10-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p10-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p10-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p10-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>11. Seguridad con productos</h2><p class="purpose">Consejo.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p11-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p11-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p11-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p11-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div><h2>12. Gracias</h2><p class="purpose">Cuando ya tienes trabajos. Úsala solo después de trabajos reales, y las fotos solo con permiso del cliente.</p><div class="two"><div><h3>En español</h3><div class="copybox" id="p12-es"></div><div class="copyrow"><button class="btn small quiet" data-copy="p12-es" type="button">Copiar en español</button></div></div><div><h3>In English</h3><div class="copybox" id="p12-en" lang="en"></div><div class="copyrow"><button class="btn small quiet" data-copy="p12-en" data-done="Copied ✓" type="button">Copy in English</button></div></div></div>
+
+</main>
+<div class="actions noprint ll-back-bottom" style="margin:28px 0 8px"><a class="btn quiet" href="../herramienta.html">Volver a la guía</a></div>
+<footer class="pg">Limpieza Lista · Recursos extra. Información general, no es asesoría legal, fiscal ni de seguros. Confirma las reglas de tu estado con la oficina oficial o con un profesional.</footer>
+<script>
+(function(){
+ function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+ function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
+ $all('textarea.f').forEach(function(t){t.addEventListener('input',function(){grow(t)});grow(t);});
+ window.addEventListener('beforeprint',function(){$all('textarea.f').forEach(grow);});
+ // synced fields (ES/EN copies of the same data)
+ $all('[data-k]').forEach(function(el){
+  el.addEventListener('input',sync);el.addEventListener('change',sync);
+  function sync(){
+   var k=el.getAttribute('data-k');
+   $all('[data-k="'+k+'"]').forEach(function(o){
+    if(o===el)return;
+    if(el.type==='checkbox')o.checked=el.checked;else{o.value=el.value;if(o.tagName==='TEXTAREA')grow(o);}
+   });
+  }
+ });
+ $all('[data-print]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var only=b.getAttribute('data-print');
+   if(only)document.body.setAttribute('data-only',only);else document.body.removeAttribute('data-only');
+   setTimeout(function(){window.print();},50);
+  });
+ });
+ window.addEventListener('afterprint',function(){document.body.removeAttribute('data-only');});
+ // copy buttons
+ $all('[data-copy]').forEach(function(b){
+  var orig=b.textContent;
+  b.addEventListener('click',function(){
+   var src=document.getElementById(b.getAttribute('data-copy'));
+   var txt=src?(src.value!==undefined&&src.tagName==='TEXTAREA'?src.value:src.innerText):'';
+   function done(ok){b.textContent=ok?(b.getAttribute('data-done')||'Copiado ✓'):(b.getAttribute('data-fail')||'Selecciona el texto y cópialo');setTimeout(function(){b.textContent=orig;},2200);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){fallback(txt,done)});}
+   else fallback(txt,done);
+  });
+ });
+ function fallback(txt,done){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);done(ok);
+ }
+})();
+
+(function(){
+ var KEY='limpiezaLista.recursos.datos.20261120';
+ function fromHash(){try{var m=location.hash.match(/[#&]d=([^&]*)/);if(m)return JSON.parse(decodeURIComponent(m[1]));}catch(e){}return null;}
+ function saved(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+ var h=fromHash(),D=h||saved()||{};
+ if(h){try{localStorage.setItem(KEY,JSON.stringify(h));}catch(e){}}
+ window.LLD=D;
+ window.LLsave=function(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+ var only=(location.hash.match(/[#&]only=([a-z]+)/)||[])[1];if(only)document.body.setAttribute('data-only',only);
+ var lg=(location.hash.match(/[#&]lang=(es|en)/)||[])[1];if(lg)D.lang=lg;
+ window.LLclean=function(s){return String(s||'').replace(/\s+([.,;:!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/\(\s*\)/g,'').trim();};
+ window.LLmark=function(label){return '<span class="fill">'+label+'</span>';};
+ window.LLesc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+ function bind(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-d]'),function(el){
+   var k=el.getAttribute('data-d');
+   if(el.type==='radio'){el.checked=D[k]?D[k]===el.value:el.hasAttribute('data-default');}
+   else el.value=D[k]||'';
+   el.addEventListener(el.type==='radio'?'change':'input',function(){if(el.type==='radio'&&!el.checked)return;D[k]=el.value;if(k!=='lang'){D.custom=1;}window.LLsave();if(window.LLrender)window.LLrender(D);});
+  });
+ }
+ document.addEventListener('DOMContentLoaded',function(){bind();if(window.LLrender)window.LLrender(D);});
+ if(document.readyState!=='loading'){bind();if(window.LLrender)window.LLrender(D);}
+})();
+
+(function(){
+ var P=[["p1", "Presentarte", "¡Hola{c_es}! {me_es}Empecé mi negocio de limpieza de casas y me encantaría ayudarte a tener tu casa limpia y tranquila. {contact_es}", "Hi{c_en}! {me_en}I just started my house cleaning business, and I’d love to help you keep your home clean and calm. {contact_en}"], ["p2", "Qué limpieza ofrezco", "¿Qué limpieza ofrezco? Hago limpieza de casas{c2_es}: una vez, cada semana, cada dos semanas o cada mes. Antes de empezar te doy el precio por escrito. {contact_es}", "What cleaning do I offer? I do house cleaning{c2_en}: one-time, weekly, every two weeks or monthly. I give you the price in writing before we start. {contact_en}"], ["p3", "Consejo: paños de colores", "Consejo de limpieza: usa paños de microfibra de distintos colores. Uno para el inodoro, otro para el resto del baño, otro para la cocina y otro para lo demás. Así no pasas gérmenes del baño a la cocina.", "Cleaning tip: use microfiber cloths in different colors. One for the toilet, one for the rest of the bathroom, one for the kitchen and one for everything else. That way you don’t carry germs from the bathroom to the kitchen."], ["p4", "Consejo: de arriba hacia abajo", "Consejo de limpieza: limpia siempre de arriba hacia abajo. Primero repisas y muebles, al final el piso. El polvo cae, y así no limpias dos veces.", "Cleaning tip: always clean from top to bottom. Shelves and furniture first, floors last. Dust falls, so you won’t have to clean twice."], ["p5", "Cuando tienes espacio para clientes nuevos", "¿Buscas ayuda con la limpieza de tu casa? Estoy aceptando clientes nuevos{c2_es}. Limpieza una vez, cada semana, cada dos semanas o cada mes. {contact_es}", "Looking for help cleaning your home? I’m taking new clients{c2_en}. One-time, weekly, every two weeks or monthly cleaning. {contact_en}"], ["p6", "Limpieza de mudanza", "¿Te vas a mudar? Deja la casa o el departamento limpio para entregarlo o para llegar a tu nuevo hogar. Limpiamos por dentro gabinetes, refrigerador y horno. Cuéntame el tamaño y te paso el precio. {contact_es}", "Moving soon? Leave your house or apartment clean for the move-out, or get your new home ready. We clean inside the cabinets, fridge and oven. Tell me the size and I’ll send you a price. {contact_en}"], ["p7", "Profunda o normal", "¿Cuál es la diferencia entre una limpieza normal y una profunda? La profunda llega a lo que no se limpia cada semana: zócalos, puertas, marcos, lámparas y la grasa de la cocina. Por eso tarda más. Muchas personas empiezan con una profunda y después siguen con limpiezas normales.", "What’s the difference between a standard and a deep cleaning? A deep cleaning gets the things that aren’t cleaned every week: baseboards, doors, frames, light fixtures and kitchen grease. That’s why it takes longer. Many people start with a deep cleaning and then keep up with standard cleanings."], ["p8", "Tu equipo", "Así se ve mi equipo de trabajo: paños de microfibra, trapeador, aspiradora y productos que uso con cuidado y según la etiqueta. Todo listo para tu casa.", "This is my cleaning kit: microfiber cloths, a mop, a vacuum and products I use carefully and as the label says. All ready for your home."], ["p9", "Antes y después", "Antes y después de una limpieza de cocina. ¡Qué gusto ver el cambio! Gracias a mi cliente por dejarme compartir estas fotos.", "Before and after a kitchen cleaning. It feels great to see the difference! Thank you to my client for letting me share these photos."], ["p10", "Consejo: la cocina entre limpiezas", "Consejo: para que la cocina se mantenga limpia entre una limpieza y otra, pasa un paño por la estufa y la barra cada noche. Son dos minutos y la grasa no se acumula.", "Tip: to keep your kitchen clean between cleanings, wipe the stove and the counters every night. It takes two minutes, and the grease doesn’t build up."], ["p11", "Seguridad con productos", "Un consejo importante: nunca mezcles cloro con amoníaco ni con vinagre. Juntos sueltan gases peligrosos. Usa un producto a la vez, abre una ventana y lee siempre la etiqueta.", "An important tip: never mix bleach with ammonia or vinegar. Together they release dangerous fumes. Use one product at a time, open a window and always read the label."], ["p12", "Gracias", "¡Gracias a cada cliente que confía en mí para limpiar su casa! Si te gustó el servicio, una recomendación a un vecino o amigo me ayuda muchísimo. {contact_es}", "Thank you to every client who trusts me with their home! If you liked the service, recommending me to a neighbor or friend helps me so much. {contact_en}"]];
+ window.LLrender=function(D){
+  var o=(D.o||'').trim(),b=(D.b||'').trim(),c=(D.c||'').trim(),p=(D.p||'').trim();
+  var tag=c?(' #'+c.replace(/,.*$/,'').replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ0-9]/g,'')):'';
+  var typesEs=(D.w_es||'').trim()||'limpieza de casas',typesEn=(D.w_en||'').trim()||'house cleaning';
+  var onlyHouse=typesEs==='limpieza de casas';
+  var v={me_es:o?('Soy '+o+(b?', de '+b:'')+'. '):(b?('Somos '+b+'. '):''),me_en:o?('I’m '+o+(b?' from '+b:'')+'. '):(b?('We’re '+b+'. '):''),
+   c_es:c?(', vecinos de '+c):', vecinos',c_en:c?(', '+c+' neighbors'):', neighbors',c2_es:c?(' en '+c):'',c2_en:c?(' in '+c):'',
+   contact_es:p?('Escríbeme o llámame al '+p+'.'):'Escríbeme por mensaje y te paso el precio.',contact_en:p?('Call or text me at '+p+'.'):'Send me a message and I’ll send you a price.',
+   types_es:typesEs,types_en:typesEn};
+  function fill(s){return s.replace(/\{(\w+)\}/g,function(_,k){return v[k]||'';}).replace(/\s+$/,'');}
+  var alt={};
+  if(!onlyHouse){
+   alt.p1=["¡Hola{c_es}! {me_es}Empecé mi negocio de limpieza y me encantaría ayudarte. Hago {types_es}. {contact_es}","Hi{c_en}! {me_en}I just started my cleaning business, and I’d love to help you. I do {types_en}. {contact_en}"];
+   alt.p2=["¿Qué limpieza ofrezco? Hago {types_es}{c2_es}. Antes de empezar te doy el precio por escrito. {contact_es}","What cleaning do I offer? I do {types_en}{c2_en}. I give you the price in writing before we start. {contact_en}"];
+   alt.p5=["¿Buscas ayuda con la limpieza? Estoy aceptando clientes nuevos{c2_es}. Hago {types_es}. {contact_es}","Looking for help with cleaning? I’m taking new clients{c2_en}. I do {types_en}. {contact_en}"];
+  }
+  P.forEach(function(x){
+   var pair=alt[x[0]]||[x[2],x[3]];
+   var es=document.getElementById(x[0]+'-es'),en=document.getElementById(x[0]+'-en');
+   if(es)es.textContent=fill(pair[0])+'\n\n#limpieza #limpiezadecasas'+tag;
+   if(en)en.textContent=fill(pair[1])+'\n\n#housecleaning #cleaningservice'+tag;
+  });
+ };
+})();
+</script>
+</body>
+</html>

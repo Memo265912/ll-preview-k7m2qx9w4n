@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <title>Broom to Business — Flyer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --page-bg: #ece7db;
+        --page-ink: #22302a;
+        --page-muted: #5d6d64;
+        --page-card: #f7f3ea;
+        --page-line: #d8d0bd;
+        
+        --cream: #fbf6ec;
+        --cream-soft: #f4ecd9;
+        --green: #0e5b43;
+        --green-deep: #0a4230;
+        --green-ink: #123528;
+        --orange: #e8720c;
+        --field-bg: #f3e5c3;
+        --field-line: #d9bd7f;
+        --field-ink: #6d4e08;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #171d1a;
+          --page-ink: #e9e4d6;
+          --page-muted: #a7b3ab;
+          --page-card: #202823;
+          --page-line: #39443d;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        color: var(--page-ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 28px 16px 56px;
+      }
+
+      .caption { text-align: center; margin-bottom: 22px; }
+      .caption h1 {
+        font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin: 0 0 8px;
+      }
+      .caption p {
+        margin: 0 auto;
+        max-width: 34rem;
+        color: var(--page-muted);
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+      .caption .field-key {
+        display: inline-block;
+        background: var(--field-bg);
+        color: var(--field-ink);
+        border: 1px solid var(--field-line);
+        border-radius: 999px;
+        padding: 0 0.55em;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      
+      .flyer-pair { display: flex; flex-direction: column; gap: 38px; }
+      .lang-label { text-align: center; margin-bottom: 12px; }
+      .lang-label span {
+        display: inline-block;
+        background: var(--green-deep);
+        color: #fdf6e3;
+        font-size: 0.92rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        border-radius: 999px;
+        padding: 7px 20px;
+      }
+      .lang-label--en span { background: var(--green); }
+
+      
+      .flyer-stage {
+        container-type: inline-size;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .flyer {
+        container-type: inline-size;
+        min-height: 129.41cqw; 
+        width: 100%;
+        background: var(--cream);
+        color: var(--green-ink);
+        border-radius: 6px;
+        box-shadow: 0 24px 60px rgba(18, 40, 30, 0.28), 0 4px 14px rgba(18, 40, 30, 0.18);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      
+      .flyer-photo {
+        position: relative;
+        height: 19cqw;
+        flex: none;
+      }
+      .flyer-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 62%;
+        display: block;
+      }
+      .flyer-photo::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 9cqw;
+        background: linear-gradient(to bottom, rgba(251,246,236,0), var(--cream));
+      }
+      .flyer-photo .brandmark {
+        position: absolute;
+        top: 3.4cqw;
+        right: 4.5cqw;
+        z-index: 2;
+        width: 9.5cqw;
+        height: 9.5cqw;
+        border-radius: 50%;
+        background: var(--green);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 2px 10px rgba(10, 66, 48, 0.35);
+      }
+      .flyer-photo .brandmark svg { width: 55%; height: 55%; }
+
+      
+      .flyer-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5cqw 7.5cqw 4.5cqw;
+        gap: 2cqw;
+      }
+
+      .bizname { text-align: center; }
+      .field {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+        background: var(--field-bg);
+        border: 1.5px solid var(--field-line);
+        color: var(--field-ink);
+        border-radius: 999px;
+        padding: 0.28em 0.85em;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .field svg { width: 0.62em; height: 0.62em; flex: none; opacity: 0.75; }
+      .field--name {
+        font-size: 6.4cqw;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        padding: 0.3em 0.8em;
+        max-width: 100%;
+      }
+      .headline {
+        text-align: center;
+        font-size: 4.3cqw;
+        font-weight: 700;
+        color: var(--green);
+        margin-top: 2cqw;
+        line-height: 1.3;
+      }
+      .headline .field { font-size: 0.94em; padding: 0.1em 0.6em; vertical-align: baseline; }
+
+      
+      .benefit {
+        text-align: center;
+        font-size: 5.1cqw;
+        font-weight: 800;
+        color: var(--green-deep);
+        letter-spacing: -0.012em;
+        line-height: 1.22;
+      }
+      .services {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 4.5cqw;
+        align-items: stretch;
+      }
+      .services ul {
+        list-style: none;
+        margin: 0;
+        padding: 0.6cqw 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.1cqw;
+      }
+      .services li {
+        display: flex;
+        align-items: center;
+        gap: 2.2cqw;
+        font-size: 3.65cqw;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .check {
+        flex: none;
+        width: 5.2cqw;
+        height: 5.2cqw;
+        border-radius: 50%;
+        background: var(--green);
+        display: grid;
+        place-items: center;
+      }
+      .check svg { width: 58%; height: 58%; }
+      .services-photo {
+        border-radius: 3.2cqw;
+        overflow: hidden;
+        min-height: 26cqw;
+      }
+      .services-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 62% center;
+        display: block;
+      }
+
+      
+      .badge-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2.6cqw;
+      }
+      .price-pill {
+        display: inline-block;
+        background: var(--cream-soft);
+        border: 1.5px solid var(--green);
+        color: var(--green);
+        font-size: 3.7cqw;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.5em 1.2em;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--orange);
+        color: #fff8ef;
+        font-size: 4cqw;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        border-radius: 999px;
+        padding: 0.5em 1.25em;
+        box-shadow: 0 3px 12px rgba(232, 114, 12, 0.35);
+      }
+
+      
+      .cta {
+        background: var(--green-deep);
+        border-radius: 3.6cqw;
+        text-align: center;
+        padding: 3.6cqw 5cqw 3.4cqw;
+      }
+      .cta .cta-label {
+        color: #cfe3d4;
+        font-size: 3.6cqw;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-bottom: 1.4cqw;
+      }
+      .cta .phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+        color: #fdf6e3;
+        font-size: 8.4cqw;
+        font-weight: 800;
+        letter-spacing: 0.005em;
+        line-height: 1.1;
+        border-bottom: 0.045em solid rgba(253, 246, 227, 0.55);
+        padding-bottom: 0.08em;
+      }
+      .cta .phone svg { width: 0.6em; height: 0.6em; flex: none; opacity: 0.8; }
+      .cta .hours {
+        margin-top: 2.2cqw;
+        color: #e7efe4;
+        font-size: 3.5cqw;
+        font-weight: 500;
+      }
+      .cta .hours .field {
+        background: rgba(243, 229, 195, 0.16);
+        border-color: rgba(243, 229, 195, 0.55);
+        color: #fdf6e3;
+        font-size: 0.95em;
+        padding: 0.12em 0.6em;
+      }
+
+      
+      .closing {
+        text-align: center;
+        border-top: 1.5px solid #ddd2b8;
+        padding-top: 2.4cqw;
+        font-size: 3.1cqw;
+        line-height: 1.5;
+        color: #43614f;
+        font-weight: 500;
+      }
+
+      
+      .notes {
+        max-width: 680px;
+        margin: 26px auto 0;
+        display: grid;
+        gap: 12px;
+      }
+      .note {
+        background: var(--page-card);
+        border: 1px solid var(--page-line);
+        border-radius: 10px;
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      .note strong { font-weight: 700; }
+      .note p { margin: 0; }
+      .note p + p { margin-top: 6px; }
+
+      .compare-toggle {
+        display: block;
+        margin: 22px auto 0;
+        background: none;
+        border: 1.5px solid var(--page-line);
+        color: var(--page-ink);
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 999px;
+        padding: 10px 22px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .compare-toggle:hover { border-color: var(--page-muted); }
+      .compare { max-width: 680px; margin: 18px auto 0; }
+      .compare figure { margin: 0; text-align: center; }
+      .compare img {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(18, 40, 30, 0.22);
+      }
+      .compare figcaption {
+        margin-top: 10px;
+        color: var(--page-muted);
+        font-size: 0.9rem;
+      }
+      [hidden] { display: none !important; }
+
+      @media (max-width: 480px) {
+        .wrap { padding: 20px 10px 44px; }
+      }
+
+      @media print {
+        body { background: #fff; }
+        .wrap { padding: 0; max-width: none; }
+        .caption, .notes, .compare-toggle, .compare, .lang-label { display: none !important; }
+        .flyer-pair { gap: 0; }
+        .flyer-section + .flyer-section { break-before: page; page-break-before: always; }
+        .flyer-stage { max-width: none; }
+        .flyer { box-shadow: none; border-radius: 0; width: 100%; }
+      }
+      @page { size: letter portrait; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="caption">
+        <h1>Flyer</h1>
+        <p>Fill in the fields marked with a small pencil <span class="field-key"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" aria-hidden="true" style="vertical-align:-1px"><path d="M16.9 4.6l2.5 2.5L8.2 18.3l-3.4.9.9-3.4L16.9 4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> with your own details, then print on letter-size paper or save as a PDF.</p>
+      </div>
+
+      <div class="flyer-pair">
+      
+      <section class="flyer-section" aria-label="Flyer in English">
+      
+      <div class="flyer-stage">
+      <article class="flyer" lang="en" aria-label="Redesigned flyer, English version">
+        <div class="flyer-photo">
+          <img src="assets/clean-home.jpg" alt="Bright, clean and tidy living room with a light sofa and plants" />
+          <div class="brandmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l1.6 4.6L18 8.6l-4.4 1.5L12 14.7l-1.6-4.6L6 8.6l4.4-1.5L12 2.5z" fill="#dcebc9"/><path d="M18.6 14.5l.8 2.3 2.2.8-2.2.8-.8 2.3-.8-2.3-2.2-.8 2.2-.8.8-2.3z" fill="#dcebc9"/><path d="M5.2 15.8l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6.6-1.8z" fill="#dcebc9"/></svg>
+          </div>
+        </div>
+
+        <div class="flyer-body">
+          <header class="bizname">
+            <span class="field field--name">[Business name]
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.9 4.6l2.5 2.5L8.2 18.3l-3.4.9.9-3.4L16.9 4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="headline">House cleaning in
+              <span class="field">[your city]
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.9 4.6l2.5 2.5L8.2 18.3l-3.4.9.9-3.4L16.9 4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </header>
+
+          <div class="benefit">Your home clean and ready, without doing it yourself.</div>
+
+          <section class="services" aria-label="Services">
+            <ul>
+              <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#fbf6ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Regular cleaning — weekly, biweekly or monthly</li>
+              <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#fbf6ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Deep cleaning</li>
+              <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#fbf6ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Move-in / move-out cleaning</li>
+              <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#fbf6ec" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Between guests — vacation rentals</li>
+            </ul>
+            <div class="services-photo">
+              <img src="assets/cleaning-in-action.jpg" alt="A person in a green apron cleaning the counter of a bright kitchen" />
+            </div>
+          </section>
+
+          <div class="badge-row">
+            <span class="price-pill">Affordable prices</span>
+            <span class="badge">Free estimate, no obligation</span>
+          </div>
+
+          <section class="cta" aria-label="Contact">
+            <div class="cta-label">Call or text:</div>
+            <span class="phone">[your phone]
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.9 4.6l2.5 2.5L8.2 18.3l-3.4.9.9-3.4L16.9 4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="hours">Available
+              <span class="field">[your days and hours]
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.9 4.6l2.5 2.5L8.2 18.3l-3.4.9.9-3.4L16.9 4.6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </section>
+
+          <footer class="closing">
+            We are a small, local business. We tell you the price before we start.
+          </footer>
+        </div>
+      </article>
+      </div>
+      </section>
+      </div>
+
+      </main>
+
+    
+    <script src="embed.js"></script>
+  </body>
+</html>

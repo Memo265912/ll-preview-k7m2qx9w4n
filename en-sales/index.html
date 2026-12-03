@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Broom to Business — You know how to clean. Now build your own business.</title>
+    <meta name="description" content="An interactive guide to starting your own residential cleaning business: 18 steps, a price calculator, estimates, a service agreement and templates. One-time $147 USD, 30-day money-back guarantee." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf7ef;
+        --bg-soft: #f3efe2;
+        --surface: #ffffff;
+        --surface-2: #f6f9f1;
+        --ink: #16382a;
+        --ink-2: #3d574a;
+        --muted: #5c7264;
+        --line: #dde5d2;
+        --brand: #1c6a4a;
+        --brand-dark: #0e3b2a;
+        --brand-mid: #2c7d57;
+        --brand-soft: #e6f1e0;
+        --lime: #dce98a;
+        --cta: #1c6a4a;
+        --cta-hover: #145539;
+        --cta-ink: #ffffff;
+        --seal: #0e3b2a;
+        --shadow: 0 18px 40px -18px rgba(14, 59, 42, .28);
+        --shadow-sm: 0 8px 24px -12px rgba(14, 59, 42, .25);
+        --radius: 18px;
+        --header-bg: rgba(250, 247, 239, .92);
+        --bar-bg: rgba(255, 255, 255, .96);
+        --x-ink: #a4442f;
+        --x-bg: #faf0ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0b1611;
+          --bg-soft: #0e1d15;
+          --surface: #132219;
+          --surface-2: #16281d;
+          --ink: #eef5ec;
+          --ink-2: #c3d4c5;
+          --muted: #9db4a2;
+          --line: #27402f;
+          --brand: #4cb383;
+          --brand-dark: #07130d;
+          --brand-mid: #3da374;
+          --brand-soft: #1a3323;
+          --lime: #cfe07a;
+          --cta: #2e9e68;
+          --cta-hover: #37b478;
+          --cta-ink: #ffffff;
+          --seal: #4cb383;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+          --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, .55);
+          --header-bg: rgba(11, 22, 17, .92);
+          --bar-bg: rgba(19, 34, 25, .97);
+          --x-ink: #e59a83;
+          --x-bg: #2b1d17;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--brand); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 64px 0; }
+      h1, h2, h3 { font-family: "Lora", Georgia, serif; line-height: 1.18; margin: 0; color: var(--ink); }
+      h2 { font-size: clamp(1.75rem, 5.4vw, 2.6rem); font-weight: 700; letter-spacing: -.01em; }
+      h3 { font-size: 1.22rem; font-weight: 600; }
+      p { margin: 0; }
+      .lead { font-size: 1.13rem; color: var(--ink-2); }
+      .center { text-align: center; }
+      .sec-head { max-width: 720px; margin: 0 auto 40px; }
+      .sec-head.left { margin-left: 0; }
+      .sec-head p { margin-top: 14px; color: var(--muted); font-size: 1.08rem; }
+      .kicker {
+        display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--brand); background: var(--brand-soft);
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        background: var(--cta); color: var(--cta-ink); text-decoration: none;
+        font-weight: 800; font-size: 1.06rem; padding: 16px 30px; border-radius: 999px;
+        min-height: 56px; box-shadow: var(--shadow-sm); border: 0; cursor: pointer;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .btn:hover { background: var(--cta-hover); }
+      .btn:active { transform: scale(.985); }
+      .btn.small { padding: 10px 20px; min-height: 44px; font-size: .95rem; }
+      .btn.ghost {
+        background: transparent; color: var(--brand); box-shadow: none;
+        border: 2px solid var(--brand); 
+      }
+      .btn.ghost:hover { background: var(--brand-soft); }
+      .trust-row {
+        display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px;
+        font-size: .92rem; font-weight: 600; color: var(--ink-2);
+      }
+      .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+      .trust-row svg { flex: none; }
+      .center .trust-row { justify-content: center; }
+
+      /* ---------- Sticky header ---------- */
+      header.topbar {
+        position: sticky; top: 0; z-index: 60;
+        background: var(--header-bg); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+      .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; color: var(--ink); text-decoration: none; }
+      .logo .mark {
+        width: 36px; height: 36px; border-radius: 10px; background: var(--brand);
+        display: grid; place-items: center; flex: none;
+      }
+      .topbar .spacer { flex: 1; }
+      .topbar .price { font-weight: 800; font-size: 1.05rem; color: var(--ink); white-space: nowrap; }
+      .topbar .price small { display: block; font-size: .68rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+      @media (max-width: 480px) { .topbar .price small { display: none; } }
+      @media (max-width: 600px) {
+        .topbar-in { gap: 10px; }
+        .topbar .price { display: none; }
+        .logo { font-size: 1rem; white-space: nowrap; }
+        .topbar .btn.small { white-space: nowrap; padding: 10px 16px; font-size: .9rem; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 48px 0 64px; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); }
+      .hero-grid { display: grid; gap: 40px; align-items: center; }
+      @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
+      .hero h1 { font-size: clamp(2.15rem, 7vw, 3.35rem); font-weight: 700; letter-spacing: -.015em; }
+      .hero h1 em { font-style: italic; color: var(--brand); }
+      .hero .sub { margin-top: 20px; font-size: 1.14rem; color: var(--ink-2); max-width: 34em; }
+      .hero .cta-block { margin-top: 30px; }
+      .hero .cta-block .btn { width: 100%; }
+      @media (min-width: 560px) { .hero .cta-block .btn { width: auto; } }
+      .video-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .video-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
+      .video-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .play-badge {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        background: linear-gradient(180deg, transparent 55%, rgba(10, 35, 24, .45));
+      }
+      .play-circle {
+        width: 76px; height: 76px; border-radius: 50%; background: var(--brand);
+        display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
+        border: 3px solid rgba(255,255,255,.85);
+      }
+      .video-cap { padding: 16px 20px; display: flex; gap: 12px; align-items: baseline; }
+      .video-cap strong { font-size: 1rem; white-space: nowrap; }
+      .video-cap span { color: var(--muted); font-size: .92rem; }
+      .hero-note { margin-top: 14px; font-size: .9rem; color: var(--muted); text-align: center; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-sec { padding: 8px 0 8px; }
+      .quiz-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 30px 24px; max-width: 860px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .quiz-card { padding: 40px 44px; } }
+      .quiz-house {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px 20px; margin: 22px 0 8px;
+      }
+      .quiz-house .qh-label { font-size: .76rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .quiz-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .quiz-specs span {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: .92rem; font-weight: 700; color: var(--ink-2);
+        display: inline-flex; align-items: center; min-height: 36px;
+      }
+      .quiz-specs span.hot { border-color: var(--brand); background: var(--brand-soft); color: var(--ink); }
+      .quiz-q { font-weight: 800; font-size: 1.08rem; margin: 22px 0 14px; text-align: center; }
+      .quiz-opts { display: grid; gap: 12px; }
+      @media (min-width: 620px) { .quiz-opts { grid-template-columns: repeat(3, 1fr); } }
+      .quiz-opt {
+        appearance: none; font: inherit; cursor: pointer; background: var(--surface);
+        border: 2px solid var(--line); border-radius: 16px; padding: 18px 12px 14px;
+        text-align: center; color: var(--ink); transition: border-color .15s ease, background .15s ease, opacity .15s ease, transform .15s ease;
+        min-height: 56px;
+      }
+      .quiz-opt:hover { border-color: var(--brand); }
+      .quiz-opt:active { transform: scale(.985); }
+      .quiz-opt:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+      .quiz-opt .qp { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1.1; display: block; }
+      .quiz-opt .ql { font-size: .82rem; font-weight: 700; color: var(--muted); display: block; margin-top: 4px; }
+      .quiz-opts.picked .quiz-opt { opacity: .45; }
+      .quiz-opts.picked .quiz-opt.sel { opacity: 1; border-color: var(--brand); background: var(--brand-soft); box-shadow: var(--shadow-sm); }
+      .quiz-opts.picked .quiz-opt.sel .ql { color: var(--brand); }
+      .quiz-reveal { display: none; margin-top: 24px; }
+      .quiz-reveal.show { display: block; }
+      .quiz-verdict {
+        border-radius: 16px; padding: 20px 22px; font-size: 1.02rem; line-height: 1.55;
+        background: var(--brand-soft); border: 1px solid var(--line); color: var(--ink);
+      }
+      .quiz-verdict strong { display: block; font-size: 1.12rem; margin-bottom: 6px; }
+      .quiz-break {
+        margin-top: 14px; background: var(--brand-dark); color: #eaf4e6; border-radius: 16px; padding: 20px 22px;
+      }
+      @media (prefers-color-scheme: dark) { .quiz-break { background: #0a2015; border: 1px solid var(--line); } }
+      .quiz-break .qb-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; }
+      .quiz-break .qb-label { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+      .quiz-break dl { margin: 14px 0 0; display: grid; gap: 6px; font-size: .97rem; }
+      .quiz-break dl div { display: flex; justify-content: space-between; gap: 12px; }
+      .quiz-break dt { color: #bcd2ba; }
+      .quiz-break dd { margin: 0; font-weight: 700; }
+      .quiz-break .qb-total { border-top: 1px solid rgba(255,255,255,.22); margin-top: 10px; padding-top: 10px; }
+      .quiz-break .qb-total dt { color: #eaf4e6; font-weight: 700; }
+      .quiz-break .qb-total dd { font-family: "Lora", serif; font-size: 1.5rem; }
+      .quiz-bridge { text-align: center; margin-top: 22px; font-size: 1.08rem; color: var(--ink-2); }
+      .quiz-bridge strong { color: var(--ink); }
+      .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+      .quiz-note { margin-top: 16px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+      /* ---------- Problem cards ---------- */
+      .pain-grid { display: grid; gap: 16px; }
+      @media (min-width: 720px) { .pain-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .pain-grid { grid-template-columns: repeat(4, 1fr); } }
+      .pain {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 22px; box-shadow: var(--shadow-sm);
+      }
+      .pain .icon {
+        width: 48px; height: 48px; border-radius: 14px; background: var(--x-bg);
+        display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .pain h3 { margin-bottom: 8px; }
+      .pain p { color: var(--muted); font-size: .98rem; }
+      .pain-close { text-align: center; margin-top: 34px; font-size: 1.12rem; color: var(--ink-2); }
+      .pain-close strong { color: var(--ink); }
+
+      /* ---------- Route ---------- */
+      .route-sec { background: var(--bg-soft); }
+      .route { display: grid; gap: 16px; counter-reset: parte; }
+      @media (min-width: 900px) { .route { grid-template-columns: repeat(4, 1fr); } }
+      .part {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 22px; position: relative; box-shadow: var(--shadow-sm);
+      }
+      .part .num {
+        width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff;
+        font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .part .steps-count { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+      .part h3 { margin: 6px 0 12px; }
+      .part ul { margin: 0; padding: 0; list-style: none; }
+      .part li { padding: 5px 0 5px 22px; position: relative; color: var(--ink-2); font-size: .95rem; }
+      .part li::before {
+        content: ""; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px;
+        border-radius: 50%; background: var(--lime); border: 1.5px solid var(--brand);
+      }
+      @media (min-width: 900px) {
+        .part:not(:last-child)::after {
+          content: "→"; position: absolute; right: -17px; top: 44px; z-index: 2;
+          color: var(--brand); font-weight: 800; font-size: 1.1rem;
+        }
+      }
+      .route-total { text-align: center; margin-top: 30px; font-weight: 700; color: var(--ink-2); }
+      .route-total strong { color: var(--brand); font-size: 1.25rem; }
+
+      /* ---------- Calculator spotlight ---------- */
+      .calc-grid { display: grid; gap: 36px; align-items: start; }
+      @media (min-width: 960px) { .calc-grid { grid-template-columns: 1fr 1fr; gap: 52px; } }
+      .calc-points { display: grid; gap: 18px; margin-top: 26px; }
+      .calc-point { display: flex; gap: 14px; }
+      .calc-point .n {
+        flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--brand-soft); color: var(--brand); font-weight: 800;
+        display: grid; place-items: center; font-size: .98rem; margin-top: 2px;
+      }
+      .calc-point strong { display: block; margin-bottom: 2px; }
+      .calc-point p { color: var(--muted); font-size: .97rem; }
+      .mock {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 24px; position: relative;
+      }
+      .mock .mock-tag {
+        position: absolute; top: -13px; left: 22px; background: var(--lime); color: #22330f;
+        font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .mock h3 { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.12rem; margin-bottom: 18px; }
+      .mock .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .mock .field { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+      .mock .field label { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .mock .field .val { font-size: 1.18rem; font-weight: 800; }
+      .mock .field.full { grid-column: 1 / -1; }
+      .mock .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mock .chip {
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px;
+        font-size: .9rem; font-weight: 600; color: var(--muted); min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+      .mock .chip.on { border-color: var(--brand); background: var(--brand-soft); color: var(--ink); font-weight: 800; }
+      .mock .result {
+        margin-top: 18px; background: var(--brand-dark); color: #eaf4e6; border-radius: 16px; padding: 20px;
+      }
+      @media (prefers-color-scheme: dark) { .mock .result { background: #0a2015; border: 1px solid var(--line); } }
+      .mock .result .r-label { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+      .mock .result .r-price { font-family: "Lora", serif; font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin: 4px 0 10px; }
+      .mock .result dl { margin: 0; display: grid; gap: 5px; font-size: .95rem; }
+      .mock .result dl div { display: flex; justify-content: space-between; gap: 12px; }
+      .mock .result dt { color: #bcd2ba; }
+      .mock .result dd { margin: 0; font-weight: 700; }
+      .mock .mock-btn {
+        margin-top: 16px; width: 100%; text-align: center; background: var(--brand-soft);
+        color: var(--brand); font-weight: 800; border-radius: 12px; padding: 13px; font-size: .98rem;
+      }
+
+      /* ---------- Inside previews ---------- */
+      .inside-sec { background: var(--bg-soft); }
+      .shots { display: grid; gap: 18px; }
+      @media (min-width: 820px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+      .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+      .shot .frame { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--line); }
+      .shot .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .shot figcaption { padding: 16px 18px; }
+      .shot figcaption strong { display: block; margin-bottom: 3px; }
+      .shot figcaption span { color: var(--muted); font-size: .93rem; }
+      .example-tag {
+        display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .09em;
+        text-transform: uppercase; background: #f6e8c8; color: #6d5210;
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .example-tag { background: #3a2f14; color: #ecd28a; } }
+
+      /* ---------- Value stack ---------- */
+      .stack-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 30px 24px; max-width: 860px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .stack-card { padding: 40px 44px; } }
+      .stack-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      @media (min-width: 720px) { .stack-list { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+      .stack-list li {
+        display: flex; gap: 13px; padding: 13px 0; border-bottom: 1px dashed var(--line);
+        align-items: flex-start;
+      }
+      .stack-list .ck {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft);
+        display: grid; place-items: center; margin-top: 1px;
+      }
+      .stack-list strong { display: block; font-size: 1rem; line-height: 1.35; }
+      .stack-list span { color: var(--muted); font-size: .9rem; line-height: 1.45; display: block; }
+      .stack-total {
+        margin-top: 28px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 16px; padding: 22px; text-align: center;
+      }
+      .stack-total .t1 { color: var(--muted); font-weight: 600; }
+      .stack-total .t2 { font-family: "Lora", serif; font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; color: var(--ink); line-height: 1.15; }
+      .stack-total .t3 { font-weight: 700; color: var(--brand); }
+
+      /* ---------- Comparison ---------- */
+      .compare { display: grid; gap: 12px; max-width: 920px; margin: 0 auto; }
+      .compare .head { display: none; }
+      @media (min-width: 760px) {
+        .compare .head, .compare .row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 14px; align-items: stretch; }
+        .compare .head div { font-weight: 800; font-size: .95rem; padding: 0 18px; }
+        .compare .head .h-bad { color: var(--x-ink); }
+        .compare .head .h-good { color: var(--brand); }
+      }
+      .compare .row { display: grid; gap: 8px; }
+      @media (min-width: 760px) { .compare .row { gap: 14px; } }
+      .compare .topic {
+        font-weight: 800; font-size: .82rem; letter-spacing: .09em; text-transform: uppercase;
+        color: var(--muted); display: flex; align-items: center;
+      }
+      @media (min-width: 760px) { .compare .topic { padding-left: 4px; } }
+      .compare .cell { border-radius: 14px; padding: 15px 18px; font-size: .97rem; line-height: 1.5; }
+      .compare .cell.bad { background: var(--x-bg); color: var(--ink-2); }
+      .compare .cell.good { background: var(--brand-soft); color: var(--ink); font-weight: 600; border: 1px solid var(--line); }
+      .compare .cell .m-label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 4px; }
+      .compare .cell.bad .m-label { color: var(--x-ink); }
+      .compare .cell.good .m-label { color: var(--brand); }
+      @media (min-width: 760px) { .compare .cell .m-label { display: none; } }
+
+      /* ---------- For you / not for you ---------- */
+      .fit-grid { display: grid; gap: 18px; max-width: 920px; margin: 0 auto; }
+      @media (min-width: 760px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+      .fit { border-radius: var(--radius); padding: 28px 26px; border: 1px solid var(--line); }
+      .fit.yes { background: var(--surface); box-shadow: var(--shadow-sm); }
+      .fit.no { background: var(--bg-soft); }
+      .fit h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+      .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+      .fit li { display: flex; gap: 11px; font-size: .99rem; color: var(--ink-2); align-items: flex-start; }
+      .fit li svg { flex: none; margin-top: 3px; }
+      .fit li strong { color: var(--ink); }
+
+      /* ---------- Guarantee ---------- */
+      .guarantee-sec { background: var(--brand-dark); color: #e9f3e6; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec { background: #08130d; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } }
+      .guarantee-in { display: grid; gap: 34px; align-items: center; max-width: 920px; margin: 0 auto; }
+      @media (min-width: 760px) { .guarantee-in { grid-template-columns: 220px 1fr; } }
+      .seal {
+        width: 190px; height: 190px; margin: 0 auto; border-radius: 50%;
+        border: 3px dashed var(--lime); display: grid; place-items: center; text-align: center;
+        background: rgba(255,255,255,.05);
+      }
+      .seal .big { font-family: "Lora", serif; font-size: 3.4rem; font-weight: 700; line-height: 1; color: #fff; }
+      @media (prefers-color-scheme: dark) { .seal .big { color: var(--ink); } }
+      .seal .small { font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); margin-top: 6px; }
+      .guarantee-sec h2 { color: #fff; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec h2 { color: var(--ink); } }
+      .guarantee-sec p { color: #cfe0cb; margin-top: 14px; font-size: 1.06rem; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec p { color: var(--ink-2); } }
+      .guarantee-sec p strong { color: #fff; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec p strong { color: var(--ink); } }
+      .guarantee-sec a { color: var(--lime); font-weight: 700; }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+      .faq details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 4px 22px; box-shadow: var(--shadow-sm);
+      }
+      .faq summary {
+        cursor: pointer; font-weight: 700; font-size: 1.03rem; padding: 16px 30px 16px 0;
+        list-style: none; position: relative; min-height: 44px; display: flex; align-items: center;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+        font-size: 1.5rem; font-weight: 400; color: var(--brand);
+      }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { padding: 0 0 18px; color: var(--muted); font-size: .99rem; }
+      .faq details p strong { color: var(--ink-2); }
+
+      /* ---------- Final price ---------- */
+      .price-sec { background: var(--bg-soft); }
+      .price-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+        box-shadow: var(--shadow); max-width: 880px; margin: 0 auto; overflow: hidden;
+      }
+      .price-grid { display: grid; }
+      @media (min-width: 820px) { .price-grid { grid-template-columns: 1.15fr .85fr; } }
+      .price-recap { padding: 32px 28px; }
+      @media (min-width: 820px) { .price-recap { padding: 40px; } }
+      .price-recap h3 { font-size: 1.35rem; margin-bottom: 18px; }
+      .price-recap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+      .price-recap li { display: flex; gap: 11px; font-size: .99rem; color: var(--ink-2); align-items: flex-start; }
+      .price-recap li svg { flex: none; margin-top: 3px; }
+      .price-buy {
+        background: var(--brand-dark); color: #eaf4e6; padding: 32px 28px;
+        display: flex; flex-direction: column; justify-content: center; text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { .price-buy { background: #0a2015; } }
+      .price-buy .p-label { font-size: .8rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--lime); }
+      .price-buy .p-amount { font-family: "Lora", serif; font-size: 3.6rem; font-weight: 700; line-height: 1.05; color: #fff; margin: 8px 0 2px; }
+      .price-buy .p-sub { color: #c3d8c0; font-weight: 600; margin-bottom: 24px; }
+      .price-buy .btn { background: #fff; color: var(--brand-dark); width: 100%; }
+      .price-buy .btn:hover { background: var(--lime); color: #22330f; }
+      .price-buy .secure { margin-top: 16px; font-size: .85rem; color: #a9c4a6; display: flex; align-items: center; justify-content: center; gap: 7px; }
+      .price-buy .mail { margin-top: 10px; font-size: .88rem; color: #a9c4a6; }
+      .price-buy .mail a { color: #eaf4e6; font-weight: 700; }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 44px 0 120px; }
+      @media (min-width: 900px) { footer { padding-bottom: 48px; } }
+      .foot-in { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 28px; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+      .foot-links a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 8px 0; display: inline-block; }
+      .foot-links a:hover { color: var(--brand); }
+      .foot-note { margin-top: 18px; color: var(--muted); font-size: .86rem; max-width: 62em; }
+
+      /* ---------- Sticky mobile buy bar ---------- */
+      .buybar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+        background: var(--bar-bg); border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        display: flex; align-items: center; gap: 14px;
+        box-shadow: 0 -10px 30px -14px rgba(14, 59, 42, .35);
+        transition: transform .25s ease;
+      }
+      .buybar.hidden { transform: translateY(110%); }
+      .buybar .bb-price { line-height: 1.15; }
+      .buybar .bb-price strong { font-size: 1.22rem; display: block; }
+      .buybar .bb-price span { font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+      .buybar .btn { flex: 1; min-height: 52px; padding: 12px 18px; }
+      @media (min-width: 900px) { .buybar { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="#inicio" aria-label="Broom to Business — top of page">
+          <span class="mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Broom&nbsp;to&nbsp;Business
+        </a>
+        <span class="spacer"></span>
+        <span class="price"><small>One-time payment</small>$147 USD</span>
+        <a class="btn small" href="#precio">Get started</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+
+      <!-- NEWYEAR-START: borrar en febrero / delete in February -->
+      <style>
+        .ny-banner { background: var(--brand-dark); color: #fff; text-align: center; padding: 10px 20px; font-weight: 700; font-size: .92rem; letter-spacing: .01em; }
+        .ny-sec { padding: 44px 0 8px; text-align: center; background: var(--bg-soft); }
+        .ny-sec h2 { max-width: 16em; margin: 0 auto; }
+        .ny-sec p.ny-sub { margin: 16px auto 0; max-width: 36em; font-size: 1.14rem; color: var(--ink-2); }
+        .ny-sec .btn { margin-top: 24px; }
+        .ny-sec p.ny-support { margin: 14px auto 0; color: var(--muted); font-size: .94rem; font-weight: 600; }
+      </style>
+      <div class="ny-banner">Start the year with your own cleaning business · 30-day guarantee</div>
+      <section class="ny-sec" aria-labelledby="ny-t">
+        <div class="wrap">
+          <h2 id="ny-t">This January, start your own cleaning business.</h2>
+          <p class="ny-sub">You already know how to clean. Broom to Business walks you through it step by step, in order, from choosing your business name to sending your first estimate. No rush, at your own pace, right from your phone.</p>
+          <a class="btn" href="__PAYHIP_URL__">Start my business today</a>
+          <p class="ny-support">One-time $147 USD · No subscription · 30 days to ask for your money back</p>
+        </div>
+      </section>
+      <!-- NEWYEAR-END -->
+
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">Interactive guide · 18 steps</span>
+            <h1>You know how to clean. Now learn <em>what to charge</em> and how to start your own business.</h1>
+            <p class="sub">Stop settling for someone else’s cut, and stop guessing at prices. Broom to Business walks you step by step to your own clients, with a clear price from your very first job — in any U.S. state.</p>
+            <div class="cta-block">
+              <a class="btn" href="#precio">Get started for $147 USD
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <div class="trust-row">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>One-time payment</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant access</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day guarantee</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No subscription</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <figure class="video-card" style="margin:0">
+              <div class="video-frame">
+                <img src="assets/hero-guide-home.webp" decoding="async" alt="Home screen of the Broom to Business guide: “Your starting point,” with options for someone who cleans for another person or company, already cleans on their own, or is starting from zero." width="1280" height="800" />
+</div>
+              <figcaption class="video-cap">
+                <strong>A look inside</strong>
+                <span>See how it works on the inside before you decide.</span>
+              </figcaption>
+            </figure>
+            <p class="hero-note">The whole guide is written in plain English, and so are the estimates, service agreement and client scripts, ready for you to use with your clients.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="problema-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">The problem</span>
+            <h2 id="problema-t">Sound familiar?</h2>
+            <p>Cleaning well is the part you’ve already mastered. It’s everything else that’s hard — and hardly anyone lays it out in order.</p>
+          </div>
+          <div class="pain-grid">
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16.5 6.5c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.3 2.4 9.3 6.6 0 1.9-1.9 3.2-4.8 3.2-2.2 0-4-.7-4.9-1.9" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>You don’t know what to charge</h3>
+              <p>Someone asks, “How much do you charge?” and you throw out a number: afraid to charge too little and work for almost nothing, or too much and lose the client.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.4" stroke="#a4442f" stroke-width="2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5l4.5 4.5m0-4.5L16 10" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>You work for someone else</h3>
+              <p>You clean homes for a company or another person and keep only a small slice of what the client pays. You do the work; someone else owns the business.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7L19 8.5v12H7v-17z" stroke="#a4442f" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 3.5v5.5H19M10 13h5m-5 3.5h5" stroke="#a4442f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Paperwork worries</h3>
+              <p>Do you need an LLC, an EIN, a license or insurance? Every page says something different, and the fear of getting taxes wrong holds you back.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="#a4442f" stroke-width="2"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>No first client yet</h3>
+              <p>You’re not sure where your first clients will come from, what to say when someone texts asking for a price, or how to look professional from day one.</p>
+            </article>
+          </div>
+          <p class="pain-close">You don’t lack drive or experience. You lack <strong>a clear path</strong> that tells you what to do first and what to charge. That’s Broom to Business.</p>
+        </div>
+      </section>
+      <section class="quiz-sec" aria-labelledby="quiz-t">
+        <div class="wrap">
+          <div class="quiz-card">
+            <div class="center">
+              <span class="kicker">Try it yourself</span>
+              <h2 id="quiz-t">What would you charge for this house?</h2>
+              <p style="margin-top:12px;color:var(--muted);font-size:1.05rem;max-width:34em;margin-left:auto;margin-right:auto">No calculator, no chart — just your gut. Pick the price you’d charge today and see what happens.</p>
+            </div>
+
+            <div class="quiz-house">
+              <p class="qh-label">The house · Illustrative example</p>
+              <div class="quiz-specs">
+                <span>3 bedrooms</span>
+                <span>2 bathrooms</span>
+                <span class="hot">Deep clean</span>
+                <span class="hot">First time in this home</span>
+              </div>
+            </div>
+
+            <p class="quiz-q" id="quiz-q">Tap the price you’d charge:</p>
+            <div class="quiz-opts" id="quizOpts" role="group" aria-labelledby="quiz-q">
+              <button type="button" class="quiz-opt" data-pick="120" aria-pressed="false">
+                <span class="qp">$120</span>
+                <span class="ql">My answer</span>
+              </button>
+              <button type="button" class="quiz-opt" data-pick="160" aria-pressed="false">
+                <span class="qp">$160</span>
+                <span class="ql">My answer</span>
+              </button>
+              <button type="button" class="quiz-opt" data-pick="240" aria-pressed="false">
+                <span class="qp">$240</span>
+                <span class="ql">My answer</span>
+              </button>
+            </div>
+
+            <div class="quiz-reveal" id="quizReveal" aria-live="polite">
+              <div class="quiz-verdict">
+                <strong id="quizVerdictTitle"></strong>
+                <span id="quizVerdictText"></span>
+              </div>
+              <div class="quiz-break">
+                <div class="qb-head">
+                  <span class="qb-label">Illustrative example · How the guide works it out</span>
+                  <span class="example-tag" style="margin:0">Deep clean · First visit</span>
+                </div>
+                <dl>
+                  <div><dt>Your time (first-time deep clean)</dt><dd>≈ 7 hours</dd></div>
+                  <div><dt>Supplies and job expenses</dt><dd>$50</dd></div>
+                  <div><dt>What you keep (about $27 an hour)</dt><dd>$190</dd></div>
+                  <div class="qb-total"><dt>Price the guide suggests</dt><dd>$240</dd></div>
+                </dl>
+              </div>
+              <p class="quiz-bridge"><strong>That calculation is step 12 of 18.</strong><br />The guide works it out with you for every home — based on the type of cleaning, whether it’s the first visit, and the typical price range for a home like it.</p>
+              <div class="quiz-actions">
+                <a class="btn" href="#precio">I want the full guide for $147
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button type="button" class="btn ghost" id="quizReset">Change my answer</button>
+              </div>
+              <p class="quiz-note">This example is a <strong>first-time deep clean</strong>. Further down you’ll see a different example: a <strong>regular</strong> clean of a similar home, with its own price — which is why the totals don’t match. The numbers come from the guide’s practice-mode data; your own expenses will change them.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="route-sec" aria-labelledby="ruta-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">The method</span>
+            <h2 id="ruta-t">An 18-step path, in 4 parts</h2>
+            <p>This isn’t a long manual to read and shelve. It’s an interactive guide: you move one step at a time, every step ends with something concrete you can use, and you always know what’s next.</p>
+          </div>
+          <div class="route">
+            <article class="part">
+              <div class="num" aria-hidden="true">1</div>
+              <span class="steps-count">Part 1 · 7 steps</span>
+              <h3>Decide and validate</h3>
+              <ul>
+                <li>Pick your business name and check that it’s available</li>
+                <li>Understand how to operate, and register the business if you need to</li>
+                <li>EIN, state and local requirements, with links to official sources</li>
+                <li>Look into insurance for your work</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">2</div>
+              <span class="steps-count">Part 2 · 3 steps</span>
+              <h3>Set up your money</h3>
+              <ul>
+                <li>Open a bank account just for the business and keep your money separate</li>
+                <li>Track your income and expenses from the first job</li>
+                <li>Decide how your clients will pay you</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">3</div>
+              <span class="steps-count">Part 3 · 5 steps</span>
+              <h3>Land your first clients</h3>
+              <ul>
+                <li>Define your services and work out your price with the calculator</li>
+                <li>Get estimates, policies and messages ready to send</li>
+                <li>Get your business seen: Google Business Profile, social media and flyers</li>
+                <li>Make your plan to land your first clients</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">4</div>
+              <span class="steps-count">Part 4 · 3 steps</span>
+              <h3>Run it like a business</h3>
+              <ul>
+                <li>Keep a client list, each with their next message</li>
+                <li>Send your estimate and follow up so no one slips through</li>
+                <li>Review each job and improve your price for next time</li>
+              </ul>
+            </article>
+          </div>
+          <p class="route-total"><strong>18 steps</strong> · at your own pace · your progress is saved · works offline too</p>
+        </div>
+      </section>
+      <section aria-labelledby="calc-t">
+        <div class="wrap calc-grid">
+          <div>
+            <span class="kicker">The star tool</span>
+            <h2 id="calc-t">Stop guessing what to charge</h2>
+            <p class="lead" style="margin-top:14px">Price is the hardest question when you’re starting out. The Broom to Business calculator suggests a price for each home — and shows what you actually keep.</p>
+            <div class="calc-points">
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">1</span>
+                <div>
+                  <strong>Describe the home</strong>
+                  <p>How many bedrooms and bathrooms, its size, its condition and the type of cleaning: light, normal, deep or move-in/move-out.</p>
+                </div>
+              </div>
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">2</span>
+                <div>
+                  <strong>Get a suggested price</strong>
+                  <p>The guide gives you a starting price based on the home, your estimated time, your supplies and your expenses — and what that leaves you per hour.</p>
+                </div>
+              </div>
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">3</span>
+                <div>
+                  <strong>Adjust it and send your estimate</strong>
+                  <p>You set the final price for your area. The guide checks that it covers your costs and builds an estimate that’s ready to send.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock" role="img" aria-label="Example of the calculator inside the guide: for a 3-bedroom, 2-bathroom home with a normal cleaning, the guide suggests $160 and shows that after supplies and expenses you keep $110, about $28 an hour.">
+            <span class="mock-tag">Example inside the guide · Regular cleaning</span>
+            <h3>Your price for this cleaning</h3>
+            <div class="fields">
+              <div class="field"><label>Bedrooms</label><span class="val">3</span></div>
+              <div class="field"><label>Bathrooms</label><span class="val">2</span></div>
+              <div class="field full"><label>Size</label><span class="val">1,400 sq ft</span></div>
+              <div class="field full"><label>Type of cleaning</label>
+                <span class="chips" style="margin-top:6px">
+                  <span class="chip">Light</span>
+                  <span class="chip on">Normal ✓</span>
+                  <span class="chip">Deep</span>
+                  <span class="chip">Move</span>
+                </span>
+              </div>
+            </div>
+            <div class="result">
+              <span class="r-label">Price the guide suggests</span>
+              <div class="r-price">$160</div>
+              <dl>
+                <div><dt>Estimated time</dt><dd>3–4 hours</dd></div>
+                <div><dt>After supplies and expenses you keep</dt><dd>$110</dd></div>
+                <div><dt>That works out to</dt><dd>≈ $28 an hour</dd></div>
+              </dl>
+            </div>
+            <div class="mock-btn">Create my estimate with this price →</div>
+          </div>
+        </div>
+        <div class="wrap">
+          <p style="margin-top:22px;color:var(--muted);font-size:.93rem;max-width:760px">That number is a starting point, not a rule: prices vary by city, so the tool lets you adjust it to what people charge near you. The numbers in this example are the same ones you’ll see in the guide’s practice mode.</p>
+        </div>
+      </section>
+      <section class="inside-sec" aria-labelledby="dentro-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">No hype</span>
+            <h2 id="dentro-t">See it from the inside before you pay</h2>
+            <p>Screenshots of the guide and its resources, using sample data. What you see is what you get.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/price-check.webp" alt="Screenshot of the guide’s price screen for a $180 job: it shows the suggested price in your area and what you keep, about $130 or $33 an hour, after supplies and expenses." width="1280" height="800" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Sample data</span>
+                <strong>Price check</strong>
+                <span>Before you settle on a price, see whether it covers your time, your supplies and your expenses — and what you keep.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/estimate.webp" alt="An estimate generated by the guide, ready to send to the client, with the service details and the price." width="1292" height="1932" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Sample data</span>
+                <strong>The estimate for your client</strong>
+                <span>Ready to save as a PDF, print or send, with a message you can copy for your client — and sales tax added if it applies.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/records-template.webp" alt="The records template with sample data: a transactions table with cleaning payments and expenses, and a monthly summary showing how much to set aside for taxes." width="1400" height="957" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Sample data</span>
+                <strong>Records template</strong>
+                <span>For Excel and Google Sheets: it totals your income and expenses by month and by year, and guides you on setting money aside for taxes.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="incluye-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">The full offer</span>
+            <h2 id="incluye-t">Everything you get today</h2>
+            <p>The guide, the calculator and the resources to start and run your business — 12 components in all, in one place, with no monthly payments.</p>
+          </div>
+          <div class="stack-card">
+            <ul class="stack-list">
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>The complete interactive guide</strong><span>18 steps in 4 parts, from idea to your first job and beyond, at your own pace.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Price and estimate calculator</strong><span>A suggested price based on the home, the type of cleaning, your time and your expenses.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Ready-to-send estimates</strong><span>Print them, save them as PDFs or send them to your client.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Complete service agreement</strong><span>What gets cleaned, price, cancellations, keys and pets — plus a simple one-page version.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Home visit and pricing guide</strong><span>What to ask and what to check at the home before you give your price.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Google Business Profile guide</strong><span>The step-by-step checklist to show up in local searches in your area.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Client plan and scripts</strong><span>What to say on the first call, when following up and when asking for a review.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Flyer, business cards and door hanger</strong><span>Templates ready to print or edit in Canva.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Ready-to-post social media text</strong><span>Posts you can copy and paste to Facebook and Instagram.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Records template</strong><span>Income and expenses by category, monthly and yearly totals, and guidance on setting money aside for taxes.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Starter supplies list</strong><span>What you need for your first cleanings, with cost ranges.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Cleaning checklists and client intake form</strong><span>Printable checklists by room, chemical safety basics, and the essentials of hiring help when you grow.</span></div></li>
+            </ul>
+            <div class="stack-total">
+              <p class="t1">The guide + the calculator + the resources — 12 components in all</p>
+              <p class="t2">Everything included for a single payment of $147 USD</p>
+              <p class="t3">No subscription · No monthly payments · Yours to keep</p>
+              <p style="margin-top:20px"><a class="btn" href="#precio">I want all of this for $147</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="comp-t" style="padding-top:8px">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">The difference</span>
+            <h2 id="comp-t">Guessing on your own vs. with Broom to Business</h2>
+          </div>
+          <div class="compare" role="table" aria-label="Comparison between starting on your own and starting with Broom to Business">
+            <div class="head" role="row">
+              <div></div>
+              <div class="h-bad">Guessing on your own</div>
+              <div class="h-good">With Broom to Business</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Pricing</div>
+              <div class="cell bad"><span class="m-label">On your own</span>You copy what someone else charges and hope it’s enough.</div>
+              <div class="cell good"><span class="m-label">With Broom to Business</span>The calculator suggests a price based on the home, your time and your expenses, and you see what you keep per hour.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Agreements</div>
+              <div class="cell bad"><span class="m-label">On your own</span>Everything is verbal; if a client cancels or something gets damaged, there’s nothing in writing to point to.</div>
+              <div class="cell good"><span class="m-label">With Broom to Business</span>A complete service agreement is included, with cancellation policies.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">First clients</div>
+              <div class="cell bad"><span class="m-label">On your own</span>You wait for someone to refer you and don’t know what to say when they ask for a price.</div>
+              <div class="cell good"><span class="m-label">With Broom to Business</span>A step-by-step plan: Google profile, flyers, social media posts and a script for every message.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Records</div>
+              <div class="cell bad"><span class="m-label">On your own</span>Business money gets mixed with household money, and at the end of the month you can’t tell if you made anything.</div>
+              <div class="cell good"><span class="m-label">With Broom to Business</span>A template that totals your income and expenses by month and guides you on setting money aside for taxes.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Time</div>
+              <div class="cell bad"><span class="m-label">On your own</span>Weeks digging through scattered answers online, with no order to any of it.</div>
+              <div class="cell good"><span class="m-label">With Broom to Business</span>An 18-step path, in order, that you move through at your own pace from your phone.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="fit-t" style="padding-top:8px">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Honesty first</span>
+            <h2 id="fit-t">Is this for you?</h2>
+          </div>
+          <div class="fit-grid">
+            <div class="fit yes">
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1c6a4a"/><path d="M8 12.5l2.8 2.8L16.5 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>It’s for you if…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>You already know how to clean</strong> and want to start charging on your own in the United States.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>You work for another person or company</strong> and want to build your own business, at your own pace.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>You already clean on your own</strong> and want to get your prices, paperwork and records in order.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>You’re starting from scratch</strong> and want to learn step by step, in plain words, without an endless manual.</span></li>
+              </ul>
+            </div>
+            <div class="fit no">
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#a4442f"/><path d="M9 9l6 6m0-6l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>It’s not for you if…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>You’re looking for a job.</strong> Broom to Business isn’t a job board: it’s for people who want their own business, not a position.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>You expect guaranteed clients or income.</strong> The guide gives you the path and the tools; results depend on your area and your work.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>You need personal legal or tax advice.</strong> This is general guidance; formal filings should be confirmed with your state’s offices.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>You already run a large company with a team</strong> and need scheduling and billing software for many people.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="guarantee-sec" aria-labelledby="gar-t">
+        <div class="wrap guarantee-in">
+          <div class="seal" aria-hidden="true">
+            <div>
+              <div class="big">30</div>
+              <div class="small">Day<br />guarantee</div>
+            </div>
+          </div>
+          <div>
+            <h2 id="gar-t">Try it for 30 days, risk-free</h2>
+            <p>Open the guide, work through the steps, try the calculator in practice mode and look at every resource. If Broom to Business isn’t useful to you, email us at <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a> within <strong>30 days</strong> of your purchase and we’ll refund your money in full.</p>
+            <p><strong>No awkward questions and no hidden forms:</strong> one email and you’re done. We take on the risk, not you.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="faq-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Common questions</span>
+            <h2 id="faq-t">Frequently asked questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Do I need experience to get value from it?</summary>
+              <p>The guide is built for people who <strong>already know how to clean</strong> — on their own or working for others — and want to master the business side: pricing, paperwork, clients and records. It includes cleaning checklists, but it isn’t a course in cleaning techniques.</p>
+            </details>
+            <details>
+              <summary>Is it a subscription or a one-time payment?</summary>
+              <p><strong>One time.</strong> You pay $147 USD and get everything: the guide, the calculator and all 12 components. There are no monthly payments or hidden charges.</p>
+            </details>
+            <details>
+              <summary>How do I get the guide after I pay?</summary>
+              <p>When you complete your payment on Payhip, you get <strong>immediate access and a download</strong> by email. Open the start file and follow the steps; there’s also a practice mode with sample data so you can try it without entering your own information.</p>
+            </details>
+            <details>
+              <summary>Does it work on my phone?</summary>
+              <p><strong>Yes.</strong> It works in your phone’s and your computer’s browser, and once downloaded <strong>it also works offline</strong>. Your progress is saved on the device you’re using.</p>
+            </details>
+            <details>
+              <summary>What if it doesn’t work for me?</summary>
+              <p>You have a <strong>30-day guarantee</strong>. Email <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a> within 30 days of your purchase and we’ll refund you in full — no need to explain why.</p>
+            </details>
+            <details>
+              <summary>Is it just for the U.S.?</summary>
+              <p><strong>It’s written for the United States.</strong> Price ranges, tax references and official links are U.S.-based, and the guide points you to your state and local offices for the rules that apply where you live.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="price-sec" id="precio" aria-labelledby="precio-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Start today</span>
+            <h2 id="precio-t">Your cleaning business, with a clear price from your first client</h2>
+          </div>
+          <div class="price-card">
+            <div class="price-grid">
+              <div class="price-recap">
+                <h3>Everything included:</h3>
+                <ul>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>The interactive 18-step guide, in 4 parts</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Price calculator with ready-to-send estimates</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete service agreement, home visit and pricing guide, and Google Business Profile guide</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Flyer, business cards and door hanger, plus ready-to-post social media text</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Records template, starter supplies list, cleaning checklists and client scripts</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice mode with sample data, and offline use</li>
+                </ul>
+              </div>
+              <div class="price-buy">
+                <span class="p-label">One-time payment · No subscription</span>
+                <div class="p-amount">$147 <span style="font-size:1.4rem">USD</span></div>
+                <p class="p-sub">Instant access after payment</p>
+                <a class="btn" href="__PAYHIP_URL__" aria-label="Buy Broom to Business for 147 dollars, one-time payment">I’m ready to start</a>
+                <p class="secure">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+                  Secure payment processed by Payhip
+                </p>
+                <p class="mail">30-day guarantee · Questions? <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="trust-row center" style="margin-top:26px">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>One-time payment</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant access</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day guarantee</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plain English, no jargon</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot-in">
+          <a class="logo" href="#inicio">
+            <span class="mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Broom&nbsp;to&nbsp;Business
+          </a>
+          <nav class="foot-links" aria-label="Footer links">
+            <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a>
+            <a href="#faq-t">FAQ</a>
+            <a href="policies.html">Policies and guarantee</a>
+          </nav>
+        </div>
+        <p class="foot-note">Broom to Business is an educational guide to organizing a residential cleaning business. It is not legal, tax, insurance or immigration advice, and it does not guarantee income or clients. Requirements vary by state, county and city: always confirm local rules with the official offices. The included agreement is a general template and does not replace the advice of an attorney.</p>
+      </div>
+    </footer>
+    <div class="buybar" id="buybar">
+      <div class="bb-price">
+        <strong>$147 USD</strong>
+        <span>One-time payment</span>
+      </div>
+      <a class="btn" href="#precio">Get started</a>
+    </div>
+
+    <script>
+      (function () {
+        var bar = document.getElementById('buybar');
+        var price = document.getElementById('precio');
+        if (!bar || !('IntersectionObserver' in window)) return;
+        // Hide the mobile buy bar while the price block itself is on screen.
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            bar.classList.toggle('hidden', e.isIntersecting);
+          });
+        }, { threshold: 0.12 });
+        if (price) obs.observe(price);
+      })();
+    </script>
+    <script>
+      (function () {
+        var optsWrap = document.getElementById('quizOpts');
+        var reveal = document.getElementById('quizReveal');
+        var vTitle = document.getElementById('quizVerdictTitle');
+        var vText = document.getElementById('quizVerdictText');
+        var resetBtn = document.getElementById('quizReset');
+        if (!optsWrap || !reveal || !vTitle || !vText) return;
+        var opts = optsWrap.querySelectorAll('.quiz-opt');
+        var verdicts = {
+          '120': {
+            title: 'At $120, you’d be working for about $10 an hour.',
+            text: 'You picked $120 — that’s $120 less than the $240 the guide suggests for this first-time deep clean. With about 7 hours of work and roughly $50 in supplies and expenses, you’d keep around $70, or about $10 an hour. It’s the most common mistake when a price is a guess.'
+          },
+          '160': {
+            title: '$160 sounds fair… but it’s a regular-cleaning price.',
+            text: 'You picked $160 — exactly the price in the regular-cleaning example you’ll see further down. The problem: this home needs a deep clean and it’s the first visit, which takes more time. Against the suggested $240 you’re $80 short, and after roughly $50 in supplies and expenses you’d keep about $110 for around 7 hours of work — close to $16 an hour. The guide treats each type of cleaning separately so a deep clean never gets priced like a regular one.'
+          },
+          '240': {
+            title: '$240 — your instinct is on track.',
+            text: 'You picked $240, exactly what the guide suggests for this first-time deep clean. After roughly $50 in supplies and expenses you’d keep about $190 for around 7 hours of work, close to $27 an hour. The difference is that you got there by instinct — and instinct changes with every home. The calculator gets you to that same answer on every estimate, with the numbers in plain view.'
+          }
+        };
+        function pick(btn) {
+          var key = btn.getAttribute('data-pick');
+          var v = verdicts[key];
+          if (!v) return;
+          for (var i = 0; i < opts.length; i++) {
+            var isSel = opts[i] === btn;
+            opts[i].classList.toggle('sel', isSel);
+            opts[i].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            var lbl = opts[i].querySelector('.ql');
+            if (lbl) lbl.textContent = isSel ? 'Tu respuesta ✓' : 'My answer';
+          }
+          optsWrap.classList.add('picked');
+          vTitle.textContent = v.title;
+          vText.textContent = v.text;
+          reveal.classList.add('show');
+        }
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].addEventListener('click', function () { pick(this); });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            optsWrap.classList.remove('picked');
+            reveal.classList.remove('show');
+            for (var j = 0; j < opts.length; j++) {
+              opts[j].classList.remove('sel');
+              opts[j].setAttribute('aria-pressed', 'false');
+              var l = opts[j].querySelector('.ql');
+              if (l) l.textContent = 'My answer';
+            }
+            var first = document.getElementById('quiz-t');
+            if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (opts[0]) opts[0].focus({ preventScroll: true });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

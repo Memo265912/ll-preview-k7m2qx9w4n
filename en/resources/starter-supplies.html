@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/>
+<title>Starter supplies · Broom to Business</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>
+:root{--ink:#183d36;--muted:#52675f;--green:#17634e;--green-dark:#153d34;--mint:#eaf2e9;--cream:#f6f5ee;--line:#d5dfd6;--white:#fff;--amber:#78501b;--red:#9a3431}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bc6e17;outline-offset:3px}
+.top{background:#fbfcf7;border-bottom:1px solid var(--line)}
+.topin{max-width:1000px;padding:18px 28px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:22px;letter-spacing:-1px;color:var(--ink);text-decoration:none}
+.mark{background:var(--green);color:#fff;border-radius:12px;width:36px;height:36px;display:grid;place-items:center;font-size:22px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;letter-spacing:.6px;font-weight:650}
+.toplinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+main{max-width:1000px;margin:0 auto;padding:44px 28px 88px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin:.25em 0 .45em}
+h2{font-size:1.4rem;letter-spacing:-.015em;line-height:1.25;margin:52px 0 16px}
+h3{font-size:1.12rem;margin:30px 0 10px;line-height:1.3}
+p{margin:.75em 0}
+.eyebrow{letter-spacing:.14em;font-size:.76rem;font-weight:800;color:var(--green);margin:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:68ch}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin:28px 0}
+.note{background:var(--mint);border-radius:14px;padding:24px 26px;margin:28px 0}
+.warn{background:#fff2cf;color:#553f11;border:1px solid #dcc890;border-radius:14px;padding:22px 26px;margin:28px 0}
+.danger{background:#fff2eb;border:2px solid #a53b24;color:#5b1d10;border-radius:14px;padding:22px 26px;margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;margin:28px 0}
+.grid .card{margin:0}
+.btn,button.btn{display:inline-block;padding:13px 22px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-weight:750;font-size:1rem;border:0;cursor:pointer;line-height:1.25;text-align:center}
+.btn.quiet{background:#fff;color:var(--green);border:1px solid #9fb8a8}
+.btn.small{padding:7px 12px;font-size:.88rem}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 8px}
+.disc{border-left:5px solid #c8aa61;background:#fbf7e9;padding:18px 24px;border-radius:0 10px 10px 0;margin:28px 0;font-size:.95rem}
+.src li{margin:10px 0}
+li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;margin:20px 0}
+th,td{border:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+th{background:var(--mint)}
+
+label.l{display:block;font-weight:650;font-size:.97rem;margin:0 0 6px}
+label.l small{font-weight:400;color:var(--muted)}
+input.f,textarea.f,select.f{width:100%;font:inherit;color:#000;background:#fbfcf7;border:1px solid #a9bbae;border-radius:8px;padding:12px 14px}
+label.l input.f,label.l textarea.f{display:block;margin-top:3px}
+textarea.f{min-height:6.5em;resize:vertical;line-height:1.7}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 28px;margin:18px 0}
+.fg .w2{grid-column:span 2}.fg .wall{grid-column:1/-1}
+@media(max-width:560px){.fg .w2{grid-column:auto}}
+.cb{display:flex;gap:13px;align-items:flex-start;margin:11px 0}
+.cb input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.cbrow{display:flex;flex-wrap:wrap;gap:6px 32px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px;margin-top:30px}
+.sigline{border-bottom:1.5px solid #000;height:2.6em}
+.copybox{border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.65;background:#fbfcf7;white-space:pre-wrap}
+footer.pg{max-width:1000px;margin:0 auto;padding:0 28px 56px;color:var(--muted);font-size:.9rem}
+.printonly{display:none}
+.nowrap{white-space:nowrap}
+@media(max-width:600px){table{table-layout:fixed;width:100%}td,th{overflow-wrap:anywhere;padding:10px}main{padding:28px 18px 64px}.topin{padding:14px 18px}.card{padding:22px 20px}.note,.warn,.danger{padding:18px 18px}.disc{padding:14px 16px}footer.pg{padding:0 18px 40px}h2{margin-top:40px}.btn{width:100%}.actions .btn{flex:1 1 100%}}
+
+
+:root{--acc:#17634e;--lime:#d8eda7;--amberbg:#fff4d6;--amberln:#c58a1d;--redbg:#fdeeea;--greenbg:#e9f3e6}
+*{--tint:color-mix(in srgb,var(--acc) 9%,#fff);--tint2:color-mix(in srgb,var(--acc) 16%,#fff);--accd:color-mix(in srgb,var(--acc) 82%,#000)}
+.top{border-bottom:4px solid var(--acc);background:#fbfcf7}
+.mark{background:var(--acc)}
+.tag{background:var(--lime);border-color:#b7d27a;color:var(--green-dark)}
+main>.eyebrow:first-child{display:inline-block;background:var(--lime);color:var(--green-dark);padding:5px 14px;border-radius:99px;font-size:.74rem;margin-bottom:8px}
+h1{color:var(--green-dark)}
+h2{border-left:6px solid var(--acc);padding:7px 14px 7px 16px;background:linear-gradient(90deg,var(--tint) 0,rgba(255,255,255,0) 85%);color:var(--green-dark);border-radius:0 8px 8px 0}
+h3{color:var(--accd)}
+.card h2:first-child,.card>h2{margin-top:0}
+.grid>.card{border-top:6px solid var(--acc)}
+.grid>.card .badge{margin-bottom:10px}
+.grid>.card h2{border-left:0;background:none;padding:0;color:var(--accd);margin-top:.3em}
+.badge{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:1.15rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{display:inline-block;padding:2px 11px;border-radius:99px;background:var(--tint2);color:var(--accd);font-weight:750;font-size:.82rem;vertical-align:middle}
+.note{background:var(--greenbg);border-left:6px solid #3f8f6a;border-radius:0 14px 14px 0}
+.warn{background:var(--amberbg);border-left:6px solid var(--amberln);border-radius:0 14px 14px 0;color:#4b3410}
+.danger{background:var(--redbg);border:2px solid #b0442c;border-left-width:8px;color:#4d1a0f}
+.disc{background:#fbf4dc;border-left:6px solid var(--amberln)}
+th{background:var(--acc);color:#fff;border-color:var(--acc)}
+td{border-color:#cfd9d1}
+tbody tr:nth-child(even) td{background:var(--tint)}
+label.l{color:var(--green-dark)}
+input.f,textarea.f,select.f{border-color:#9fb6a6;background:#fff}
+input.f:focus,textarea.f:focus{border-color:var(--acc)}
+.copybox{border-left:6px solid var(--acc);background:#fff}
+.copybox.sms{background:#f1f8e0;border-color:#c5dc92;border-left:6px solid #7ea32c}
+.sigline{border-bottom-color:var(--accd)}
+footer.pg{border-top:1px solid var(--line);padding-top:18px}
+.btn{background:var(--acc)}
+.btn.quiet{background:#fff;color:var(--accd);border-color:var(--acc)}
+.cb input{accent-color:var(--acc)}
+
+@page{size:letter;margin:.7in}
+@media print{
+ html,body{background:#fff!important}
+ body{font-size:11pt;line-height:1.5;color:#000;orphans:3;widows:3}
+ .top,.noprint,footer.pg,.actions,.btn{display:none!important}
+ .printonly{display:block}
+ main{max-width:none;padding:0;margin:0}
+ p{margin:.5em 0} li{margin:.15em 0}
+ .small{font-size:10pt}
+ .lead{font-size:12pt;max-width:none}
+ h1{font-size:22pt;margin:0 0 8pt;line-height:1.2}
+ h2{font-size:15pt;margin:18pt 0 7pt;break-after:avoid;break-inside:avoid}
+ h3{font-size:12.5pt;margin:14pt 0 5pt;break-after:avoid;break-inside:avoid}
+ .card,.note,.warn,.danger,.disc{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{border:0;padding:0;margin:14pt 0;background:none}
+ .note{background:#f2f2f2;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .warn{background:#f6f6f6;color:#000;border:1px solid #888;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .danger{background:#fff;color:#000;border:2px solid #000;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .disc{padding:9pt 14pt;margin:11pt 0;font-size:10.5pt}
+ a{color:#000;text-decoration:none}
+ th,td{padding:4.5pt 8pt}
+ th{background:#e8e8e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr,.keep{break-inside:avoid} table{break-inside:auto;margin:10pt 0;orphans:1;widows:1} tr{orphans:1;widows:1} table,thead,tbody{display:block;width:100%}
+ tr{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}
+ table:has(th:nth-child(3)) tr{grid-template-columns:.62fr 1.1fr 1.1fr}
+ th,td{display:block;border-width:0 1px 1px 0;border-style:solid;border-color:#9fb0a5;vertical-align:top}
+ th{border-color:var(--acc)}
+ tr>:first-child{border-left:1px solid #9fb0a5}
+ thead tr>:first-child{border-left-color:var(--acc)}
+ thead tr>*{border-top:1px solid var(--acc)}
+ tbody tr:first-child>*{border-top:0}
+ thead tr{break-after:avoid}
+ label.l{font-size:11pt;margin:0 0 2pt;break-inside:avoid}
+ label.l small{font-size:10pt}
+ input.f,select.f{border:0;border-bottom:1px solid #000;border-radius:0;background:none;padding:7pt 3pt 2pt;height:2.4em;font-size:11pt}
+ textarea.f{border:0;border-radius:0;background:repeating-linear-gradient(transparent,transparent calc(2em - 1px),#555 calc(2em - 1px),#555 2em);padding:0 3px;resize:none;overflow:hidden;min-height:6em;line-height:2em;font-size:11pt;field-sizing:content;height:auto!important}
+ .fg{gap:10pt 24pt;margin:8pt 0}
+ .fg>div{break-inside:avoid}
+ .cb{margin:4.5pt 0;gap:10pt}
+ .cb input{width:15pt;height:15pt;margin-top:1.5pt}
+ .cbrow{gap:6pt 24pt;break-inside:avoid}
+ input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sigline{height:3.4em}
+ .sig{gap:30pt;margin-top:18pt}
+ p:has(+ .cbrow),p:has(+ .fg),p:has(+ .cb),p:has(+ ul),p:has(+ ol),p:has(+ .sig),p:has(+ table),p:has(+ .copybox),p:has(+ .two),p:has(+ .grid),p:has(+ .card),p:has(+ details),p:has(+ .note){break-after:avoid}
+ .pagebreak{break-before:page}
+ .eyebrow,main>.eyebrow:first-child{display:none!important}
+ .contract,.formulario,.lista,.showurls section.card{break-inside:auto!important}
+ 
+ :root{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{border-left:9pt solid var(--acc);padding:7pt 0 7pt 13pt;background:linear-gradient(90deg,var(--tint2),rgba(255,255,255,0) 90%);border-radius:0}
+ h2{border-left:6pt solid var(--acc);padding:4pt 0 4pt 11pt;background:linear-gradient(90deg,var(--tint),rgba(255,255,255,0) 90%);border-radius:0}
+ .note{background:var(--greenbg);border-left:6pt solid #3f8f6a;border-radius:0}
+ .warn{background:var(--amberbg);border:0;border-left:6pt solid var(--amberln);border-radius:0;color:#000}
+ .danger{background:var(--redbg);border:1.5pt solid #b0442c;border-left-width:7pt;border-radius:0;color:#000}
+ .disc{background:#fbf4dc;border-left:6pt solid var(--amberln)}
+ th{background:var(--acc)!important;color:#fff!important}
+ tbody tr:nth-child(even) td{background:var(--tint)!important}
+ .copybox{border:1px solid #9aa;border-left:5pt solid var(--acc);background:#fff}
+ .copybox.sms{background:#f1f8e0;border-left:5pt solid #7ea32c}
+ .grid>.card{border-top:0}
+ .grid>.card h2{border-left:0;background:none;padding:0}
+ .showurls a[href^="http"]::after{content:" (" attr(href) ")";font-size:10pt;word-break:break-all}
+}
+
+.fill{background:#fff3c4;border:1.5px dashed #b07d12;border-radius:4px;padding:0 4px;color:#6b4a06;font-style:normal}
+.datos{background:#fff;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:0 14px 14px 0;padding:20px 24px;margin:24px 0}
+.datos .fg{margin:10px 0 0}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.seg label{display:flex;gap:8px;align-items:center;border:1px solid #9fb6a6;border-radius:99px;padding:6px 14px;background:#fff;cursor:pointer;font-weight:650}
+.seg input{accent-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin:18px 0}
+@media(max-width:700px){.two{grid-template-columns:1fr;gap:20px}}
+.two>div h3{margin:10px 0 8px;font-size:1rem}
+.copyrow{margin-top:10px}
+.srcs li{margin:8px 0;font-size:.95rem}
+@media print{.datos,.noprint{display:none!important}.fill{background:#fff3c4!important;border:1px dashed #b07d12}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html"><span aria-hidden="true" class="mark">✓</span>Broom to Business <span class="tag">RESOURCES</span></a><nav aria-label="Navigation" class="toplinks"><a href="index.html">← Extra resources</a><a href="../guide.html">Back to the guide</a></nav></div></header>
+<main>
+<p class="eyebrow">RESOURCES · GETTING STARTED</p>
+<h1>Supplies and equipment to get started</h1>
+<p class="lead">You don’t need to buy everything on day one. Start with the basics, use what you already have at home, and buy the rest once you have clients.</p>
+<div class="note"><b>What it costs to start.</b> A simple kit for one person costs about <b>$190–$450</b> if you buy everything new at a big-box store (Route Ready, 2026). A fuller kit, with a HEPA-filter vacuum, costs about <b>$540–$1,350</b> (Broombook, 2026). If you already have a vacuum and a mop, you’ll spend less.</div>
+<h2>What you need first</h2>
+<table><thead><tr><th>What</th><th>What it’s for</th><th>Approximate cost</th><th>Source</th></tr></thead><tbody><tr><td><b>Vacuum (upright or canister)</b></td><td>For carpets, rugs and floors. A HEPA filter kicks up less dust. If you already have a good one at home, use it at first.</td><td class="nowrap"><b>$80–$500</b></td><td class="small">R: $80–$200 for a home model; B: $150–$500 with a HEPA filter</td></tr><tr><td><b>Flat microfiber mop with washable pads</b></td><td>For hard floors. The pads can be washed and last longer than a string mop.</td><td class="nowrap"><b>$20–$80</b></td><td class="small">R: $20–$60; B: $30–$80</td></tr><tr><td><b>Microfiber cloths (20 to 30, in 4 colors)</b></td><td>One color for the toilet, one for the rest of the bathroom, one for the kitchen and one for everything else. That way you don’t carry germs from the bathroom to the kitchen.</td><td class="nowrap"><b>$20–$50</b></td><td class="small">R: $20–$40; B: $25–$50</td></tr><tr><td><b>Basic products</b></td><td>All-purpose cleaner, glass cleaner, bathroom cleaner and an EPA-registered disinfectant. Concentrates are best.</td><td class="nowrap"><b>$40–$80</b></td><td class="small">R: $40–$80 to start</td></tr><tr><td><b>Caddy to carry everything</b></td><td>You carry everything from room to room in one trip.</td><td class="nowrap"><b>$15–$40</b></td><td class="small">R and B: $15–$40</td></tr><tr><td><b>Gloves and knee pads</b></td><td>Disposable nitrile gloves, rubber gloves for the bathroom and knee pads for cleaning floors.</td><td class="nowrap"><b>$15–$30</b></td><td class="small">R: $15–$30 (gloves, knee pads and basic protection)</td></tr><tr><td><b>Non-scratch sponges and detail brushes</b></td><td>For sinks, tile grout and corners.</td><td class="nowrap"><b>$15–$30</b></td><td class="small">B: brushes $15–$30; sponges $8–$15</td></tr><tr><td><b>Labeled spray bottles</b></td><td>For mixing the concentrates. Write on each one what product is in it.</td><td class="nowrap"><b>$15–$30</b></td><td class="small">B: 8 to 12 spray bottles, $15–$30</td></tr><tr><td><b>Trash bags</b></td><td>In several sizes, for each client’s bins.</td><td class="nowrap"><b>$15–$30 a month</b></td><td class="small">B: bags, vacuum bags and filters, one month</td></tr></tbody></table>
+<h2>What can wait</h2>
+<p>Buy these when a client needs them or when you have more work.</p>
+<table><thead><tr><th>What</th><th>What it’s for</th><th>Approximate cost</th><th>Source</th></tr></thead><tbody><tr><td><b>Stone cleaner (pH-neutral)</b></td><td>When a client has marble or granite.</td><td class="nowrap"><b>$10–$25</b></td><td class="small">B</td></tr><tr><td><b>Stainless steel cleaner</b></td><td>For stainless steel refrigerators and stoves.</td><td class="nowrap"><b>$8–$15</b></td><td class="small">B</td></tr><tr><td><b>Extension pole with duster</b></td><td>For high ceilings, fans and cobwebs.</td><td class="nowrap"><b>$25–$60</b></td><td class="small">B</td></tr><tr><td><b>Small folding step ladder</b></td><td>To reach shelves without standing on the client’s chairs.</td><td class="nowrap"><b>$25–$50</b></td><td class="small">B</td></tr><tr><td><b>Squeegee</b></td><td>For glass doors and shower enclosures.</td><td class="nowrap"><b>$10–$20</b></td><td class="small">B</td></tr><tr><td><b>Shoe covers, safety glasses and face masks</b></td><td>When the client asks or when you use strong products.</td><td class="nowrap"><b>$30–$60</b></td><td class="small">B: shoe covers $10–$20, glasses $5–$15, masks $15–$25</td></tr><tr><td><b>Backpack vacuum</b></td><td>Faster in large homes and on stairs. Buy one when you have a lot of cleanings each week.</td><td class="nowrap"><b>$250–$650</b></td><td class="small">R: $250–$500; B: $300–$650</td></tr><tr><td><b>Floor machines</b></td><td>Only if you do office cleaning or specialty floors. You don’t need one for homes.</td><td class="nowrap"><b>$500–$1,500 or more</b></td><td class="small">R</td></tr></tbody></table>
+<h2>Tips for spending less</h2>
+<ul>
+<li><b>Buy concentrates.</b> A gallon of concentrated cleaner makes enough for many spray bottles. Follow the label to mix it with water.</li>
+<li><b>Once you have clients,</b> shop at janitorial or restaurant supply stores. According to Route Ready, prices there are often a third lower, or more, than at a regular store.</li>
+<li><b>Keep all your receipts.</b> Record them in your records template (step 9), under the “Supplies” or “Equipment” category.</li>
+<li><b>What you spend per cleaning:</b> Broombook estimates about $10 in supplies for a standard cleaning, $15 for a deep cleaning and $20 for a move-out cleaning. In step 12 we suggest an amount based on the size of the home. Check it against your receipts after a month.</li>
+</ul>
+<div class="warn"><b>Safety:</b> never mix bleach with ammonia or with acidic products (like vinegar or some bathroom cleaners). Always read the label. More details in <a href="chemical-safety.html">Chemical safety</a>.</div>
+<p class="small muted">Prices are approximate, in US dollars, and change by store and city. Check the current price before you buy.</p>
+<h2>Sources</h2>
+<ul class="srcs">
+<li><b>B</b> · Broombook, “Cleaning business supplies list: PDF + price list,” updated November 19, 2026. <a href="https://broombook.com/guides/cleaning-business-supplies-list">broombook.com</a>. Accessed November 20, 2026.</li>
+<li><b>R</b> · Route Ready, “Cleaning Business Supply List for Startup (2026),” August 8, 2026. <a href="https://routereadykits.com/guides/cleaning-business-supply-list-startup/">routereadykits.com</a>. Accessed November 20, 2026.</li>
+</ul>
+<div class="actions noprint"><button class="btn quiet" data-print="" type="button">Print / Save as PDF</button></div>
+</main>
+<div class="actions noprint ll-back-bottom" style="margin:28px 0 8px"><a class="btn quiet" href="../guide.html">Back to the guide</a></div>
+<footer class="pg">Broom to Business · Extra resources. General information, not legal, tax or insurance advice. Confirm your state’s rules with the official office or a professional.</footer>
+<script>
+(function(){
+ function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+ function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
+ $all('textarea.f').forEach(function(t){t.addEventListener('input',function(){grow(t)});grow(t);});
+ window.addEventListener('beforeprint',function(){$all('textarea.f').forEach(grow);});
+ // synced fields
+ $all('[data-k]').forEach(function(el){
+  el.addEventListener('input',sync);el.addEventListener('change',sync);
+  function sync(){
+   var k=el.getAttribute('data-k');
+   $all('[data-k="'+k+'"]').forEach(function(o){
+    if(o===el)return;
+    if(el.type==='checkbox')o.checked=el.checked;else{o.value=el.value;if(o.tagName==='TEXTAREA')grow(o);}
+   });
+  }
+ });
+ $all('[data-print]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var only=b.getAttribute('data-print');
+   if(only)document.body.setAttribute('data-only',only);else document.body.removeAttribute('data-only');
+   setTimeout(function(){window.print();},50);
+  });
+ });
+ window.addEventListener('afterprint',function(){document.body.removeAttribute('data-only');});
+ // copy buttons
+ $all('[data-copy]').forEach(function(b){
+  var orig=b.textContent;
+  b.addEventListener('click',function(){
+   var src=document.getElementById(b.getAttribute('data-copy'));
+   var txt=src?(src.value!==undefined&&src.tagName==='TEXTAREA'?src.value:src.innerText):'';
+   function done(ok){b.textContent=ok?(b.getAttribute('data-done')||'Copied ✓'):(b.getAttribute('data-fail')||'Select the text and copy it');setTimeout(function(){b.textContent=orig;},2200);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){fallback(txt,done)});}
+   else fallback(txt,done);
+  });
+ });
+ function fallback(txt,done){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);done(ok);
+ }
+})();
+</script>
+</body>
+</html>

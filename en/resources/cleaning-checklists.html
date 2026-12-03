@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><meta content="#0f2d26" name="theme-color"/>
+<title>Cleaning checklists · Broom to Business</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>
+:root{--ink:#183d36;--muted:#52675f;--green:#17634e;--green-dark:#153d34;--mint:#eaf2e9;--cream:#f6f5ee;--line:#d5dfd6;--white:#fff;--amber:#78501b;--red:#9a3431}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #bc6e17;outline-offset:3px}
+.top{background:#fbfcf7;border-bottom:1px solid var(--line)}
+.topin{max-width:1000px;padding:18px 28px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:22px;letter-spacing:-1px;color:var(--ink);text-decoration:none}
+.mark{background:var(--green);color:#fff;border-radius:12px;width:36px;height:36px;display:grid;place-items:center;font-size:22px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;letter-spacing:.6px;font-weight:650}
+.toplinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+main{max-width:1000px;margin:0 auto;padding:44px 28px 88px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin:.25em 0 .45em}
+h2{font-size:1.4rem;letter-spacing:-.015em;line-height:1.25;margin:52px 0 16px}
+h3{font-size:1.12rem;margin:30px 0 10px;line-height:1.3}
+p{margin:.75em 0}
+.eyebrow{letter-spacing:.14em;font-size:.76rem;font-weight:800;color:var(--green);margin:0}
+.lead{font-size:1.1rem;color:var(--muted);max-width:68ch}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin:28px 0}
+.note{background:var(--mint);border-radius:14px;padding:24px 26px;margin:28px 0}
+.warn{background:#fff2cf;color:#553f11;border:1px solid #dcc890;border-radius:14px;padding:22px 26px;margin:28px 0}
+.danger{background:#fff2eb;border:2px solid #a53b24;color:#5b1d10;border-radius:14px;padding:22px 26px;margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;margin:28px 0}
+.grid .card{margin:0}
+.btn,button.btn{display:inline-block;padding:13px 22px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-weight:750;font-size:1rem;border:0;cursor:pointer;line-height:1.25;text-align:center}
+.btn.quiet{background:#fff;color:var(--green);border:1px solid #9fb8a8}
+.btn.small{padding:7px 12px;font-size:.88rem}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 8px}
+.disc{border-left:5px solid #c8aa61;background:#fbf7e9;padding:18px 24px;border-radius:0 10px 10px 0;margin:28px 0;font-size:.95rem}
+.src li{margin:10px 0}
+li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;margin:20px 0}
+th,td{border:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+th{background:var(--mint)}
+
+label.l{display:block;font-weight:650;font-size:.97rem;margin:0 0 6px}
+label.l small{font-weight:400;color:var(--muted)}
+input.f,textarea.f,select.f{width:100%;font:inherit;color:#000;background:#fbfcf7;border:1px solid #a9bbae;border-radius:8px;padding:12px 14px}
+label.l input.f,label.l textarea.f{display:block;margin-top:3px}
+textarea.f{min-height:6.5em;resize:vertical;line-height:1.7}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 28px;margin:18px 0}
+.fg .w2{grid-column:span 2}.fg .wall{grid-column:1/-1}
+@media(max-width:560px){.fg .w2{grid-column:auto}}
+.cb{display:flex;gap:13px;align-items:flex-start;margin:11px 0}
+.cb input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.cbrow{display:flex;flex-wrap:wrap;gap:6px 32px}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px;margin-top:30px}
+.sigline{border-bottom:1.5px solid #000;height:2.6em}
+.copybox{border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.65;background:#fbfcf7;white-space:pre-wrap}
+footer.pg{max-width:1000px;margin:0 auto;padding:0 28px 56px;color:var(--muted);font-size:.9rem}
+.printonly{display:none}
+.nowrap{white-space:nowrap}
+@media(max-width:600px){table{table-layout:fixed;width:100%}td,th{overflow-wrap:anywhere;padding:10px}main{padding:28px 18px 64px}.topin{padding:14px 18px}.card{padding:22px 20px}.note,.warn,.danger{padding:18px 18px}.disc{padding:14px 16px}footer.pg{padding:0 18px 40px}h2{margin-top:40px}.btn{width:100%}.actions .btn{flex:1 1 100%}}
+
+
+:root{--acc:#17634e;--lime:#d8eda7;--amberbg:#fff4d6;--amberln:#c58a1d;--redbg:#fdeeea;--greenbg:#e9f3e6}
+*{--tint:color-mix(in srgb,var(--acc) 9%,#fff);--tint2:color-mix(in srgb,var(--acc) 16%,#fff);--accd:color-mix(in srgb,var(--acc) 82%,#000)}
+.top{border-bottom:4px solid var(--acc);background:#fbfcf7}
+.mark{background:var(--acc)}
+.tag{background:var(--lime);border-color:#b7d27a;color:var(--green-dark)}
+main>.eyebrow:first-child{display:inline-block;background:var(--lime);color:var(--green-dark);padding:5px 14px;border-radius:99px;font-size:.74rem;margin-bottom:8px}
+h1{color:var(--green-dark)}
+h2{border-left:6px solid var(--acc);padding:7px 14px 7px 16px;background:linear-gradient(90deg,var(--tint) 0,rgba(255,255,255,0) 85%);color:var(--green-dark);border-radius:0 8px 8px 0}
+h3{color:var(--accd)}
+.card h2:first-child,.card>h2{margin-top:0}
+.grid>.card{border-top:6px solid var(--acc)}
+.grid>.card .badge{margin-bottom:10px}
+.grid>.card h2{border-left:0;background:none;padding:0;color:var(--accd);margin-top:.3em}
+.badge{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:1.15rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{display:inline-block;padding:2px 11px;border-radius:99px;background:var(--tint2);color:var(--accd);font-weight:750;font-size:.82rem;vertical-align:middle}
+.note{background:var(--greenbg);border-left:6px solid #3f8f6a;border-radius:0 14px 14px 0}
+.warn{background:var(--amberbg);border-left:6px solid var(--amberln);border-radius:0 14px 14px 0;color:#4b3410}
+.danger{background:var(--redbg);border:2px solid #b0442c;border-left-width:8px;color:#4d1a0f}
+.disc{background:#fbf4dc;border-left:6px solid var(--amberln)}
+th{background:var(--acc);color:#fff;border-color:var(--acc)}
+td{border-color:#cfd9d1}
+tbody tr:nth-child(even) td{background:var(--tint)}
+label.l{color:var(--green-dark)}
+input.f,textarea.f,select.f{border-color:#9fb6a6;background:#fff}
+input.f:focus,textarea.f:focus{border-color:var(--acc)}
+.copybox{border-left:6px solid var(--acc);background:#fff}
+.copybox.sms{background:#f1f8e0;border-color:#c5dc92;border-left:6px solid #7ea32c}
+.sigline{border-bottom-color:var(--accd)}
+footer.pg{border-top:1px solid var(--line);padding-top:18px}
+.btn{background:var(--acc)}
+.btn.quiet{background:#fff;color:var(--accd);border-color:var(--acc)}
+.cb input{accent-color:var(--acc)}
+
+@page{size:letter;margin:.7in}
+@media print{
+ html,body{background:#fff!important}
+ body{font-size:11pt;line-height:1.5;color:#000;orphans:3;widows:3}
+ .top,.noprint,footer.pg,.actions,.btn{display:none!important}
+ .printonly{display:block}
+ main{max-width:none;padding:0;margin:0}
+ p{margin:.5em 0} li{margin:.15em 0}
+ .small{font-size:10pt}
+ .lead{font-size:12pt;max-width:none}
+ h1{font-size:22pt;margin:0 0 8pt;line-height:1.2}
+ h2{font-size:15pt;margin:18pt 0 7pt;break-after:avoid;break-inside:avoid}
+ h3{font-size:12.5pt;margin:14pt 0 5pt;break-after:avoid;break-inside:avoid}
+ .card,.note,.warn,.danger,.disc{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{border:0;padding:0;margin:14pt 0;background:none}
+ .note{background:#f2f2f2;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .warn{background:#f6f6f6;color:#000;border:1px solid #888;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .danger{background:#fff;color:#000;border:2px solid #000;border-radius:0;padding:11pt 14pt;margin:11pt 0}
+ .disc{padding:9pt 14pt;margin:11pt 0;font-size:10.5pt}
+ a{color:#000;text-decoration:none}
+ th,td{padding:4.5pt 8pt}
+ th{background:#e8e8e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr,.keep{break-inside:avoid} table{break-inside:auto;margin:10pt 0;orphans:1;widows:1} tr{orphans:1;widows:1} table,thead,tbody{display:block;width:100%}
+ tr{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}
+ table:has(th:nth-child(3)) tr{grid-template-columns:.62fr 1.1fr 1.1fr}
+ th,td{display:block;border-width:0 1px 1px 0;border-style:solid;border-color:#9fb0a5;vertical-align:top}
+ th{border-color:var(--acc)}
+ tr>:first-child{border-left:1px solid #9fb0a5}
+ thead tr>:first-child{border-left-color:var(--acc)}
+ thead tr>*{border-top:1px solid var(--acc)}
+ tbody tr:first-child>*{border-top:0}
+ thead tr{break-after:avoid}
+ label.l{font-size:11pt;margin:0 0 2pt;break-inside:avoid}
+ label.l small{font-size:10pt}
+ input.f,select.f{border:0;border-bottom:1px solid #000;border-radius:0;background:none;padding:7pt 3pt 2pt;height:2.4em;font-size:11pt}
+ textarea.f{border:0;border-radius:0;background:repeating-linear-gradient(transparent,transparent calc(2em - 1px),#555 calc(2em - 1px),#555 2em);padding:0 3px;resize:none;overflow:hidden;min-height:6em;line-height:2em;font-size:11pt;field-sizing:content;height:auto!important}
+ .fg{gap:10pt 24pt;margin:8pt 0}
+ .fg>div{break-inside:avoid}
+ .cb{margin:4.5pt 0;gap:10pt}
+ .cb input{width:15pt;height:15pt;margin-top:1.5pt}
+ .cbrow{gap:6pt 24pt;break-inside:avoid}
+ input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sigline{height:3.4em}
+ .sig{gap:30pt;margin-top:18pt}
+ p:has(+ .cbrow),p:has(+ .fg),p:has(+ .cb),p:has(+ ul),p:has(+ ol),p:has(+ .sig),p:has(+ table),p:has(+ .copybox),p:has(+ .two),p:has(+ .grid),p:has(+ .card),p:has(+ details),p:has(+ .note){break-after:avoid}
+ .pagebreak{break-before:page}
+ .eyebrow,main>.eyebrow:first-child{display:none!important}
+ .contract,.formulario,.lista,.showurls section.card{break-inside:auto!important}
+ 
+ :root{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{border-left:9pt solid var(--acc);padding:7pt 0 7pt 13pt;background:linear-gradient(90deg,var(--tint2),rgba(255,255,255,0) 90%);border-radius:0}
+ h2{border-left:6pt solid var(--acc);padding:4pt 0 4pt 11pt;background:linear-gradient(90deg,var(--tint),rgba(255,255,255,0) 90%);border-radius:0}
+ .note{background:var(--greenbg);border-left:6pt solid #3f8f6a;border-radius:0}
+ .warn{background:var(--amberbg);border:0;border-left:6pt solid var(--amberln);border-radius:0;color:#000}
+ .danger{background:var(--redbg);border:1.5pt solid #b0442c;border-left-width:7pt;border-radius:0;color:#000}
+ .disc{background:#fbf4dc;border-left:6pt solid var(--amberln)}
+ th{background:var(--acc)!important;color:#fff!important}
+ tbody tr:nth-child(even) td{background:var(--tint)!important}
+ .copybox{border:1px solid #9aa;border-left:5pt solid var(--acc);background:#fff}
+ .copybox.sms{background:#f1f8e0;border-left:5pt solid #7ea32c}
+ .grid>.card{border-top:0}
+ .grid>.card h2{border-left:0;background:none;padding:0}
+ .showurls a[href^="http"]::after{content:" (" attr(href) ")";font-size:10pt;word-break:break-all}
+}
+:root{--acc:#4f7d1a}
+#standard{--acc:#17634e}#deep{--acc:#1d6b73}#move{--acc:#a4521b}#turnover{--acc:#6a4d8f}#commercial{--acc:#3b5a7a}#client-en{--acc:#4f7d1a}
+.lista{border-top:6px solid var(--acc)}
+.lista .cb{border-bottom:1px dotted #c9d4cb;padding-bottom:6px}
+.lista .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 48px;margin-top:24px}
+.room h3{border-bottom:2px solid var(--green);padding-bottom:6px;margin-top:14px}
+.lista .cb{margin:10px 0}
+body[data-only] .lista{display:none}
+@media print{
+ .lista{break-before:page;padding:0;margin:0;font-size:11pt;line-height:1.45;border-top:0}
+ main > .lista:first-of-type{break-before:auto}
+ .rooms{display:block;margin-top:10pt}
+ .room,.room.keep{margin-bottom:6pt;break-inside:auto}
+ .room h3{border-bottom:1.5px solid #000;margin:14pt 0 4pt;padding-bottom:3pt;font-size:13pt}
+ .lista .cb{margin:4.5pt 0;gap:11pt;break-inside:avoid;border-bottom:0;padding-bottom:0}
+ .lista .cb input{width:16pt;height:16pt;margin-top:1pt}
+ .lista h2{margin-top:0}
+ .hdr{grid-template-columns:1fr 1fr!important;gap:6pt 28pt!important}
+ .hdr .w2{grid-column:auto}
+ .keep{margin-top:16pt}
+ .lista .cbrow{gap:6pt 28pt}
+ body[data-only] .lista{display:none!important}
+ body[data-only="standard"] #standard,body[data-only="deep"] #deep,body[data-only="move"] #move,body[data-only="turnover"] #turnover,body[data-only="commercial"] #commercial,body[data-only="client-en"] #client-en{display:block!important;break-before:auto}
+ body:not([data-only]) #standard{break-before:auto}
+}
+@font-face{font-family:"Plus Jakarta Sans LL";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+:root{--ff:"Plus Jakarta Sans LL","Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--ff)}
+:root{--acc:#17614e}
+body{word-spacing:.08em;text-rendering:optimizeLegibility}
+.num::after{content:"."}
+@media print{h1,h2{background:none!important}.hero h1{border-left:0!important;padding-left:0!important}.hero{background:none!important;color:#000!important;padding:0!important;margin:0!important}.heroin{padding:0!important;max-width:none!important;margin:0!important}.hero h1,.hero h1 small{color:#000!important}.hero .lead{color:#000!important}.sec{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important}.hero.noprint{display:none!important}}
+@media screen{
+:root{--accd:#153d34;--deep:#0f2d26;--ink:#173c34;--cream:#f7f6ef;--lime:#d8eda7;--lime2:#c7e48a;--line:#dfe9dd;--sh:0 1px 2px rgba(15,45,38,.05),0 12px 30px -10px rgba(15,45,38,.16);--shh:0 2px 4px rgba(15,45,38,.06),0 18px 40px -12px rgba(15,45,38,.24)}
+*{--tint:#f3f8ef;--tint2:#e6f1dd}
+body{background:var(--cream);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+.top{background:linear-gradient(120deg,#0f2d26 0%,#153d34 60%,#17614e 130%);border-bottom:0}
+.topin{max-width:1000px;padding:12px 18px;gap:10px 16px}
+.brand{color:#fff;font-size:1.08rem;font-weight:800;letter-spacing:-.02em;gap:10px}
+.mark{background:var(--lime);color:#153d34;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.mark svg{width:20px;height:20px}
+.tag{background:rgba(216,237,167,.14);color:var(--lime);border:1px solid rgba(216,237,167,.35);border-radius:99px;padding:3px 10px;font-size:.66rem;letter-spacing:.12em}
+.toplinks{gap:6px;align-items:center;width:100%;justify-content:space-between}
+.toplinks a{color:#d7e8da;text-decoration:none;font-weight:650;font-size:.88rem;padding:7px 10px;border-radius:9px}
+.toplinks a:hover{background:rgba(255,255,255,.1);color:#fff}
+.toplinks .print{background:var(--lime);color:#153d34;border-radius:10px;padding:8px 13px;font-size:.85rem;font-weight:750;box-shadow:none;margin-left:auto}
+.toplinks .print:hover{background:var(--lime2)}
+@media(max-width:719px){body:has(.hero .actions) .toplinks .print{display:none}}
+@media(min-width:720px){.topin{padding:14px 28px}.toplinks{width:auto;gap:8px}.toplinks a{font-size:.92rem}}
+
+.hero{background:radial-gradient(700px 320px at 88% -20%,rgba(216,237,167,.22),transparent 65%),linear-gradient(160deg,#0f2d26 0%,#153d34 55%,#17614e 100%);color:#fff;padding:30px 0 70px}
+.heroin{max-width:1000px;margin:0 auto;padding:0 18px}
+.hero .eyebrow{display:inline-block;background:rgba(216,237,167,.14);color:var(--lime);border:1px solid rgba(216,237,167,.32);padding:5px 13px;border-radius:99px;font-size:.7rem;letter-spacing:.13em;margin:0 0 6px}
+.hero h1{color:#fff;font-size:clamp(1.85rem,7vw,3rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:.45em 0 .35em;max-width:20ch}
+.hero h1 small{display:block;color:var(--lime)!important;font-size:.42em!important;font-weight:600!important;letter-spacing:-.01em;margin-top:.7em;line-height:1.35}
+.hero .lead{color:#cfe3d4;font-size:1.04rem;max-width:62ch;margin:.4em 0 0}
+.hero .actions{margin:20px 0 0}
+.hero .btn{background:var(--lime);color:#153d34;box-shadow:none}
+.hero .btn:hover{background:var(--lime2)}
+.hero .btn.quiet{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+@media(min-width:720px){.hero{padding:46px 0 86px}.heroin{padding:0 28px}.hero .lead{font-size:1.14rem}}
+
+main{max-width:1000px;margin:-44px auto 0;padding:0 14px 64px;position:relative}
+@media(min-width:720px){main{padding:0 28px 88px}}
+main>*{margin-top:0;margin-bottom:0}
+.sec,.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:22px 20px;margin:0 0 18px}
+@media(min-width:720px){.sec,.card{padding:30px 34px}}
+.sec>:first-child,.card>:first-child{margin-top:0}
+.sec>:last-child,.card>:last-child{margin-bottom:0}
+.sec .card,.card .card,.sec .grid>.card{box-shadow:none;background:#f6faf2;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid{gap:16px;margin:0 0 18px}
+.grid>.card{border-top:1px solid var(--line)}
+.sec .grid{margin:14px 0}
+p{margin:.7em 0}
+h2{border:0;background:none;padding:0;margin:0 0 .65em;font-size:1.28rem;font-weight:750;letter-spacing:-.02em;line-height:1.3;color:var(--deep);border-radius:0}
+@media(min-width:720px){h2{font-size:1.45rem}}
+h3{font-weight:700;color:var(--accd);letter-spacing:-.01em}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#17614e,#238066);color:#fff;font-weight:800;font-size:.95rem;margin-right:12px;vertical-align:.08em;box-shadow:0 4px 10px -3px rgba(23,97,78,.5)}
+.num::after{content:none}
+.contract h2 .num{width:28px;height:28px;border-radius:9px;font-size:.82rem;margin-right:10px}
+.eyebrow{color:var(--acc)}
+.muted{color:#52675f}
+
+.note,.warn,.danger,.disc{position:relative;border-radius:16px;padding:16px 18px 16px 60px;border:1px solid;box-shadow:none;margin:0 0 18px;font-size:.97rem}
+.note::before,.warn::before,.danger::before,.disc::before{content:"";position:absolute;left:16px;top:15px;width:30px;height:30px;background:center/contain no-repeat}
+.note{background:#eef7e4;border-color:#cde3ad;color:#1d3d2f}
+.note::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23c7e48a'/%3E%3Cpath d='M16 7a6.5 6.5 0 0 0-3.6 11.9c.7.5 1.1 1.2 1.1 2V22h5v-1.1c0-.8.4-1.5 1.1-2A6.5 6.5 0 0 0 16 7z' fill='none' stroke='%23153d34' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M14 25h4' stroke='%23153d34' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E")}
+.warn{background:#fff6dc;border-color:#ecd38a;color:#4b3410}
+.warn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f3d88a'/%3E%3Cpath d='M16 8.5l8 14H8z' fill='none' stroke='%23553f11' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14v4M16 20.6v.2' stroke='%23553f11' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.danger{background:#fdeeea;border:1.5px solid #e2a595;color:#5b1d10}
+.danger::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23a53b24'/%3E%3Cpath d='M16 9v8M16 21v.2' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.disc{background:#f1f5ee;border-color:var(--line);color:#2d4a40;font-size:.92rem}
+.disc::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d4e1d5'/%3E%3Cpath d='M16 14.5v7M16 10.2v.2' stroke='%23153d34' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sec .note,.sec .warn,.sec .danger,.sec .disc{margin:16px 0 0}
+
+main ul{list-style:none;padding:0;margin:.8em 0}
+main ul>li{position:relative;padding-left:32px;margin:.6em 0}
+main ul>li::before{content:"";position:absolute;left:0;top:.18em;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11.5' fill='%23d8eda7'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='%23153d34' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+main ul.src>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11.5' fill='%23e6f1dd'/%3E%3Cpath d='M8.5 15.5l7-7M10 8.5h5.5V14' fill='none' stroke='%2317614e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+main ol{list-style:none;padding:0;margin:.8em 0;counter-reset:n}
+main ol>li{counter-increment:n;position:relative;padding-left:42px;margin:.75em 0}
+main ol>li::before{content:counter(n);position:absolute;left:0;top:.02em;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#153d34;font-weight:800;font-size:.82rem;display:grid;place-items:center}
+
+table{border-collapse:separate;border-spacing:0;border:1px solid #d3e1d3;border-radius:14px;overflow:hidden;background:#fff;font-size:.94rem;margin:16px 0}
+th{background:#153d34;color:#fff;font-weight:700;border:0;padding:12px 14px}
+td{border:0;border-top:1px solid #e3ebe2;padding:12px 14px}
+tbody tr:nth-child(even) td{background:#f6faf3}
+
+label.l{color:#244a40;font-weight:650;font-size:.9rem}
+label.l small{color:#5c7268}
+input.f,textarea.f,select.f{border:1.5px solid #cbdccc;background:#f6faf3;border-radius:12px;padding:11px 14px;color:#0e2a23;transition:border-color .15s,box-shadow .15s,background .15s}
+input.f:hover,textarea.f:hover{border-color:#a9c4af}
+input.f:focus,textarea.f:focus,select.f:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 4px rgba(23,97,78,.15);outline:none}
+.cb{gap:12px;align-items:center}
+.cb input{-webkit-appearance:none;appearance:none;flex:none;width:23px;height:23px;margin:0;border-radius:7px;border:2px solid #9bb8a5;background:#fff center/15px no-repeat;cursor:pointer;transition:background .12s,border-color .12s}
+.cb input:checked{background-color:var(--acc);border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.8l4.2 4.2L18.5 8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cbrow{gap:8px 10px}
+.cbrow .cb{padding:8px 13px;border:1.5px solid #dbe6da;border-radius:12px;background:#fff;margin:0}
+.cb:has(input:checked){color:#0f2d26}
+.cbrow .cb:has(input:checked){background:#eaf4e1;border-color:#a8cf8a}
+.card.keep .cb{padding:6px 0}
+.copybox{border:1px solid #d4e4d0;border-left:5px solid var(--lime2);border-radius:14px;background:#fbfdf8}
+.copybox.sms{background:#f1f8e0;border-color:#cfe3a0;border-left:5px solid #7ea32c}
+.sigline{border-bottom:2px solid #153d34}
+
+.btn,button.btn{background:var(--acc);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700;letter-spacing:-.005em;transition:background .15s,transform .15s;box-shadow:0 6px 14px -6px rgba(23,97,78,.55)}
+.btn:hover{background:#0f4d3d;transform:translateY(-1px)}
+.btn.quiet{background:#fff;color:var(--acc);border:1.5px solid #bcd3c0;box-shadow:none}
+.btn.quiet:hover{background:#f1f7ee;border-color:var(--acc)}
+.btn.small{padding:7px 13px;border-radius:10px}
+.actions{gap:10px;margin:18px 0 6px}
+.actions [data-print]::before,.toplinks .print::before{content:"";display:inline-block;width:17px;height:17px;margin:-3px 8px -3px 0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23153d34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z'/%3E%3C/svg%3E")}
+.actions [data-print]{background:var(--lime);color:#153d34;box-shadow:none}
+.actions [data-print]:hover{background:var(--lime2)}
+body[data-view="es"] #bEs,body[data-view="en"] #bEn,body[data-view="both"] #bBoth{background:var(--acc);color:#fff;border:1.5px solid var(--acc)}
+
+.contract{padding:24px 18px;border-radius:22px;margin:0 0 22px;background:#fff}
+.contract h1.ct{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:var(--deep);border-bottom:3px solid var(--lime);padding-bottom:12px;margin-bottom:6px}
+.contract .ct-sub{margin:0 0 6px}
+.contract h2{font-size:1.06rem;margin:26px 0 12px;padding:8px 0 0;border-top:1px solid var(--line)}
+.contract h1.ct+.ct-sub+h2{border-top:0}
+@media(min-width:720px){.contract{padding:38px 44px}.contract h1.ct{font-size:2rem}}
+.fg{gap:16px 20px}
+
+.grid>.card{--acc:#17614e!important}
+.grid>.card{display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--sh);border-radius:20px;background:#fff;transition:transform .18s,box-shadow .18s;padding:24px 22px}
+.grid>.card:hover{transform:translateY(-3px);box-shadow:var(--shh)}
+.grid>.card .badge{background:var(--lime);color:#153d34;width:46px;height:46px;border-radius:14px;font-size:1.2rem;margin-bottom:12px}
+.grid>.card h2{font-size:1.2rem;margin:.2em 0 .4em;color:var(--deep)}
+.grid>.card h2 a{color:inherit}
+.grid>.card .eyebrow{font-size:.68rem;letter-spacing:.12em;color:var(--acc)}
+.grid>.card .btn{margin-top:auto;align-self:flex-start}
+.grid>.card p.small{margin-bottom:16px}
+
+footer.pg{max-width:none;margin:0;background:#0f2d26;color:#a9c4b6;border:0;padding:26px 18px 32px;text-align:center;font-size:.84rem;line-height:1.6}
+.pill{background:var(--tint2);color:var(--accd)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="index.html"><span aria-hidden="true" class="mark"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"></path><path d="M19 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" opacity=".75"></path></svg></span>Broom to Business <span class="tag">RESOURCES</span></a><nav aria-label="Navigation" class="toplinks"><a href="../guide.html">Back to the guide</a><a href="index.html">Extra resources</a><button class="btn print" data-print="" type="button">Print / Save as PDF</button></nav></div></header>
+<section class="hero noprint"><div class="heroin"><p class="eyebrow">RESOURCES · FOR YOUR WORK</p><h1 class="noprint">Cleaning checklists by room</h1><p class="lead noprint">Five checklists to print and check off as you work, plus a short one to hand to your clients. Use them so you don’t forget anything and to teach other people how you clean.</p></div></section>
+<main>
+<div class="noprint">
+<div class="card"><h2 style="margin-top:0">How to use them</h2>
+<ol>
+<li><b>Pick the checklist</b> that goes with the service you agreed on with your client.</li>
+<li><b>Print it</b> with the “Print this checklist” button (each checklist comes out on one or two Letter-size sheets). You can also save it as a PDF and open it on your phone.</li>
+<li><b>Check off each task</b> when you finish it. You can also check things off on the screen.</li>
+<li><b>Adjust it.</b> If a client doesn’t want something or asked for an extra, cross it out or write it in the notes. What you always do should match what your service agreement says.</li>
+<li><b>Extras are charged separately</b> and agreed on before you do them.</li>
+</ol></div>
+<div class="disc"><b>General information.</b> These checklists are a practical guide, not an official standard. The products and equipment you use must follow their labels (see <a href="chemical-safety.html">Chemical safety</a>). For work in offices, construction or rental properties, confirm the owner’s rules or your state’s rules.</div>
+<div class="card"><h2 style="margin-top:0">Checklists</h2><ul><li><a href="#standard">Standard Clean</a></li><li><a href="#deep">Deep Clean</a></li><li><a href="#move">Move-in / Move-out Clean</a></li><li><a href="#turnover">Rental Turnover Clean</a></li><li><a href="#commercial">Office or Business (Commercial)</a></li><li><a href="#client-en">Short client handout (Standard Clean)</a></li></ul>
+<div class="actions"><button class="btn" data-print="" type="button">Print all</button></div></div>
+</div>
+<section class="lista card" data-lista="standard" id="standard">
+<div class="lh"><h2 style="margin-top:0">Standard Clean</h2><button class="btn small quiet noprint" data-print="standard" type="button">Print this list</button></div>
+<p class="muted">To keep a home clean: regular visits.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Client or location<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div><label class="l">Time in / out<input class="f" type="text"/></label></div><div class="w2"><label class="l">Address<input class="f" type="text"/></label></div><div class="w2"><label class="l">Cleaned by<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>Kitchen</h3>
+<label class="cb"><input type="checkbox"/><span>Empty the trash and put in a new bag</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the outside of the appliances (fridge, stove, microwave, dishwasher)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the stovetop</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the counters and the sink area</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the sink and dry it</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the cabinet fronts if they have stains</span></label>
+<label class="cb"><input type="checkbox"/><span>Sweep and mop the floor</span></label>
+</div>
+<div class="room keep"><h3>Bathrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Clean and disinfect the toilet (inside, outside and underneath, where it meets the floor)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the sink and counter</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the shower and tub</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the mirrors</span></label>
+<label class="cb"><input type="checkbox"/><span>Empty the trash</span></label>
+<label class="cb"><input type="checkbox"/><span>Sweep and mop the floor</span></label>
+</div>
+<div class="room keep"><h3>Living and dining rooms</h3>
+<label class="cb"><input type="checkbox"/><span>Dust the surfaces you can reach</span></label>
+<label class="cb"><input type="checkbox"/><span>Straighten pillows and blankets</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum sofas and rugs</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the tables</span></label>
+<label class="cb"><input type="checkbox"/><span>Sweep, vacuum or mop the floors</span></label>
+</div>
+<div class="room keep"><h3>Bedrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Make the bed (if the client asked)</span></label>
+<label class="cb"><input type="checkbox"/><span>Dust the surfaces you can reach</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum the rugs and floors</span></label>
+<label class="cb"><input type="checkbox"/><span>Empty the trash</span></label>
+</div>
+<div class="room keep"><h3>Entryways, hallways and stairs</h3>
+<label class="cb"><input type="checkbox"/><span>Dust the railings and door frames</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the light switches and handles</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum or mop the floors and steps</span></label>
+</div>
+<div class="room keep"><h3>When you finish</h3>
+<label class="cb"><input type="checkbox"/><span>Check that no trash or rags are left behind</span></label>
+<label class="cb"><input type="checkbox"/><span>Put away the equipment and products</span></label>
+<label class="cb"><input type="checkbox"/><span>Turn off the lights and lock up or set the alarm (as agreed)</span></label>
+<label class="cb"><input type="checkbox"/><span>Take a photo of the result, if the client allows it</span></label>
+</div>
+</div>
+<div class="keep"><h3>Extras (agreed on and charged separately)</h3><div class="cbrow"><label class="cb"><input type="checkbox"/><span>Inside the refrigerator</span></label><label class="cb"><input type="checkbox"/><span>Inside the oven</span></label><label class="cb"><input type="checkbox"/><span>Inside windows</span></label><label class="cb"><input type="checkbox"/><span>Inside cabinets</span></label><label class="cb"><input type="checkbox"/><span>Laundry or changing the sheets</span></label><label class="cb"><input type="checkbox"/><span>Blinds / curtains</span></label><label class="cb"><input type="checkbox"/><span>Other: <input aria-label="Other extra" class="f" style="width:11em;display:inline;padding:2px 4px" type="text"/></span></label></div></div>
+<div class="keep"><label class="l">Notes, damage or things to tell the client<textarea class="f" rows="2"></textarea></label></div>
+</section><section class="lista card" data-lista="deep" id="deep">
+<div class="lh"><h2 style="margin-top:0">Deep Clean</h2><button class="btn small quiet noprint" data-print="deep" type="button">Print this list</button></div>
+<p class="muted">For a home that hasn’t been cleaned well in a long time, or for a first cleaning. It takes more time.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Client or location<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div><label class="l">Time in / out<input class="f" type="text"/></label></div><div class="w2"><label class="l">Address<input class="f" type="text"/></label></div><div class="w2"><label class="l">Cleaned by<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>Throughout</h3>
+<label class="cb"><input type="checkbox"/><span>Remove cobwebs from corners and ceilings</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean ceiling fans (reachable ones)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the baseboards</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean door and window frames</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean light switches, handles and doors</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the blinds (with a cloth or vacuum)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the vents you can reach</span></label>
+<label class="cb"><input type="checkbox"/><span>Move light furniture and clean underneath</span></label>
+</div>
+<div class="room keep"><h3>Kitchen</h3>
+<label class="cb"><input type="checkbox"/><span>Clean inside the oven</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the refrigerator (the client empties it first)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the microwave</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the cabinets inside and out (if they’re empty)</span></label>
+<label class="cb"><input type="checkbox"/><span>Degrease the stove, range hood and surrounding area</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the backsplash (the wall behind the stove)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean under and behind whatever can be moved</span></label>
+<label class="cb"><input type="checkbox"/><span>Scrub the sink and faucet thoroughly</span></label>
+<label class="cb"><input type="checkbox"/><span>Mop thoroughly, including the corners</span></label>
+</div>
+<div class="room keep"><h3>Bathrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Remove limescale and soap scum from the shower, tub, faucets and glass doors</span></label>
+<label class="cb"><input type="checkbox"/><span>Scrub the grout lines with a brush</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the cabinets and drawers, if they’re empty</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the bathroom exhaust fan</span></label>
+<label class="cb"><input type="checkbox"/><span>Disinfect all surfaces</span></label>
+<label class="cb"><input type="checkbox"/><span>Mop thoroughly</span></label>
+</div>
+<div class="room keep"><h3>Bedrooms and living room</h3>
+<label class="cb"><input type="checkbox"/><span>Dust all surfaces, including high spots</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum under beds and sofas</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean mirrors and frames</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the insides of the windows and their tracks</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum the edges of the rugs well</span></label>
+</div>
+<div class="room keep"><h3>When you finish</h3>
+<label class="cb"><input type="checkbox"/><span>Check the areas that get overlooked (corners, behind doors)</span></label>
+<label class="cb"><input type="checkbox"/><span>Put away the equipment and products</span></label>
+<label class="cb"><input type="checkbox"/><span>Take photos of the result, if the client allows it</span></label>
+</div>
+</div>
+<div class="keep"><h3>Extras (agreed on and charged separately)</h3><div class="cbrow"><label class="cb"><input type="checkbox"/><span>Outside windows</span></label><label class="cb"><input type="checkbox"/><span>Walls (washing)</span></label><label class="cb"><input type="checkbox"/><span>Machine-clean carpets</span></label><label class="cb"><input type="checkbox"/><span>Garage</span></label><label class="cb"><input type="checkbox"/><span>Laundry</span></label><label class="cb"><input type="checkbox"/><span>Other: <input aria-label="Other extra" class="f" style="width:11em;display:inline;padding:2px 4px" type="text"/></span></label></div></div>
+<div class="keep"><label class="l">Notes, damage or things to tell the client<textarea class="f" rows="2"></textarea></label></div>
+</section><section class="lista card" data-lista="move" id="move">
+<div class="lh"><h2 style="margin-top:0">Move-in / Move-out Clean</h2><button class="btn small quiet noprint" data-print="move" type="button">Print this list</button></div>
+<p class="muted">For an empty house or apartment, before or after a move. Everything gets cleaned, including the insides and outsides of the cabinets.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Client or location<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div><label class="l">Time in / out<input class="f" type="text"/></label></div><div class="w2"><label class="l">Address<input class="f" type="text"/></label></div><div class="w2"><label class="l">Cleaned by<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>Before you start</h3>
+<label class="cb"><input type="checkbox"/><span>Confirm the place is empty (or which furniture stays)</span></label>
+<label class="cb"><input type="checkbox"/><span>Open the windows and curtains so you can see better</span></label>
+<label class="cb"><input type="checkbox"/><span>Take “before” photos, if the client allows it</span></label>
+<label class="cb"><input type="checkbox"/><span>Note any damage that was already there</span></label>
+</div>
+<div class="room keep"><h3>Kitchen</h3>
+<label class="cb"><input type="checkbox"/><span>Clean the cabinets and drawers inside and out</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the refrigerator (turned off or empty)</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the oven and the stove</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the microwave</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the dishwasher inside and its filter</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the counters, sink and backsplash</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the range hood</span></label>
+</div>
+<div class="room keep"><h3>Bathrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Clean and disinfect the toilet, sink, shower and tub</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the cabinets inside and the mirrors</span></label>
+<label class="cb"><input type="checkbox"/><span>Remove limescale and clean the grout lines</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the medicine cabinet</span></label>
+</div>
+<div class="room keep"><h3>Bedrooms, closets and living room</h3>
+<label class="cb"><input type="checkbox"/><span>Clean inside the closets (shelves and rods)</span></label>
+<label class="cb"><input type="checkbox"/><span>Dust the baseboards, doors and frames</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the insides of the windows and the tracks</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the switches and handles</span></label>
+<label class="cb"><input type="checkbox"/><span>Remove cobwebs</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the fans and light fixtures you can reach</span></label>
+</div>
+<div class="room keep"><h3>Floors and final check</h3>
+<label class="cb"><input type="checkbox"/><span>Vacuum all floors and carpets</span></label>
+<label class="cb"><input type="checkbox"/><span>Mop all the floors</span></label>
+<label class="cb"><input type="checkbox"/><span>Check every room again with the lights on</span></label>
+<label class="cb"><input type="checkbox"/><span>Take out the trash and light debris</span></label>
+<label class="cb"><input type="checkbox"/><span>Take “after” photos, if the client allows it</span></label>
+</div>
+</div>
+<div class="keep"><h3>Extras (agreed on and charged separately)</h3><div class="cbrow"><label class="cb"><input type="checkbox"/><span>Machine-clean carpets</span></label><label class="cb"><input type="checkbox"/><span>Outside windows</span></label><label class="cb"><input type="checkbox"/><span>Garage or patio</span></label><label class="cb"><input type="checkbox"/><span>Walls (washing)</span></label><label class="cb"><input type="checkbox"/><span>Other: <input aria-label="Other extra" class="f" style="width:11em;display:inline;padding:2px 4px" type="text"/></span></label></div></div>
+<div class="keep"><label class="l">Notes, damage or things to tell the client<textarea class="f" rows="2"></textarea></label></div>
+</section><section class="lista card" data-lista="turnover" id="turnover">
+<div class="lh"><h2 style="margin-top:0">Rental Turnover Clean</h2><button class="btn small quiet noprint" data-print="turnover" type="button">Print this list</button></div>
+<p class="muted">For houses or apartments rented by the night (like Airbnb or Vrbo). It has to be ready for the next guest. Always check the owner’s rules.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Client or location<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div><label class="l">Time in / out<input class="f" type="text"/></label></div><div class="w2"><label class="l">Address<input class="f" type="text"/></label></div><div class="w2"><label class="l">Cleaned by<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>When you arrive</h3>
+<label class="cb"><input type="checkbox"/><span>Take “before” photos of each room</span></label>
+<label class="cb"><input type="checkbox"/><span>Check for damage, broken items or things the guests left behind, and tell the owner</span></label>
+<label class="cb"><input type="checkbox"/><span>Take out all the trash and recycling</span></label>
+<label class="cb"><input type="checkbox"/><span>Open the windows to air the place out</span></label>
+</div>
+<div class="room keep"><h3>Beds and linens</h3>
+<label class="cb"><input type="checkbox"/><span>Strip the used sheets and towels</span></label>
+<label class="cb"><input type="checkbox"/><span>Check the mattresses and pillows for stains</span></label>
+<label class="cb"><input type="checkbox"/><span>Put on clean sheets and make the beds</span></label>
+<label class="cb"><input type="checkbox"/><span>Put out clean towels (bathroom and kitchen)</span></label>
+<label class="cb"><input type="checkbox"/><span>Start a load of laundry or take the linens out, as agreed</span></label>
+</div>
+<div class="room keep"><h3>Kitchen</h3>
+<label class="cb"><input type="checkbox"/><span>Wash or put away dishes; empty the dishwasher</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the counters, stove, microwave and sink</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean inside the refrigerator; remove the guests’ food</span></label>
+<label class="cb"><input type="checkbox"/><span>Restock supplies (coffee, trash bags, soap, sponge), as agreed</span></label>
+</div>
+<div class="room keep"><h3>Bathrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Clean and disinfect everything, including the toilet</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the shower, tub and mirror</span></label>
+<label class="cb"><input type="checkbox"/><span>Restock toilet paper, soap and shampoo, as agreed</span></label>
+</div>
+<div class="room keep"><h3>Living room, bedrooms and outdoor areas</h3>
+<label class="cb"><input type="checkbox"/><span>Dust and vacuum or mop the floors</span></label>
+<label class="cb"><input type="checkbox"/><span>Arrange furniture and pillows as in the owner’s photos</span></label>
+<label class="cb"><input type="checkbox"/><span>Check the remote controls, batteries and lights</span></label>
+<label class="cb"><input type="checkbox"/><span>Sweep the deck, patio or balcony, if it’s in the agreement</span></label>
+</div>
+<div class="room keep"><h3>Before you leave</h3>
+<label class="cb"><input type="checkbox"/><span>Take “after” photos of each room</span></label>
+<label class="cb"><input type="checkbox"/><span>Check that everything is ready for the next guest</span></label>
+<label class="cb"><input type="checkbox"/><span>Close the doors and windows; leave the key or code as the owner instructed</span></label>
+<label class="cb"><input type="checkbox"/><span>Tell the owner if anything is missing or damaged</span></label>
+</div>
+</div>
+<div class="keep"><h3>Extras (agreed on and charged separately)</h3><div class="cbrow"><label class="cb"><input type="checkbox"/><span>Grill cleaning</span></label><label class="cb"><input type="checkbox"/><span>Beach gear</span></label><label class="cb"><input type="checkbox"/><span>Washing heavy blankets</span></label><label class="cb"><input type="checkbox"/><span>Restocking extra supplies</span></label><label class="cb"><input type="checkbox"/><span>Other: <input aria-label="Other extra" class="f" style="width:11em;display:inline;padding:2px 4px" type="text"/></span></label></div></div>
+<div class="keep"><label class="l">Notes, damage or things to tell the client<textarea class="f" rows="2"></textarea></label></div>
+</section><section class="lista card" data-lista="commercial" id="commercial">
+<div class="lh"><h2 style="margin-top:0">Office or Business (Commercial)</h2><button class="btn small quiet noprint" data-print="commercial" type="button">Print this list</button></div>
+<p class="muted">For offices, small clinics and stores. Confirm the schedule, access and areas in writing.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Client or location<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div><label class="l">Time in / out<input class="f" type="text"/></label></div><div class="w2"><label class="l">Address<input class="f" type="text"/></label></div><div class="w2"><label class="l">Cleaned by<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>Before you start</h3>
+<label class="cb"><input type="checkbox"/><span>Confirm the schedule, access and alarm with the person in charge</span></label>
+<label class="cb"><input type="checkbox"/><span>Check which areas are off limits (desks with papers, equipment, locked rooms)</span></label>
+<label class="cb"><input type="checkbox"/><span>Check that there’s paper, soap and bags (who supplies them, per the agreement)</span></label>
+</div>
+<div class="room keep"><h3>Work areas</h3>
+<label class="cb"><input type="checkbox"/><span>Empty the wastebaskets and put in new bags</span></label>
+<label class="cb"><input type="checkbox"/><span>Dust the visible surfaces without moving papers</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe phones, keyboards and screens with a soft cloth (as agreed)</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the meeting tables</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum carpets and mop hard floors</span></label>
+</div>
+<div class="room keep"><h3>Reception and entrance</h3>
+<label class="cb"><input type="checkbox"/><span>Clean the glass doors and handles</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the counter</span></label>
+<label class="cb"><input type="checkbox"/><span>Straighten the chairs and magazines</span></label>
+<label class="cb"><input type="checkbox"/><span>Vacuum or mop the entrance</span></label>
+</div>
+<div class="room keep"><h3>Restrooms</h3>
+<label class="cb"><input type="checkbox"/><span>Clean and disinfect the toilets and urinals</span></label>
+<label class="cb"><input type="checkbox"/><span>Clean the sinks and mirrors</span></label>
+<label class="cb"><input type="checkbox"/><span>Restock paper, soap and towels</span></label>
+<label class="cb"><input type="checkbox"/><span>Empty the trash</span></label>
+<label class="cb"><input type="checkbox"/><span>Mop the floors</span></label>
+</div>
+<div class="room keep"><h3>Kitchenette / break room</h3>
+<label class="cb"><input type="checkbox"/><span>Wipe the tables, counters and sink</span></label>
+<label class="cb"><input type="checkbox"/><span>Wipe the outside of the refrigerator and microwave</span></label>
+<label class="cb"><input type="checkbox"/><span>Empty the trash and recycling</span></label>
+<label class="cb"><input type="checkbox"/><span>Mop the floor</span></label>
+</div>
+<div class="room keep"><h3>When you finish</h3>
+<label class="cb"><input type="checkbox"/><span>Turn off the lights, lock up and set the alarm as agreed</span></label>
+<label class="cb"><input type="checkbox"/><span>Note any problems (leaks, burned-out bulbs) and tell the person in charge</span></label>
+<label class="cb"><input type="checkbox"/><span>Fill out the visit log (date, time and who cleaned)</span></label>
+</div>
+</div>
+<div class="keep"><h3>Extras (agreed on and charged separately)</h3><div class="cbrow"><label class="cb"><input type="checkbox"/><span>Inside windows</span></label><label class="cb"><input type="checkbox"/><span>Floor polishing</span></label><label class="cb"><input type="checkbox"/><span>Carpet washing</span></label><label class="cb"><input type="checkbox"/><span>Blind cleaning</span></label><label class="cb"><input type="checkbox"/><span>Other: <input aria-label="Other extra" class="f" style="width:11em;display:inline;padding:2px 4px" type="text"/></span></label></div></div>
+<div class="keep"><label class="l">Notes, damage or things to tell the client<textarea class="f" rows="2"></textarea></label></div>
+</section>
+<section class="lista card" data-lista="client-en" id="client-en" lang="en">
+<div class="lh"><h2 style="margin-top:0">What’s included in your Standard Clean</h2><button class="btn small quiet noprint" data-print="client-en" type="button">Print this list</button></div>
+<p class="muted">A short checklist you can give or send to your clients. Edit it to match your agreement.</p>
+<div class="fg hdr"><div class="w2"><label class="l">Prepared for<input class="f" type="text"/></label></div><div><label class="l">Date<input class="f" type="text"/></label></div><div class="w2"><label class="l">Service address<input class="f" type="text"/></label></div><div><label class="l">Business name<input class="f" type="text"/></label></div></div>
+<div class="rooms">
+<div class="room keep"><h3>Kitchen</h3><label class="cb"><input type="checkbox"/><span>Empty trash and replace bag</span></label><label class="cb"><input type="checkbox"/><span>Wipe outside of appliances</span></label><label class="cb"><input type="checkbox"/><span>Clean stovetop and countertops</span></label><label class="cb"><input type="checkbox"/><span>Clean and dry sink</span></label><label class="cb"><input type="checkbox"/><span>Sweep and mop floor</span></label></div>
+<div class="room keep"><h3>Bathrooms</h3><label class="cb"><input type="checkbox"/><span>Clean and disinfect toilet</span></label><label class="cb"><input type="checkbox"/><span>Clean sink and counter</span></label><label class="cb"><input type="checkbox"/><span>Clean shower / tub</span></label><label class="cb"><input type="checkbox"/><span>Clean mirrors</span></label><label class="cb"><input type="checkbox"/><span>Empty trash; sweep and mop floor</span></label></div>
+<div class="room keep"><h3>Living areas and bedrooms</h3><label class="cb"><input type="checkbox"/><span>Dust reachable surfaces</span></label><label class="cb"><input type="checkbox"/><span>Vacuum carpets and rugs</span></label><label class="cb"><input type="checkbox"/><span>Sweep / mop hard floors</span></label><label class="cb"><input type="checkbox"/><span>Make beds (if requested)</span></label><label class="cb"><input type="checkbox"/><span>Empty trash</span></label></div>
+<div class="room keep"><h3>Entry, hallways and stairs</h3><label class="cb"><input type="checkbox"/><span>Dust railings and door frames</span></label><label class="cb"><input type="checkbox"/><span>Wipe light switches and handles</span></label><label class="cb"><input type="checkbox"/><span>Vacuum or mop floors and steps</span></label></div>
+</div>
+<div class="keep"><h3>Not included unless we agree in advance</h3><p>Inside the oven or refrigerator, inside cabinets, interior windows, walls, laundry, and pet or heavy-mess cleanup. Ask us and we will give an estimate for any extra.</p></div>
+<div class="keep"><label class="l">Notes<textarea class="f" rows="3"></textarea></label></div>
+</section>
+<div class="noprint"><div class="card"><p class="small muted">Tip: <a href="service-agreement.html">the service agreement</a> and <a href="client-intake-form.html">the new client intake form</a> help you define what will be done before you use these checklists.</p></div></div>
+</main>
+<div class="actions noprint ll-back-bottom" style="margin:28px 0 8px"><a class="btn quiet" href="../guide.html">Back to the guide</a></div>
+<footer class="pg">Broom to Business · Extra resources. General information, not legal, tax or insurance advice. Confirm your state’s rules with the official office or a professional.</footer>
+<script>
+(function(){
+ function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+ function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
+ $all('textarea.f').forEach(function(t){t.addEventListener('input',function(){grow(t)});grow(t);});
+ window.addEventListener('beforeprint',function(){$all('textarea.f').forEach(grow);});
+ // synced fields
+ $all('[data-k]').forEach(function(el){
+  el.addEventListener('input',sync);el.addEventListener('change',sync);
+  function sync(){
+   var k=el.getAttribute('data-k');
+   $all('[data-k="'+k+'"]').forEach(function(o){
+    if(o===el)return;
+    if(el.type==='checkbox')o.checked=el.checked;else{o.value=el.value;if(o.tagName==='TEXTAREA')grow(o);}
+   });
+  }
+ });
+ $all('[data-print]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var only=b.getAttribute('data-print');
+   if(only)document.body.setAttribute('data-only',only);else document.body.removeAttribute('data-only');
+   setTimeout(function(){window.print();},50);
+  });
+ });
+ window.addEventListener('afterprint',function(){document.body.removeAttribute('data-only');});
+ // copy buttons
+ $all('[data-copy]').forEach(function(b){
+  var orig=b.textContent;
+  b.addEventListener('click',function(){
+   var src=document.getElementById(b.getAttribute('data-copy'));
+   var txt=src?(src.value!==undefined&&src.tagName==='TEXTAREA'?src.value:src.innerText):'';
+   function done(ok){b.textContent=ok?(b.getAttribute('data-done')||'Copied ✓'):(b.getAttribute('data-fail')||'Select the text and copy it');setTimeout(function(){b.textContent=orig;},2200);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){fallback(txt,done)});}
+   else fallback(txt,done);
+  });
+ });
+ function fallback(txt,done){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);done(ok);
+ }
+})();
+</script>
+</body>
+</html>
