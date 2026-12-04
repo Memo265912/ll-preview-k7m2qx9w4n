@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+<meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>Limpieza Lista — Tu propio negocio de limpieza, con o sin experiencia.</title>
+    <meta name="description" content="Guía interactiva en español para empezar tu propio negocio de limpieza residencial: 18 pasos, calculadora de precios, cotizaciones, contrato y plantillas. Pago único de $147 USD, garantía de 14 días." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf7ef;
+        --bg-soft: #f3efe2;
+        --surface: #ffffff;
+        --surface-2: #f6f9f1;
+        --ink: #16382a;
+        --ink-2: #3d574a;
+        --muted: #5c7264;
+        --line: #dde5d2;
+        --brand: #1c6a4a;
+        --brand-dark: #0e3b2a;
+        --brand-mid: #2c7d57;
+        --brand-soft: #e6f1e0;
+        --lime: #dce98a;
+        --cta: #1c6a4a;
+        --cta-hover: #145539;
+        --cta-ink: #ffffff;
+        --seal: #0e3b2a;
+        --shadow: 0 18px 40px -18px rgba(14, 59, 42, .28);
+        --shadow-sm: 0 8px 24px -12px rgba(14, 59, 42, .25);
+        --radius: 18px;
+        --header-bg: rgba(250, 247, 239, .92);
+        --bar-bg: rgba(255, 255, 255, .96);
+        --x-ink: #a4442f;
+        --x-bg: #faf0ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0b1611;
+          --bg-soft: #0e1d15;
+          --surface: #132219;
+          --surface-2: #16281d;
+          --ink: #eef5ec;
+          --ink-2: #c3d4c5;
+          --muted: #9db4a2;
+          --line: #27402f;
+          --brand: #4cb383;
+          --brand-dark: #07130d;
+          --brand-mid: #3da374;
+          --brand-soft: #1a3323;
+          --lime: #cfe07a;
+          --cta: #2e9e68;
+          --cta-hover: #37b478;
+          --cta-ink: #ffffff;
+          --seal: #4cb383;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+          --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, .55);
+          --header-bg: rgba(11, 22, 17, .92);
+          --bar-bg: rgba(19, 34, 25, .97);
+          --x-ink: #e59a83;
+          --x-bg: #2b1d17;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--brand); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 64px 0; }
+      h1, h2, h3 { font-family: "Lora", Georgia, serif; line-height: 1.18; margin: 0; color: var(--ink); }
+      h2 { font-size: clamp(1.75rem, 5.4vw, 2.6rem); font-weight: 700; letter-spacing: -.01em; }
+      h3 { font-size: 1.22rem; font-weight: 600; }
+      p { margin: 0; }
+      .lead { font-size: 1.13rem; color: var(--ink-2); }
+      .center { text-align: center; }
+      .sec-head { max-width: 720px; margin: 0 auto 40px; }
+      .sec-head.left { margin-left: 0; }
+      .sec-head p { margin-top: 14px; color: var(--muted); font-size: 1.08rem; }
+      .kicker {
+        display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--brand); background: var(--brand-soft);
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        background: var(--cta); color: var(--cta-ink); text-decoration: none;
+        font-weight: 800; font-size: 1.06rem; padding: 16px 30px; border-radius: 999px;
+        min-height: 56px; box-shadow: var(--shadow-sm); border: 0; cursor: pointer;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .btn:hover { background: var(--cta-hover); }
+      .btn:active { transform: scale(.985); }
+      .btn.small { padding: 10px 20px; min-height: 44px; font-size: .95rem; }
+      .btn.ghost {
+        background: transparent; color: var(--brand); box-shadow: none;
+        border: 2px solid var(--brand); 
+      }
+      .btn.ghost:hover { background: var(--brand-soft); }
+      .trust-row {
+        display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px;
+        font-size: .92rem; font-weight: 600; color: var(--ink-2);
+      }
+      .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+      .trust-row svg { flex: none; }
+      .center .trust-row { justify-content: center; }
+
+      /* ---------- Sticky header ---------- */
+      header.topbar {
+        position: sticky; top: 0; z-index: 60;
+        background: var(--header-bg); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+      .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; color: var(--ink); text-decoration: none; }
+      .logo .mark {
+        width: 36px; height: 36px; border-radius: 10px; background: var(--brand);
+        display: grid; place-items: center; flex: none;
+      }
+      .topbar .spacer { flex: 1; }
+      .topbar .price { font-weight: 800; font-size: 1.05rem; color: var(--ink); white-space: nowrap; }
+      .topbar .price small { display: block; font-size: .68rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+      @media (max-width: 480px) { .topbar .price small { display: none; } }
+      @media (max-width: 600px) {
+        .topbar-in { gap: 10px; }
+        .topbar .price { display: none; }
+        .logo { font-size: 1rem; white-space: nowrap; }
+        .topbar .btn.small { white-space: nowrap; padding: 10px 16px; font-size: .9rem; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 48px 0 64px; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); }
+      .hero-grid { display: grid; gap: 40px; align-items: center; }
+      @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
+      .hero h1 { font-size: clamp(2.15rem, 7vw, 3.35rem); font-weight: 700; letter-spacing: -.015em; }
+      .hero h1 em { font-style: italic; color: var(--brand); }
+      .hero .sub { margin-top: 20px; font-size: 1.14rem; color: var(--ink-2); max-width: 34em; }
+      .hero .cta-block { margin-top: 30px; }
+      .hero .cta-block .btn { width: 100%; }
+      @media (min-width: 560px) { .hero .cta-block .btn { width: auto; } }
+      .video-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .video-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
+      .video-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .play-badge {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        background: linear-gradient(180deg, transparent 55%, rgba(10, 35, 24, .45));
+      }
+      .play-circle {
+        width: 76px; height: 76px; border-radius: 50%; background: var(--brand);
+        display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
+        border: 3px solid rgba(255,255,255,.85);
+      }
+      .video-cap { padding: 16px 20px; display: flex; gap: 12px; align-items: baseline; }
+      .video-cap strong { font-size: 1rem; }
+      .video-cap span { color: var(--muted); font-size: .92rem; }
+      .hero-note { margin-top: 14px; font-size: .9rem; color: var(--muted); text-align: center; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-sec { padding: 8px 0 8px; }
+      .quiz-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 30px 24px; max-width: 860px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .quiz-card { padding: 40px 44px; } }
+      .quiz-house {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px 20px; margin: 22px 0 8px;
+      }
+      .quiz-house .qh-label { font-size: .76rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+      .quiz-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .quiz-specs span {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: .92rem; font-weight: 700; color: var(--ink-2);
+        display: inline-flex; align-items: center; min-height: 36px;
+      }
+      .quiz-specs span.hot { border-color: var(--brand); background: var(--brand-soft); color: var(--ink); }
+      .quiz-q { font-weight: 800; font-size: 1.08rem; margin: 22px 0 14px; text-align: center; }
+      .quiz-opts { display: grid; gap: 12px; }
+      @media (min-width: 620px) { .quiz-opts { grid-template-columns: repeat(3, 1fr); } }
+      .quiz-opt {
+        appearance: none; font: inherit; cursor: pointer; background: var(--surface);
+        border: 2px solid var(--line); border-radius: 16px; padding: 18px 12px 14px;
+        text-align: center; color: var(--ink); transition: border-color .15s ease, background .15s ease, opacity .15s ease, transform .15s ease;
+        min-height: 56px;
+      }
+      .quiz-opt:hover { border-color: var(--brand); }
+      .quiz-opt:active { transform: scale(.985); }
+      .quiz-opt:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+      .quiz-opt .qp { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1.1; display: block; }
+      .quiz-opt .ql { font-size: .82rem; font-weight: 700; color: var(--muted); display: block; margin-top: 4px; }
+      .quiz-opts.picked .quiz-opt { opacity: .45; }
+      .quiz-opts.picked .quiz-opt.sel { opacity: 1; border-color: var(--brand); background: var(--brand-soft); box-shadow: var(--shadow-sm); }
+      .quiz-opts.picked .quiz-opt.sel .ql { color: var(--brand); }
+      .quiz-reveal { display: none; margin-top: 24px; }
+      .quiz-reveal.show { display: block; }
+      .quiz-verdict {
+        border-radius: 16px; padding: 20px 22px; font-size: 1.02rem; line-height: 1.55;
+        background: var(--brand-soft); border: 1px solid var(--line); color: var(--ink);
+      }
+      .quiz-verdict strong { display: block; font-size: 1.12rem; margin-bottom: 6px; }
+      .quiz-break {
+        margin-top: 14px; background: var(--brand-dark); color: #eaf4e6; border-radius: 16px; padding: 20px 22px;
+      }
+      @media (prefers-color-scheme: dark) { .quiz-break { background: #0a2015; border: 1px solid var(--line); } }
+      .quiz-break .qb-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; }
+      .quiz-break .qb-label { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+      .quiz-break dl { margin: 14px 0 0; display: grid; gap: 6px; font-size: .97rem; }
+      .quiz-break dl div { display: flex; justify-content: space-between; gap: 12px; }
+      .quiz-break dt { color: #bcd2ba; }
+      .quiz-break dd { margin: 0; font-weight: 700; }
+      .quiz-break .qb-total { border-top: 1px solid rgba(255,255,255,.22); margin-top: 10px; padding-top: 10px; }
+      .quiz-break .qb-total dt { color: #eaf4e6; font-weight: 700; }
+      .quiz-break .qb-total dd { font-family: "Lora", serif; font-size: 1.5rem; }
+      .quiz-bridge { text-align: center; margin-top: 22px; font-size: 1.08rem; color: var(--ink-2); }
+      .quiz-bridge strong { color: var(--ink); }
+      .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+      .quiz-note { margin-top: 16px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+      /* ---------- Problem cards ---------- */
+      .pain-grid { display: grid; gap: 16px; }
+      @media (min-width: 720px) { .pain-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .pain-grid { grid-template-columns: repeat(4, 1fr); } }
+      .pain {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 22px; box-shadow: var(--shadow-sm);
+      }
+      .pain .icon {
+        width: 48px; height: 48px; border-radius: 14px; background: var(--x-bg);
+        display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .pain h3 { margin-bottom: 8px; }
+      .pain p { color: var(--muted); font-size: .98rem; }
+      .pain-close { text-align: center; margin-top: 34px; font-size: 1.12rem; color: var(--ink-2); }
+      .pain-close strong { color: var(--ink); }
+
+      /* ---------- Route ---------- */
+      .route-sec { background: var(--bg-soft); }
+      .route { display: grid; gap: 16px; counter-reset: parte; }
+      @media (min-width: 900px) { .route { grid-template-columns: repeat(4, 1fr); } }
+      .part {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 22px; position: relative; box-shadow: var(--shadow-sm);
+      }
+      .part .num {
+        width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff;
+        font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .part .steps-count { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+      .part h3 { margin: 6px 0 12px; }
+      .part ul { margin: 0; padding: 0; list-style: none; }
+      .part li { padding: 5px 0 5px 22px; position: relative; color: var(--ink-2); font-size: .95rem; }
+      .part li::before {
+        content: ""; position: absolute; left: 2px; top: 13px; width: 8px; height: 8px;
+        border-radius: 50%; background: var(--lime); border: 1.5px solid var(--brand);
+      }
+      @media (min-width: 900px) {
+        .part:not(:last-child)::after {
+          content: "→"; position: absolute; right: -17px; top: 44px; z-index: 2;
+          color: var(--brand); font-weight: 800; font-size: 1.1rem;
+        }
+      }
+      .route-total { text-align: center; margin-top: 30px; font-weight: 700; color: var(--ink-2); }
+      .route-total strong { color: var(--brand); font-size: 1.25rem; }
+
+      /* ---------- Calculator spotlight ---------- */
+      .calc-grid { display: grid; gap: 36px; align-items: start; }
+      @media (min-width: 960px) { .calc-grid { grid-template-columns: 1fr 1fr; gap: 52px; } }
+      .calc-points { display: grid; gap: 18px; margin-top: 26px; }
+      .calc-point { display: flex; gap: 14px; }
+      .calc-point .n {
+        flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--brand-soft); color: var(--brand); font-weight: 800;
+        display: grid; place-items: center; font-size: .98rem; margin-top: 2px;
+      }
+      .calc-point strong { display: block; margin-bottom: 2px; }
+      .calc-point p { color: var(--muted); font-size: .97rem; }
+      .mock {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 24px; position: relative;
+      }
+      .mock .mock-tag {
+        position: absolute; top: -13px; left: 22px; background: var(--lime); color: #22330f;
+        font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .mock h3 { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.12rem; margin-bottom: 18px; }
+      .mock .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .mock .field { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+      .mock .field label { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .mock .field .val { font-size: 1.18rem; font-weight: 800; }
+      .mock .field.full { grid-column: 1 / -1; }
+      .mock .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mock .chip {
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px;
+        font-size: .9rem; font-weight: 600; color: var(--muted); min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+      .mock .chip.on { border-color: var(--brand); background: var(--brand-soft); color: var(--ink); font-weight: 800; }
+      .mock .result {
+        margin-top: 18px; background: var(--brand-dark); color: #eaf4e6; border-radius: 16px; padding: 20px;
+      }
+      @media (prefers-color-scheme: dark) { .mock .result { background: #0a2015; border: 1px solid var(--line); } }
+      .mock .result .r-label { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+      .mock .result .r-price { font-family: "Lora", serif; font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin: 4px 0 10px; }
+      .mock .result dl { margin: 0; display: grid; gap: 5px; font-size: .95rem; }
+      .mock .result dl div { display: flex; justify-content: space-between; gap: 12px; }
+      .mock .result dt { color: #bcd2ba; }
+      .mock .result dd { margin: 0; font-weight: 700; }
+      .mock .mock-btn {
+        margin-top: 16px; width: 100%; text-align: center; background: var(--brand-soft);
+        color: var(--brand); font-weight: 800; border-radius: 12px; padding: 13px; font-size: .98rem;
+      }
+
+      /* ---------- Inside previews ---------- */
+      .inside-sec { background: var(--bg-soft); }
+      .shots { display: grid; gap: 18px; }
+      @media (min-width: 820px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+      .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+      .shot .frame { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--line); }
+      .shot .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .shot figcaption { padding: 16px 18px; }
+      .shot figcaption strong { display: block; margin-bottom: 3px; }
+      .shot figcaption span { color: var(--muted); font-size: .93rem; }
+      .example-tag {
+        display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .09em;
+        text-transform: uppercase; background: #f6e8c8; color: #6d5210;
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .example-tag { background: #3a2f14; color: #ecd28a; } }
+
+      /* ---------- Value stack ---------- */
+      .stack-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 30px 24px; max-width: 860px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .stack-card { padding: 40px 44px; } }
+      .stack-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      @media (min-width: 720px) { .stack-list { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+      .stack-list li {
+        display: flex; gap: 13px; padding: 13px 0; border-bottom: 1px dashed var(--line);
+        align-items: flex-start;
+      }
+      .stack-list .ck {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft);
+        display: grid; place-items: center; margin-top: 1px;
+      }
+      .stack-list strong { display: block; font-size: 1rem; line-height: 1.35; }
+      .stack-list span { color: var(--muted); font-size: .9rem; line-height: 1.45; display: block; }
+      .stack-total {
+        margin-top: 28px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 16px; padding: 22px; text-align: center;
+      }
+      .stack-total .t1 { color: var(--muted); font-weight: 600; }
+      .stack-total .t2 { font-family: "Lora", serif; font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; color: var(--ink); line-height: 1.15; }
+      .stack-total .t3 { font-weight: 700; color: var(--brand); }
+
+      /* ---------- Comparison ---------- */
+      .compare { display: grid; gap: 12px; max-width: 920px; margin: 0 auto; }
+      .compare .head { display: none; }
+      @media (min-width: 760px) {
+        .compare .head, .compare .row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 14px; align-items: stretch; }
+        .compare .head div { font-weight: 800; font-size: .95rem; padding: 0 18px; }
+        .compare .head .h-bad { color: var(--x-ink); }
+        .compare .head .h-good { color: var(--brand); }
+      }
+      .compare .row { display: grid; gap: 8px; }
+      @media (min-width: 760px) { .compare .row { gap: 14px; } }
+      .compare .topic {
+        font-weight: 800; font-size: .82rem; letter-spacing: .09em; text-transform: uppercase;
+        color: var(--muted); display: flex; align-items: center;
+      }
+      @media (min-width: 760px) { .compare .topic { padding-left: 4px; } }
+      .compare .cell { border-radius: 14px; padding: 15px 18px; font-size: .97rem; line-height: 1.5; }
+      .compare .cell.bad { background: var(--x-bg); color: var(--ink-2); }
+      .compare .cell.good { background: var(--brand-soft); color: var(--ink); font-weight: 600; border: 1px solid var(--line); }
+      .compare .cell .m-label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 4px; }
+      .compare .cell.bad .m-label { color: var(--x-ink); }
+      .compare .cell.good .m-label { color: var(--brand); }
+      @media (min-width: 760px) { .compare .cell .m-label { display: none; } }
+
+      /* ---------- For you / not for you ---------- */
+      .fit-grid { display: grid; gap: 18px; max-width: 920px; margin: 0 auto; }
+      @media (min-width: 760px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+      .fit { border-radius: var(--radius); padding: 28px 26px; border: 1px solid var(--line); }
+      .fit.yes { background: var(--surface); box-shadow: var(--shadow-sm); }
+      .fit.no { background: var(--bg-soft); }
+      .fit h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+      .fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+      .fit li { display: flex; gap: 11px; font-size: .99rem; color: var(--ink-2); align-items: flex-start; }
+      .fit li svg { flex: none; margin-top: 3px; }
+      .fit li strong { color: var(--ink); }
+
+      /* ---------- Guarantee ---------- */
+      .guarantee-sec { background: var(--brand-dark); color: #e9f3e6; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec { background: #08130d; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } }
+      .guarantee-in { display: grid; gap: 34px; align-items: center; max-width: 920px; margin: 0 auto; }
+      @media (min-width: 760px) { .guarantee-in { grid-template-columns: 220px 1fr; } }
+      .seal {
+        width: 190px; height: 190px; margin: 0 auto; border-radius: 50%;
+        border: 3px dashed var(--lime); display: grid; place-items: center; text-align: center;
+        background: rgba(255,255,255,.05);
+      }
+      .seal .big { font-family: "Lora", serif; font-size: 3.4rem; font-weight: 700; line-height: 1; color: #fff; }
+      @media (prefers-color-scheme: dark) { .seal .big { color: var(--ink); } }
+      .seal .small { font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); margin-top: 6px; }
+      .guarantee-sec h2 { color: #fff; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec h2 { color: var(--ink); } }
+      .guarantee-sec p { color: #cfe0cb; margin-top: 14px; font-size: 1.06rem; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec p { color: var(--ink-2); } }
+      .guarantee-sec p strong { color: #fff; }
+      @media (prefers-color-scheme: dark) { .guarantee-sec p strong { color: var(--ink); } }
+      .guarantee-sec a { color: var(--lime); font-weight: 700; }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+      .faq details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 4px 22px; box-shadow: var(--shadow-sm);
+      }
+      .faq summary {
+        cursor: pointer; font-weight: 700; font-size: 1.03rem; padding: 16px 30px 16px 0;
+        list-style: none; position: relative; min-height: 44px; display: flex; align-items: center;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+        font-size: 1.5rem; font-weight: 400; color: var(--brand);
+      }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { padding: 0 0 18px; color: var(--muted); font-size: .99rem; }
+      .faq details p strong { color: var(--ink-2); }
+
+      /* ---------- Final price ---------- */
+      .price-sec { background: var(--bg-soft); }
+      .price-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+        box-shadow: var(--shadow); max-width: 880px; margin: 0 auto; overflow: hidden;
+      }
+      .price-grid { display: grid; }
+      @media (min-width: 820px) { .price-grid { grid-template-columns: 1.15fr .85fr; } }
+      .price-recap { padding: 32px 28px; }
+      @media (min-width: 820px) { .price-recap { padding: 40px; } }
+      .price-recap h3 { font-size: 1.35rem; margin-bottom: 18px; }
+      .price-recap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+      .price-recap li { display: flex; gap: 11px; font-size: .99rem; color: var(--ink-2); align-items: flex-start; }
+      .price-recap li svg { flex: none; margin-top: 3px; }
+      .price-buy {
+        background: var(--brand-dark); color: #eaf4e6; padding: 32px 28px;
+        display: flex; flex-direction: column; justify-content: center; text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { .price-buy { background: #0a2015; } }
+      .price-buy .p-label { font-size: .8rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--lime); }
+      .price-buy .p-amount { font-family: "Lora", serif; font-size: 3.6rem; font-weight: 700; line-height: 1.05; color: #fff; margin: 8px 0 2px; }
+      .price-buy .p-sub { color: #c3d8c0; font-weight: 600; margin-bottom: 24px; }
+      .price-buy .btn { background: #fff; color: var(--brand-dark); width: 100%; }
+      .price-buy .btn:hover { background: var(--lime); color: #22330f; }
+      .price-buy .secure { margin-top: 16px; font-size: .85rem; color: #a9c4a6; display: flex; align-items: center; justify-content: center; gap: 7px; }
+      .price-buy .mail { margin-top: 10px; font-size: .88rem; color: #a9c4a6; }
+      .price-buy .mail a { color: #eaf4e6; font-weight: 700; }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 44px 0 120px; }
+      @media (min-width: 900px) { footer { padding-bottom: 48px; } }
+      .foot-in { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 28px; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+      .foot-links a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 8px 0; display: inline-block; }
+      .foot-links a:hover { color: var(--brand); }
+      .foot-note { margin-top: 18px; color: var(--muted); font-size: .86rem; max-width: 62em; }
+
+      /* ---------- Sticky mobile buy bar ---------- */
+      .buybar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+        background: var(--bar-bg); border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        display: flex; align-items: center; gap: 14px;
+        box-shadow: 0 -10px 30px -14px rgba(14, 59, 42, .35);
+        transition: transform .25s ease;
+      }
+      .buybar.hidden { transform: translateY(110%); }
+      .buybar .bb-price { line-height: 1.15; }
+      .buybar .bb-price strong { font-size: 1.22rem; display: block; }
+      .buybar .bb-price span { font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+      .buybar .btn { flex: 1; min-height: 52px; padding: 12px 18px; }
+      @media (min-width: 900px) { .buybar { display: none; } }
+      .logo .mark.llb{background:none;border-radius:50%;padding:0}
+  /* ll-b7-top */ @media (max-width:430px){.topbar .btn.small{font-size:.8rem;padding:9px 12px;white-space:nowrap}.topbar .logo{font-size:.95rem;gap:7px}.topbar .logo .mark{width:30px;height:30px}}
+</style>
+  </head>
+  <body>
+
+    <!-- ===== Barra superior fija ===== -->
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="#inicio" aria-label="Limpieza Lista — inicio">
+          <span class="mark llb" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#eaf2e9"/><path d="M24 50 V78 H76 V50" fill="none" stroke="#17634e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 54 L50 22 L84 54" fill="none" stroke="#17634e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 -2) rotate(22 50 72)"><path d="M50 30 V56" stroke="#78501b" stroke-width="6" stroke-linecap="round"/><rect x="44" y="54" width="12" height="6" rx="1.5" fill="#78501b"/><path d="M44.5 61 H55.5 L62 75 H38 Z" fill="#78501b" stroke="#78501b" stroke-width="1.5" stroke-linejoin="round"/><path d="M47 64 L44.5 74 M50 64 V74 M53 64 L55.5 74" stroke="#eaf2e9" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>
+          Limpieza&nbsp;Lista
+        </a>
+        <span class="spacer"></span>
+        <span class="price"><small>Pago único</small>$147 USD</span>
+        <a class="btn small" href="#precio">Empezar mi negocio hoy</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">Guía interactiva en español · 18 pasos</span>
+            <h1>Empieza tu propio negocio de limpieza y aprende <em>cuánto cobrar</em>, con o sin experiencia.</h1>
+            <p class="sub">Ya limpies para otros o nunca lo hayas hecho, deja de adivinar precios. Limpieza Lista te lleva paso a paso a tener tus propios clientes, con un precio claro desde el primer trabajo — en cualquier estado de Estados Unidos.</p>
+            <div class="cta-block">
+              <a class="btn" href="#precio">Empezar mi negocio hoy
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <div class="trust-row">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Pago único</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Acceso inmediato</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantía de 14 días</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sin suscripción</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <figure class="video-card" style="margin:0">
+              <div class="video-frame">
+                <img src="assets/demo-poster.webp" alt="Pantalla de inicio de la herramienta Limpieza Lista: «Tu punto de partida», con las opciones para quien trabaja limpiando para otra persona, ya limpia por su cuenta o empieza desde cero." width="1280" height="800" />
+                <div class="play-badge" aria-hidden="true">
+                  <span class="play-circle">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#fff"/></svg>
+                  </span>
+                </div>
+              </div>
+              <figcaption class="video-cap">
+                <strong>Video demo</strong>
+                <span>Mira cómo funciona por dentro, antes de decidir.</span>
+              </figcaption>
+            </figure>
+            <p class="hero-note">La guía completa está en español. Las cotizaciones, el contrato y los guiones también vienen en inglés, para tus clientes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Problema ===== -->
+      <section aria-labelledby="problema-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">El problema</span>
+            <h2 id="problema-t">¿Te suena familiar?</h2>
+            <p>Limpiar bien se aprende con práctica, y la guía te enseña lo básico. Lo difícil es todo lo demás — y casi nadie lo explica en español, en orden.</p>
+          </div>
+          <div class="pain-grid">
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16.5 6.5c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.3 2.4 9.3 6.6 0 1.9-1.9 3.2-4.8 3.2-2.2 0-4-.7-4.9-1.9" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>No sabes cuánto cobrar</h3>
+              <p>Te preguntan «¿cuánto cobras?» y respondes un número al azar: miedo de cobrar poco y trabajar casi gratis, o de cobrar de más y perder al cliente.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.4" stroke="#a4442f" stroke-width="2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5l4.5 4.5m0-4.5L16 10" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Trabajas para otros</h3>
+              <p>Limpias casas para una empresa o para otra persona y te quedas con la menor parte de lo que el cliente paga. El trabajo lo haces tú; el negocio es de otro.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7L19 8.5v12H7v-17z" stroke="#a4442f" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 3.5v5.5H19M10 13h5m-5 3.5h5" stroke="#a4442f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Miedo al papeleo</h3>
+              <p>¿Necesitas LLC, EIN, licencia o seguro? Cada página dice algo distinto, casi todo está en inglés, y el miedo a equivocarte con los impuestos te frena.</p>
+            </article>
+            <article class="pain">
+              <div class="icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="#a4442f" stroke-width="2"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5" stroke="#a4442f" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Sin primer cliente</h3>
+              <p>No sabes de dónde sacar tus primeros clientes, qué decir cuando te escriben por WhatsApp pidiendo precio, ni cómo verte profesional desde el día uno.</p>
+            </article>
+          </div>
+          <p class="pain-close">No te faltan ganas. Te falta <strong>una ruta clara, en tu idioma</strong>, que te diga qué hacer primero y cuánto cobrar. Eso es Limpieza Lista.</p>
+        </div>
+      </section>
+
+      <!-- ===== Quiz interactivo ===== -->
+      <section class="quiz-sec" aria-labelledby="quiz-t">
+        <div class="wrap">
+          <div class="quiz-card">
+            <div class="center">
+              <span class="kicker">Pruébalo tú misma</span>
+              <h2 id="quiz-t">¿Cuánto cobrarías por esta casa?</h2>
+              <p style="margin-top:12px;color:var(--muted);font-size:1.05rem;max-width:34em;margin-left:auto;margin-right:auto">Sin calculadora, sin tabla — solo tu instinto. Elige el precio que cobrarías hoy y mira qué pasa.</p>
+            </div>
+
+            <div class="quiz-house">
+              <p class="qh-label">La casa · Ejemplo ilustrativo</p>
+              <div class="quiz-specs">
+                <span>3 cuartos</span>
+                <span>2 baños</span>
+                <span class="hot">Limpieza profunda</span>
+                <span class="hot">Primera vez en esta casa</span>
+              </div>
+            </div>
+
+            <p class="quiz-q" id="quiz-q">Toca el precio que cobrarías:</p>
+            <div class="quiz-opts" id="quizOpts" role="group" aria-labelledby="quiz-q">
+              <button type="button" class="quiz-opt" data-pick="120" aria-pressed="false">
+                <span class="qp">$120</span>
+                <span class="ql">Mi respuesta</span>
+              </button>
+              <button type="button" class="quiz-opt" data-pick="160" aria-pressed="false">
+                <span class="qp">$160</span>
+                <span class="ql">Mi respuesta</span>
+              </button>
+              <button type="button" class="quiz-opt" data-pick="240" aria-pressed="false">
+                <span class="qp">$240</span>
+                <span class="ql">Mi respuesta</span>
+              </button>
+            </div>
+
+            <div class="quiz-reveal" id="quizReveal" aria-live="polite">
+              <div class="quiz-verdict">
+                <strong id="quizVerdictTitle"></strong>
+                <span id="quizVerdictText"></span>
+              </div>
+              <div class="quiz-break">
+                <div class="qb-head">
+                  <span class="qb-label">Ejemplo ilustrativo · Así lo calcula la guía</span>
+                  <span class="example-tag" style="margin:0">Limpieza profunda · Primera vez</span>
+                </div>
+                <dl>
+                  <div><dt>Tu tiempo (limpieza profunda, primera vez)</dt><dd>≈ 7 horas</dd></div>
+                  <div><dt>Productos y gastos del trabajo</dt><dd>$50</dd></div>
+                  <div><dt>Lo que te queda (unos $27 por hora)</dt><dd>$190</dd></div>
+                  <div class="qb-total"><dt>Precio sugerido por la guía</dt><dd>$240</dd></div>
+                </dl>
+              </div>
+              <p class="quiz-bridge"><strong>Ese cálculo es el paso 12 de 18.</strong><br />La guía lo hace contigo para cada casa — según el tipo de limpieza, si es la primera vez y lo que se cobra en tu zona.</p>
+              <div class="quiz-actions">
+                <a class="btn" href="#precio">Empezar mi negocio hoy
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button type="button" class="btn ghost" id="quizReset">Cambiar mi respuesta</button>
+              </div>
+              <p class="quiz-note">Este ejemplo es una limpieza <strong>profunda de primera vez</strong>. Más abajo verás otro ejemplo distinto: una limpieza <strong>regular</strong> de la misma casa, con su propio precio — por eso los totales no coinciden. Los números salen de los datos de práctica de la guía; tus propios gastos los cambian.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== La ruta: 18 pasos en 4 partes ===== -->
+      <section class="route-sec" aria-labelledby="ruta-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">El método</span>
+            <h2 id="ruta-t">Una ruta de 18 pasos, en 4 partes</h2>
+            <p>No es un manual largo para leer y guardar. Es una guía interactiva: avanzas paso a paso, cada paso termina con algo concreto que puedes usar, y siempre sabes qué sigue.</p>
+          </div>
+          <div class="route">
+            <article class="part">
+              <div class="num" aria-hidden="true">1</div>
+              <span class="steps-count">Parte 1 · 7 pasos</span>
+              <h3>Decide y valida</h3>
+              <ul>
+                <li>Elige el nombre de tu negocio y revisa que esté disponible</li>
+                <li>Entiende cómo operar y registra el negocio si te corresponde</li>
+                <li>EIN, requisitos de tu estado y de tu zona, con enlaces oficiales</li>
+                <li>Seguros y protección para tu operación</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">2</div>
+              <span class="steps-count">Parte 2 · 3 pasos</span>
+              <h3>Precios que sí dejan ganancia</h3>
+              <ul>
+                <li>Abre una cuenta solo para el negocio y separa tu dinero</li>
+                <li>Organiza tus ingresos y gastos desde el primer trabajo</li>
+                <li>Define cómo te van a pagar tus clientes</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">3</div>
+              <span class="steps-count">Parte 3 · 5 pasos</span>
+              <h3>Tus primeros clientes</h3>
+              <ul>
+                <li>Define tus servicios y calcula tu precio con la calculadora</li>
+                <li>Prepara cotizaciones, políticas y mensajes listos para enviar</li>
+                <li>Crea tu presencia: perfil de Google, WhatsApp Business y redes</li>
+                <li>Arma tu plan para conseguir tus primeros clientes</li>
+              </ul>
+            </article>
+            <article class="part">
+              <div class="num" aria-hidden="true">4</div>
+              <span class="steps-count">Parte 4 · 3 pasos</span>
+              <h3>Opera como negocio</h3>
+              <ul>
+                <li>Lleva tu lista de clientes, cada uno con su siguiente mensaje</li>
+                <li>Envía tu cotización y haz el seguimiento sin olvidar a nadie</li>
+                <li>Revisa cada trabajo y mejora tu precio para la próxima vez</li>
+              </ul>
+            </article>
+          </div>
+          <p class="route-total"><strong>18 pasos</strong> · a tu ritmo · tu progreso se guarda · funciona también sin internet</p>
+        </div>
+      </section>
+
+      <!-- ===== La calculadora (la estrella) ===== -->
+      <section aria-labelledby="calc-t">
+        <div class="wrap calc-grid">
+          <div>
+            <span class="kicker">La herramienta estrella</span>
+            <h2 id="calc-t">Deja de adivinar cuánto cobrar</h2>
+            <p class="lead" style="margin-top:14px">El precio es la pregunta más difícil cuando empiezas. La calculadora de Limpieza Lista te sugiere un precio para cada casa — y te muestra cuánto te queda de verdad.</p>
+            <div class="calc-points">
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">1</span>
+                <div>
+                  <strong>Describe la casa</strong>
+                  <p>Cuántos cuartos y baños tiene, su tamaño, el estado en que está y qué tipo de limpieza es: ligera, normal, profunda o de mudanza.</p>
+                </div>
+              </div>
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">2</span>
+                <div>
+                  <strong>Recibe un precio sugerido</strong>
+                  <p>La guía calcula un precio de partida según la casa, tu tiempo estimado, tus productos y tus gastos — y cuánto te queda por hora.</p>
+                </div>
+              </div>
+              <div class="calc-point">
+                <span class="n" aria-hidden="true">3</span>
+                <div>
+                  <strong>Ajústalo y envía tu cotización</strong>
+                  <p>Tú decides el precio final según tu zona. La guía revisa que cubra tus costos y arma la cotización lista para enviar, en español o en inglés.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mock" role="img" aria-label="Ejemplo de la calculadora dentro de la herramienta: para una casa de 3 habitaciones y 2 baños, limpieza normal, la guía sugiere 160 dólares y muestra que, después de productos y gastos, quedan 140 dólares, unos 40 por hora.">
+            <span class="mock-tag">Ejemplo dentro de la herramienta · Limpieza regular</span>
+            <h3>Tu precio para esta limpieza</h3>
+            <div class="fields">
+              <div class="field"><label>Habitaciones</label><span class="val">3</span></div>
+              <div class="field"><label>Baños</label><span class="val">2</span></div>
+              <div class="field full"><label>Tamaño</label><span class="val">1,400 pies²</span></div>
+              <div class="field full"><label>Tipo de limpieza</label>
+                <span class="chips" style="margin-top:6px">
+                  <span class="chip">Ligera</span>
+                  <span class="chip on">Normal ✓</span>
+                  <span class="chip">Profunda</span>
+                  <span class="chip">Mudanza</span>
+                </span>
+              </div>
+            </div>
+            <div class="result">
+              <span class="r-label">Precio sugerido por la guía</span>
+              <div class="r-price">$160</div>
+              <dl>
+                <div><dt>Tiempo estimado</dt><dd>3–4 horas</dd></div>
+                <div><dt>Después de productos y gastos te quedan</dt><dd>$110</dd></div>
+                <div><dt>Equivale a</dt><dd>≈ $28 por hora</dd></div>
+              </dl>
+            </div>
+            <div class="mock-btn">Crear mi cotización con este precio →</div>
+          </div>
+        </div>
+        <div class="wrap">
+          <p style="margin-top:22px;color:var(--muted);font-size:.93rem;max-width:760px">Ese número es una guía, no una regla: los precios cambian según la ciudad, así que la herramienta te deja ajustarlo a lo que se cobra en tu zona. Los datos de este ejemplo son los mismos que verás en el modo de práctica de la guía.</p>
+        </div>
+      </section>
+
+      <!-- ===== Por dentro ===== -->
+      <section class="inside-sec" aria-labelledby="dentro-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Sin humo</span>
+            <h2 id="dentro-t">Mírala por dentro antes de pagar</h2>
+            <p>Capturas reales de la guía y sus recursos, con datos de ejemplo. Lo que ves es lo que recibes.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/calculadora.webp" alt="Pantalla real de la herramienta revisando si conviene cobrar 180 dólares por un trabajo: desglosa el pago a la ayuda, tu pago, otros gastos y la ganancia del negocio." width="1400" height="875" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Datos de ejemplo</span>
+                <strong>Revisión de precio</strong>
+                <span>Antes de aceptar un precio, ves si cubre tu trabajo, tus productos y tus gastos — y cuánto gana tu negocio.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/cotizacion.webp" alt="Cotización real generada por la herramienta, lista para enviar al cliente, con el detalle del servicio y el precio." width="1292" height="1932" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Datos de ejemplo</span>
+                <strong>La cotización para tu cliente</strong>
+                <span>Lista para guardar, imprimir o enviar por WhatsApp — en español o en inglés, con el impuesto si te corresponde.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" style="margin:0">
+              <div class="frame"><img src="assets/registros.webp" alt="Plantilla de registros real: tabla de movimientos con cobros de limpieza y gastos, y un resumen del mes que calcula cuánto apartar para impuestos." width="1400" height="957" loading="lazy" /></div>
+              <figcaption>
+                <span class="example-tag">Datos de ejemplo</span>
+                <strong>Plantilla de registros</strong>
+                <span>Para Excel y Hojas de cálculo de Google: suma tus totales por mes y por año, y te guía para apartar lo de los impuestos.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Todo lo que recibes (value stack) ===== -->
+      <section aria-labelledby="incluye-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">La oferta completa</span>
+            <h2 id="incluye-t">Todo lo que recibes hoy</h2>
+            <p>La guía, la calculadora y los recursos para empezar y operar tu negocio — 12 componentes en total, en un solo lugar y sin pagos mensuales.</p>
+          </div>
+          <div class="stack-card">
+            <ul class="stack-list">
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>La guía interactiva completa</strong><span>18 pasos en 4 partes, de la idea a tu primer trabajo y más allá, a tu ritmo.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Calculadora de precios y cotizaciones</strong><span>Precio sugerido según la casa, el tipo de limpieza, tu tiempo y tus gastos.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Cotizaciones de ejemplo, ES y EN</strong><span>Listas para imprimir, guardar como PDF o enviar por WhatsApp.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Contrato de servicio completo</strong><span>Qué se limpia, precio, cancelaciones, llaves y mascotas — en español e inglés.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Guía de visita y precio</strong><span>Qué preguntar y qué revisar en la casa antes de dar tu precio, en los dos idiomas.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Guía de Perfil de Empresa en Google</strong><span>La lista paso a paso para aparecer en las búsquedas locales de tu zona.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Plan y guiones para conseguir clientes</strong><span>Qué decir en la primera llamada, el seguimiento y al pedir una reseña, ES y EN.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Volante, tarjeta y colgante para la puerta</strong><span>Plantillas listas para imprimir o editar en Canva, en español e inglés.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Textos listos para redes sociales</strong><span>Publicaciones que puedes copiar y pegar en Facebook e Instagram.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Plantilla de registros</strong><span>Ingresos y gastos por categoría, totales por mes y año, y guía para apartar impuestos.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Lista de productos para empezar</strong><span>Lo que necesitas para tus primeras limpiezas, con rangos de costo.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Listas de limpieza y formulario de cliente</strong><span>5 listas para imprimir por tipo de trabajo, lo básico si nunca has limpiado para otros, seguridad con químicos y cómo contratar ayuda cuando crezcas.</span></div></li>
+            </ul>
+            <div class="stack-total">
+              <p class="t1">La guía + la calculadora + los recursos — 12 componentes en total</p>
+              <p class="t2">Todo incluido por un solo pago de $147 USD</p>
+              <p class="t3">Sin suscripción · Sin pagos mensuales · Tuyo para siempre</p>
+              <p style="margin-top:20px"><a class="btn" href="#precio">Empezar mi negocio hoy</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Comparación ===== -->
+      <section aria-labelledby="comp-t" style="padding-top:8px">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">La diferencia</span>
+            <h2 id="comp-t">Adivinando por tu cuenta vs. con Limpieza Lista</h2>
+          </div>
+          <div class="compare" role="table" aria-label="Comparación entre empezar por tu cuenta y empezar con Limpieza Lista">
+            <div class="head" role="row">
+              <div></div>
+              <div class="h-bad">Adivinando por tu cuenta</div>
+              <div class="h-good">Con Limpieza Lista</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Precios</div>
+              <div class="cell bad"><span class="m-label">Por tu cuenta</span>Copias lo que cobra otra persona y cruzas los dedos para que te alcance.</div>
+              <div class="cell good"><span class="m-label">Con Limpieza Lista</span>La calculadora sugiere un precio según la casa, tu tiempo y tus gastos, y ves cuánto te queda por hora.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Contratos</div>
+              <div class="cell bad"><span class="m-label">Por tu cuenta</span>Todo queda de palabra; si un cliente cancela o algo se daña, no hay nada escrito que te proteja.</div>
+              <div class="cell good"><span class="m-label">Con Limpieza Lista</span>Contrato de servicio completo incluido, en español e inglés, con políticas de cancelación.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Primeros clientes</div>
+              <div class="cell bad"><span class="m-label">Por tu cuenta</span>Esperas a que alguien te recomiende y no sabes qué decir cuando te piden precio.</div>
+              <div class="cell good"><span class="m-label">Con Limpieza Lista</span>Plan paso a paso: perfil de Google, volantes, textos para redes y guiones para cada mensaje.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Registros</div>
+              <div class="cell bad"><span class="m-label">Por tu cuenta</span>Mezclas el dinero del negocio con el de la casa y a fin de mes no sabes si ganaste algo.</div>
+              <div class="cell good"><span class="m-label">Con Limpieza Lista</span>Plantilla que suma tus ingresos y gastos por mes y te guía para apartar lo de los impuestos.</div>
+            </div>
+            <div class="row" role="row">
+              <div class="topic">Tiempo</div>
+              <div class="cell bad"><span class="m-label">Por tu cuenta</span>Semanas buscando respuestas sueltas en internet, casi todo en inglés y sin un orden.</div>
+              <div class="cell good"><span class="m-label">Con Limpieza Lista</span>Una ruta de 18 pasos en español, en orden, que avanzas a tu ritmo desde tu teléfono.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ¿Es para ti? ===== -->
+      <section aria-labelledby="fit-t" style="padding-top:8px">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Honestidad primero</span>
+            <h2 id="fit-t">¿Es para ti?</h2>
+          </div>
+          <div class="fit-grid">
+            <div class="fit yes">
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1c6a4a"/><path d="M8 12.5l2.8 2.8L16.5 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sí es para ti si…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ya sabes limpiar</strong> y quieres empezar a cobrar por tu cuenta en Estados Unidos.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Trabajas para otra persona o empresa</strong> y quieres construir tu propio negocio, a tu ritmo.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ya limpias por tu cuenta</strong> y quieres poner en orden tus precios, tus papeles y tus registros.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Nunca has limpiado para otros</strong> y quieres aprender desde cero, en español, paso a paso.</span></li>
+              </ul>
+            </div>
+            <div class="fit no">
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#a4442f"/><path d="M9 9l6 6m0-6l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>No es para ti si…</h3>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>Buscas un empleo.</strong> Limpieza Lista no es una bolsa de trabajo: es para quien quiere su propio negocio, no un puesto.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>Esperas clientes o ingresos garantizados.</strong> La guía te da la ruta y las herramientas; los resultados dependen de tu zona y tu trabajo.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>Necesitas asesoría legal o fiscal personal.</strong> Esto es orientación general; los trámites formales se confirman con las oficinas de tu estado.</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>Ya tienes una empresa grande con equipo</strong> y necesitas un programa de agenda y cobros para muchas personas.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Garantía ===== -->
+      <section class="guarantee-sec" aria-labelledby="gar-t">
+        <div class="wrap guarantee-in">
+          <div class="seal" aria-hidden="true">
+            <div>
+              <div class="big">14</div>
+              <div class="small">Días de<br />garantía</div>
+            </div>
+          </div>
+          <div>
+            <h2 id="gar-t">Pruébala 14 días, sin riesgo</h2>
+            <p>Abre la guía, recorre los pasos, prueba la calculadora con el modo de práctica y revisa cada recurso. Si Limpieza Lista no te sirve, escríbenos a <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a> dentro de los <strong>14 días</strong> siguientes a tu compra y te devolvemos tu dinero completo.</p>
+            <p><strong>Sin preguntas incómodas y sin formularios escondidos:</strong> un correo y listo. El riesgo lo asumimos nosotros, no tú.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Preguntas frecuentes ===== -->
+      <section aria-labelledby="faq-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Dudas comunes</span>
+            <h2 id="faq-t">Preguntas frecuentes</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>¿Necesito experiencia?</summary>
+              <p><strong>No.</strong> No necesitas experiencia limpiando para otros ni experiencia en negocios. La guía te lleva paso a paso: lo básico para limpiar casas de clientes (con listas por tipo de trabajo y una guía para quien nunca ha limpiado para otros), cuánto cobrar, los trámites y cómo conseguir tus primeros clientes. Si ya limpias, vas a avanzar más rápido.</p>
+            </details>
+            <details>
+              <summary>¿Es una suscripción o pago una sola vez?</summary>
+              <p><strong>Una sola vez.</strong> Pagas $147 USD y recibes todo: la guía, la calculadora y los 12 componentes del paquete. No hay pagos mensuales ni cargos escondidos.</p>
+            </details>
+            <details>
+              <summary>¿Cómo recibo la guía después de pagar?</summary>
+              <p>Al completar tu pago en Payhip, recibes <strong>acceso y descarga inmediata</strong> por correo electrónico. Abres el archivo de inicio y sigues los pasos; también trae un modo de práctica con datos de ejemplo para que la pruebes sin poner tus datos.</p>
+            </details>
+            <details>
+              <summary>¿Funciona en mi teléfono?</summary>
+              <p><strong>Sí.</strong> Funciona en el navegador de tu teléfono y de tu computadora, y una vez descargada <strong>también funciona sin internet</strong>. Tu progreso se guarda en el dispositivo que estás usando.</p>
+            </details>
+            <details>
+              <summary>¿Y si no me sirve?</summary>
+              <p>Tienes <strong>14 días de garantía</strong>. Escríbenos a <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a> dentro de los 14 días de tu compra y te devolvemos el dinero completo, sin tener que explicar el motivo.</p>
+            </details>
+            <details>
+              <summary>¿Está en español?</summary>
+              <p><strong>Sí, toda la guía está en español</strong>, en palabras sencillas. Y lo que tus clientes ven — cotizaciones, contrato de servicio y guiones — también viene <strong>en inglés</strong>, para que te veas profesional con cualquier cliente.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Precio final ===== -->
+      <section class="price-sec" id="precio" aria-labelledby="precio-t">
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="kicker">Empieza hoy</span>
+            <h2 id="precio-t">Tu negocio de limpieza, con un precio claro desde el primer cliente</h2>
+          </div>
+          <div class="price-card">
+            <div class="price-grid">
+              <div class="price-recap">
+                <h3>Todo esto viene incluido:</h3>
+                <ul>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>La guía interactiva de 18 pasos en 4 partes, en español</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Calculadora de precios con cotizaciones en español e inglés</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Contrato de servicio completo, guía de visita y precios, y guía de perfil de Google</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Volante, tarjeta y colgante para la puerta, más textos listos para redes</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plantilla de registros, lista de productos, listas de limpieza y guiones para clientes</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Modo de práctica con datos de ejemplo y uso sin internet</li>
+                </ul>
+              </div>
+              <div class="price-buy">
+                <span class="p-label">Pago único · Sin suscripción</span>
+                <div class="p-amount">$147 <span style="font-size:1.4rem">USD</span></div>
+                <p class="p-sub">Acceso inmediato después del pago</p>
+                <a class="btn" href="__PAYHIP_URL__" aria-label="Comprar Limpieza Lista por 147 dólares, pago único">Empezar mi negocio hoy</a>
+                <p class="secure">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+                  Pago seguro procesado por Payhip
+                </p>
+                <p class="mail">Garantía de 14 días · ¿Dudas? <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="trust-row center" style="margin-top:26px">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Pago único</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Acceso inmediato</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantía de 14 días</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>En español, con plantillas en inglés</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Pie ===== -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-in">
+          <a class="logo" href="#inicio">
+            <span class="mark llb" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#eaf2e9"/><path d="M24 50 V78 H76 V50" fill="none" stroke="#17634e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 54 L50 22 L84 54" fill="none" stroke="#17634e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 -2) rotate(22 50 72)"><path d="M50 30 V56" stroke="#78501b" stroke-width="6" stroke-linecap="round"/><rect x="44" y="54" width="12" height="6" rx="1.5" fill="#78501b"/><path d="M44.5 61 H55.5 L62 75 H38 Z" fill="#78501b" stroke="#78501b" stroke-width="1.5" stroke-linejoin="round"/><path d="M47 64 L44.5 74 M50 64 V74 M53 64 L55.5 74" stroke="#eaf2e9" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>
+            Limpieza&nbsp;Lista
+          </a>
+          <nav class="foot-links" aria-label="Enlaces del pie de página">
+            <a href="https://limpiezalista.com">limpiezalista.com</a>
+            <a href="mailto:soporte@limpiezalista.com">soporte@limpiezalista.com</a>
+            <a href="#faq-t">Preguntas frecuentes</a>
+            <a href="politicas.html">Políticas y garantía</a>
+          </nav>
+        </div>
+        <p class="foot-note">Limpieza Lista es una guía educativa para organizar un negocio de limpieza residencial. No es asesoría legal, fiscal, de seguros ni de inmigración, y no garantiza ingresos ni clientes. Los requisitos varían según el estado, el condado y la ciudad: confirma siempre las reglas locales en las oficinas oficiales. El contrato incluido es un modelo general y no reemplaza el consejo de un abogado.</p>
+      </div>
+    </footer>
+
+    <!-- ===== Barra de compra móvil fija ===== -->
+    <div class="buybar" id="buybar">
+      <div class="bb-price">
+        <strong>$147 USD</strong>
+        <span>Pago único</span>
+      </div>
+      <a class="btn" href="#precio">Empezar mi negocio hoy</a>
+    </div>
+
+    <script>
+      (function () {
+        var bar = document.getElementById('buybar');
+        var price = document.getElementById('precio');
+        if (!bar || !('IntersectionObserver' in window)) return;
+        // Hide the mobile buy bar while the price block itself is on screen.
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            bar.classList.toggle('hidden', e.isIntersecting);
+          });
+        }, { threshold: 0.12 });
+        if (price) obs.observe(price);
+      })();
+    </script>
+    <script>
+      (function () {
+        var optsWrap = document.getElementById('quizOpts');
+        var reveal = document.getElementById('quizReveal');
+        var vTitle = document.getElementById('quizVerdictTitle');
+        var vText = document.getElementById('quizVerdictText');
+        var resetBtn = document.getElementById('quizReset');
+        if (!optsWrap || !reveal || !vTitle || !vText) return;
+        var opts = optsWrap.querySelectorAll('.quiz-opt');
+        var verdicts = {
+          '120': {
+            title: 'Con $120, esta limpieza te saldría casi gratis.',
+            text: 'Elegiste $120 — son $120 menos que los $240 que sugiere la guía para esta profunda de primera vez. Con unas 7 horas de trabajo y unos $50 en productos y gastos, te quedarían unos $70, más o menos $10 por hora. Es el error más común cuando el precio se adivina.'
+          },
+          '160': {
+            title: '$160 suena bien… pero es el precio de una limpieza regular.',
+            text: 'Elegiste $160 — exactamente el precio del ejemplo de limpieza regular que verás más abajo. El problema: esta casa pide una limpieza profunda y es la primera vez, y eso toma más tiempo. Contra los $240 sugeridos te faltan $80: después de unos $50 en productos y gastos te quedarían unos $110 por unas 7 horas de trabajo, cerca de $16 por hora. La guía distingue cada tipo de limpieza para que no cobres una profunda como si fuera regular.'
+          },
+          '240': {
+            title: '$240 — tu instinto va por buen camino.',
+            text: 'Elegiste $240, justo lo que sugiere la guía para esta profunda de primera vez. Después de unos $50 en productos y gastos te quedan unos $190 por unas 7 horas de trabajo, cerca de $27 por hora. La diferencia es que tú llegaste por instinto — y el instinto cambia con cada casa. La calculadora te da ese mismo acierto en cada cotización, con los números a la vista.'
+          }
+        };
+        function pick(btn) {
+          var key = btn.getAttribute('data-pick');
+          var v = verdicts[key];
+          if (!v) return;
+          for (var i = 0; i < opts.length; i++) {
+            var isSel = opts[i] === btn;
+            opts[i].classList.toggle('sel', isSel);
+            opts[i].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            var lbl = opts[i].querySelector('.ql');
+            if (lbl) lbl.textContent = isSel ? 'Tu respuesta ✓' : 'Mi respuesta';
+          }
+          optsWrap.classList.add('picked');
+          vTitle.textContent = v.title;
+          vText.textContent = v.text;
+          reveal.classList.add('show');
+        }
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].addEventListener('click', function () { pick(this); });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            optsWrap.classList.remove('picked');
+            reveal.classList.remove('show');
+            for (var j = 0; j < opts.length; j++) {
+              opts[j].classList.remove('sel');
+              opts[j].setAttribute('aria-pressed', 'false');
+              var l = opts[j].querySelector('.ql');
+              if (l) l.textContent = 'Mi respuesta';
+            }
+            var first = document.getElementById('quiz-t');
+            if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (opts[0]) opts[0].focus({ preventScroll: true });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -57,6 +57,14 @@
     var svg=el.querySelector('svg');el.textContent=String(v);if(svg)el.appendChild(svg);el.classList.add('is-filled');
   });
 
+  /* Logo del negocio (creado en la guía) */
+  try{var LS=JSON.parse(localStorage.getItem(KEY)||'null')||{};if(!D.logo&&LS.logo)D.logo=LS.logo;}catch(e){}
+  if(D.logo&&/^<svg[\s>]/.test(D.logo)&&!/<script|\son\w+\s*=|javascript:/i.test(D.logo)){
+    var lc=document.createElement('style');lc.textContent='.brandmark.ll-logo{background:none!important;box-shadow:none!important;border:0!important}.brandmark.ll-logo svg{width:100%!important;height:100%!important}.ll-blogo{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.3em}.ll-blogo svg{width:100%;height:100%;display:block}';document.head.appendChild(lc);
+    [].slice.call(document.querySelectorAll('.brandmark')).forEach(function(b){b.innerHTML=D.logo;b.classList.add('ll-logo');});
+    [].slice.call(document.querySelectorAll('.bcard .biz')).forEach(function(b){if(b.querySelector('.ll-blogo'))return;var s=document.createElement('span');s.className='ll-blogo';s.setAttribute('aria-hidden','true');s.innerHTML=D.logo;b.insertBefore(s,b.firstChild);});
+  }
+
   function fitCardType(){
     [].slice.call(document.querySelectorAll('.bcard .biz')).forEach(function(el){
       var fs=parseFloat(getComputedStyle(el).fontSize),min=fs*0.72;

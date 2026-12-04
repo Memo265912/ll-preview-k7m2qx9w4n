@@ -10,7 +10,7 @@
 <div class="card"><h2>En Google Sheets (computadora o teléfono)</h2><ol><li>Descarga la plantilla.</li><li>Entra a drive.google.com o abre la app Google Drive, toca «Nuevo» → «Subir archivo» y elige la plantilla.</li><li>Toca el archivo y elige «Abrir con» → «Hojas de cálculo de Google».</li></ol></div>
 <div class="card"><h2>En iPhone</h2><ol><li>Toca «Descargar mi plantilla». Si se abre una vista previa, toca el botón de compartir (el cuadro con la flecha) y elige «Guardar en Archivos».</li><li>Guárdala en la app Archivos, en una carpeta de tu negocio.</li><li>Ábrela desde Archivos con la app gratis de Excel o súbela a Google Drive.</li></ol></div>
 <div class="card"><h2>En Android</h2><ol><li>Toca «Descargar mi plantilla». Se guarda en «Descargas».</li><li>Ábrela con la app gratis de Excel o de Google Sheets, o súbela a Google Drive.</li></ol></div>
-<a class="btn quiet" id="back" href="../herramienta.html?volver=1">Volver a la guía</a><p class="small">Si esta pestaña no se cierra, ciérrala tú: tu guía sigue abierta en la otra pestaña.</p>
+<a class="btn quiet" id="back" href="../herramienta.html">Volver a la guía</a><p class="small">Si esta pestaña no se cierra, ciérrala tú: tu guía sigue abierta en la otra pestaña.</p>
 </main>
-<script>document.getElementById('back').addEventListener('click',function(e){e.preventDefault();var h=this.href;try{window.close();}catch(x){}setTimeout(function(){location.href=h;},400);});</script>
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/(herramienta|guide)\.html/.test(h))return;e.preventDefault();var u=new URL(h.replace(/[?#].*$/,''),location.href).href;var closed=false;try{if(history.length<=1){window.close();closed=true;}}catch(x){}setTimeout(function(){location.href=u;},closed?350:0);});})();</script>
 </body></html>

@@ -177,7 +177,7 @@ footer.pg{border-top:1px solid var(--line);padding-top:18px}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="brand" href="index.html"><span aria-hidden="true" class="mark">✓</span>Broom to Business <span class="tag">RESOURCES</span></a><nav aria-label="Navigation" class="toplinks"><a href="index.html">← Extra resources</a><a href="../guide.html">Back to the guide</a></nav></div></header>
+<header class="top"><div class="topin"><a class="brand" href="index.html"><span class="mark" aria-hidden="true" style="background:none;padding:0"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#eaf2e9"/><path d="M24 50 V78 H76 V50" fill="none" stroke="#17634e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 54 L50 22 L84 54" fill="none" stroke="#17634e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 -2) rotate(22 50 72)"><path d="M50 30 V56" stroke="#78501b" stroke-width="6" stroke-linecap="round"/><rect x="44" y="54" width="12" height="6" rx="1.5" fill="#78501b"/><path d="M44.5 61 H55.5 L62 75 H38 Z" fill="#78501b" stroke="#78501b" stroke-width="1.5" stroke-linejoin="round"/><path d="M47 64 L44.5 74 M50 64 V74 M53 64 L55.5 74" stroke="#eaf2e9" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>Broom to Business <span class="tag">RESOURCES</span></a><nav aria-label="Navigation" class="toplinks"><a href="index.html">← Extra resources</a><a href="../guide.html">Back to the guide</a></nav></div></header>
 <main>
 <p class="eyebrow">RESOURCES · FINDING CLIENTS</p>
 <h1>Your Google Business Profile</h1>
@@ -297,7 +297,5 @@ footer.pg{border-top:1px solid var(--line);padding-top:18px}
  };
 })();
 </script>
-<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/(herramienta|guide)\.html(#.*)?$/.test(h))return;
-if(history.length<=1){e.preventDefault();window.close();setTimeout(function(){location.href=a.href;},300);return;}
-if(document.referrer&&/(herramienta|guide)\.html/.test(document.referrer)){e.preventDefault();history.back();}});})();</script></body>
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(!/(herramienta|guide)\.html/.test(h))return;e.preventDefault();var u=new URL(h.replace(/[?#].*$/,''),location.href).href;var closed=false;try{if(history.length<=1){window.close();closed=true;}}catch(x){}setTimeout(function(){location.href=u;},closed?350:0);});})();</script></body>
 </html>
