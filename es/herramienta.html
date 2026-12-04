@@ -4846,6 +4846,7 @@ b3Action=function(action,arg=''){
 
 
 
+
 <!--LLFIX-START--><script>window.LLFIX_LANG='es';</script><script>/* llfix: ayudas, flujo de decisión, listas sin contradicciones, dominios, cuenta personal, enlaces en pestaña nueva */
 (function(){
 'use strict';
@@ -5141,8 +5142,8 @@ const X=ES?{
  sendSpanish:'Enviarla en español',
  share:'Enviar cotización',shareSms:'Enviar por mensaje de texto',shareMail:'Enviar por correo',shareNote:'Se abre la app de tu teléfono con el mensaje listo. Revísalo antes de enviarlo. Si no se abre, usa «Copiar».',shareSubject:n=>`Cotización de ${n}`,
  calcHome:n=>`La casa${n?' de '+n:''}`,calcHomeNote:'Para cambiar estos datos, vuelve a la cotización y toca «Editar».',useThis:'Usar este precio',adjust:'Ajustarlo',more:'Más ajustes · tu pago, gastos del mes y transporte',supIdk:v=>`No sé · usar ${v} (estimado)`,helpIdk:'No sé · trabajo sin ayuda',
- saved12:(p,s)=>`Guardaste tu precio: ${p} para «${s}».`,nextSvc:s=>`Calcular el precio de «${s}»`,go13:'Ir al paso 13 · Preparar cotizaciones',
- svcOk:s=>`Listo: guardaste «${s}». Lo usamos en tus precios y cotizaciones.`,addSvc:'Agregar otro servicio',go12:'Ir al paso 12 · Calcular mi precio',
+ saved12:(p,s)=>`Guardaste tu precio: ${p} para «${s}».`,nextSvc:s=>`Calcular el precio de «${s}»`,go13:'Cuando quieras preparar una cotización, ábrela en el paso 13 · Preparar cotizaciones, en la lista de pasos.',
+ svcOk:s=>`Listo: guardaste «${s}». Lo usamos en tus precios y cotizaciones.`,addSvc:'Agregar otro servicio',go12:'Cuando quieras calcular tu precio, ábrelo en el paso 12 · Calcular mi precio, en la lista de pasos.',
  dashFirstH:'Agrega a tu primer cliente',dashFirstP:'Cuando alguien te pida precio, anótalo. Te decimos qué sigue en cada etapa.',dashAdd:'+ Agregar un cliente nuevo',dashMoreH:'Todo al día.',dashMoreP:'¿Quieres conseguir otro cliente? Pide reseñas y recomendaciones a quienes ya atendiste.',dashMore:'Pedir reseñas y recomendaciones',dashQuote:'+ Nueva cotización',dashJob:'Registrar un trabajo',dashTpl:'Abrir mi plantilla de ingresos y gastos',tpl:'recursos/plantilla.html',
  foot:'Tu progreso se guarda solo en este dispositivo y en este navegador. Si borras los datos del navegador, se pierde.',legal:'Información general, no es asesoría legal, fiscal, de seguros ni de inmigración. Si tienes preguntas sobre cómo tu situación migratoria afecta tu negocio, consulta a un abogado de inmigración o a una organización acreditada.',
  bkH:'Respaldo de mi progreso',bkP:'Guarda una copia en un archivo de vez en cuando. Para seguir en otro aparato, envíate el archivo y tócale «Cargar mi progreso» allá.',bkSave:'Guardar mi progreso',bkLoad:'Cargar mi progreso',bkHow:'¿Cómo funciona?',bkReset:'Borrar todo y empezar la guía otra vez',
@@ -5178,8 +5179,8 @@ const X=ES?{
  sendSpanish:'Send it in Spanish',
  share:'Send estimate',shareSms:'Send by text message',shareMail:'Send by email',shareNote:'Your phone’s app opens with the message ready. Check it before you send it. If it doesn’t open, use “Copy.”',shareSubject:n=>`Estimate from ${n}`,
  calcHome:n=>n?`${n}’s home`:'The home',calcHomeNote:'To change these details, go back to the estimate and tap “Edit.”',useThis:'Use this price',adjust:'Adjust it',more:'More settings · your pay, monthly costs and travel',supIdk:v=>`I don’t know · use ${v} (estimate)`,helpIdk:'I don’t know · I work without help',
- saved12:(p,s)=>`You saved your price: ${p} for “${s}.”`,nextSvc:s=>`Work out the price for “${s}”`,go13:'Go to step 13 · Get estimates ready',
- svcOk:s=>`Done: you saved “${s}.” We use it in your prices and estimates.`,addSvc:'Add another service',go12:'Go to step 12 · Work out my price',
+ saved12:(p,s)=>`You saved your price: ${p} for “${s}.”`,nextSvc:s=>`Work out the price for “${s}”`,go13:'When you want to prepare an estimate, open it in step 13 · Get estimates ready, in the list of steps.',
+ svcOk:s=>`Done: you saved “${s}.” We use it in your prices and estimates.`,addSvc:'Add another service',go12:'When you want to work out your price, open it in step 12 · Work out my price, in the list of steps.',
  dashFirstH:'Add your first client',dashFirstP:'When someone asks you for a price, write them down. We show you what comes next at each stage.',dashAdd:'+ Add a new client',dashMoreH:'All caught up.',dashMoreP:'Want to get another client? Ask the people you already helped for reviews and referrals.',dashMore:'Ask for reviews and referrals',dashQuote:'+ New estimate',dashJob:'Log a job',dashTpl:'Open my income and expense template',tpl:'resources/records-template.html',
  foot:'Your progress is saved only on this device and in this browser. If you clear your browser data, it’s lost.',legal:'General information, not legal, tax, insurance or immigration advice. If you have questions about how your immigration situation affects your business, talk to an immigration attorney or an accredited organization.',
  bkH:'Back up my progress',bkP:'Save a copy to a file once in a while. To keep going on another device, send yourself the file and tap “Load my progress” there.',bkSave:'Save my progress',bkLoad:'Load my progress',bkHow:'How does it work?',bkReset:'Erase everything and start the guide over',
@@ -5465,12 +5466,12 @@ function barSync(d,r){const u=d.querySelector('#g2-suggest [data-b3="g2usePrice"
 function pricingNext(d){if(st()!=='pricing'||d.querySelector('#price-price')||d.querySelector('.ll-ok12'))return;let f={};try{f=form('pricing');}catch(e){}const s=selectedService();if(!s||!f.saved||!(Number(f.price)>0))return;
  const pbs=W().pricingByService||{};const next=(W().services||[]).find(x=>x.id!==s.id&&!(pbs[x.id]&&pbs[x.id].saved&&Number(pbs[x.id].price)>0));
  const box=document.createElement('section');box.className='g1-card ll-ok ll-ok12';box.setAttribute('role','status');
- d.querySelectorAll('.llfix-saved').forEach(x=>x.remove());box.innerHTML=`<p>✓ ${X.saved12(MO(f.price),E(SN(s)))}</p><div class="actions">${next?`<button type="button" class="btn" data-ll="nextSvc" data-arg="${E(next.id)}">${X.nextSvc(E(SN(next)))}</button>`:''}<button type="button" class="btn primary" data-ll="goStep" data-arg="quotes">${X.go13}</button></div>`;
+ d.querySelectorAll('.llfix-saved').forEach(x=>x.remove());box.innerHTML=`<p>✓ ${X.saved12(MO(f.price),E(SN(s)))}</p><div class="actions">${next?`<button type="button" class="btn" data-ll="nextSvc" data-arg="${E(next.id)}">${X.nextSvc(E(SN(next)))}</button>`:''}<p class="muted" style="margin:8px 0 0">${X.go13}</p></div>`;
  const b=d.querySelector('.dialogbody');b&&b.prepend(box);}
 /* paso 11: confirmar y quedarse */
 let svcMsg='';
 function servicesOk(d){if(st()!=='services'||!svcMsg||d.querySelector('.ll-ok11'))return;const box=document.createElement('section');box.className='g1-card ll-ok ll-ok11';box.setAttribute('role','status');
- box.innerHTML=`<p>✓ ${X.svcOk(E(svcMsg))}</p><div class="actions"><button type="button" class="btn" data-ll="newSvc">${X.addSvc}</button><button type="button" class="btn primary" data-ll="goStep" data-arg="pricing">${X.go12}</button></div>`;
+ box.innerHTML=`<p>✓ ${X.svcOk(E(svcMsg))}</p><div class="actions"><button type="button" class="btn" data-ll="newSvc">${X.addSvc}</button><p class="muted" style="margin:8px 0 0">${X.go12}</p></div>`;
  const b=d.querySelector('.dialogbody');b&&b.prepend(box);box.scrollIntoView({block:'start'});}
 /* ---------- reglas para completar pasos ---------- */
 const oldB2=b2Status;
@@ -6094,6 +6095,7 @@ const css=`
 .l7-hero{position:relative;display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center}
 .l7-hero .btn{grid-column:1/-1}
 .l7-hero-art,.ll-hero svg.l7-hero-art{width:104px!important;height:88px!important;max-width:none!important;flex:none}
+.footer .l7-copy{flex:1 0 100%;margin:10px 0 0;font-size:12px;color:var(--muted,#52675f);line-height:1.45}
 .l7-congrats{font-weight:800;font-size:18px;margin:8px 0 4px}
 .l7-white{background:#fff!important;color:var(--green,#17634e)!important;border-color:#fff!important;font-weight:800}
 .l7-begin{display:block;text-decoration:none;color:var(--green,#17634e);font-weight:750}
@@ -6125,8 +6127,41 @@ const MARK=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50
 function brand(){const mk=document.querySelector('.brand .mark');if(mk&&!mk.classList.contains('l7-mark')){mk.classList.add('l7-mark');mk.innerHTML=MARK;}}
 function navActive(){const n=document.querySelector('nav.nav');if(!n)return;const a=n.querySelector('.active');if(a&&n.dataset.l7a!==a.textContent){n.dataset.l7a=a.textContent;const r=a.getBoundingClientRect(),rn=n.getBoundingClientRect();if(r.left<rn.left||r.right>rn.right)n.scrollLeft+=r.left-rn.left-8;}}
 
+
+const COPY=ES?('© 2026 Limpieza Lista. Solo para uso personal del comprador. No se permite revender, compartir ni volver a empaquetar esta guía.'):('© 2026 Broom to Business. For the buyer\'s personal use only. Reselling, sharing, or repackaging this guide is not allowed.');
+function copy7(){
+ if(typeof footer==='function'&&!footer.__l7){const _f=footer;footer=function(){const h=_f.apply(this,arguments);return h.includes('l7-copy')?h:h.replace('</footer>',`<p class="l7-copy">${COPY}</p></footer>`);};footer.__l7=1;}
+ document.querySelectorAll('footer.footer').forEach(f=>{if(!f.querySelector('.l7-copy')){const p=document.createElement('p');p.className='l7-copy';p.textContent=COPY;f.appendChild(p);}});
+}
+function jumpText(lab){
+ const s=lab.replace(/\s+/g,' ').trim();
+ let m=s.match(/^(?:Ir al paso|Go to step|Volver al paso|Back to step)\s+(\d+)\s*(?:·\s*)?(.*)$/i);
+ if(m){const n=m[1],rest=(m[2]||'').replace(/\s*\((optional|opcional)\)\s*$/i,'').trim();
+  const bit=rest?` · ${rest}`:'';
+  return ES?(`Lo encuentras en el paso ${n}${bit}, en la lista de pasos.`):(`You’ll find this in step ${n}${bit}, in the list of steps.`);}
+ if(/Ver cotizaciones\s*·\s*paso\s*17/i.test(s))return 'Las cotizaciones están en el paso 17, en la lista de pasos.';
+ if(/View estimates\s*·\s*step\s*17/i.test(s))return 'Estimates are in step 17, in the list of steps.';
+ if(/^Ir a Mi primer cliente/i.test(s))return 'Los trabajos están en el paso 16 · Mis clientes, en la lista de pasos.';
+ if(/^Go to My first client/i.test(s))return 'Jobs are in step 16 · My clients, in the list of steps.';
+ if(/^Ir al plan de clientes/i.test(s))return 'El plan de clientes está en el paso 15, en la lista de pasos.';
+ if(/^Go to the client plan/i.test(s))return 'The client plan is in step 15, in the list of steps.';
+ if(/abre el paso 9/i.test(s))return 'Los ingresos y gastos se anotan en el paso 9, en la lista de pasos.';
+ if(/opens step 9/i.test(s))return 'Income and expenses are logged in step 9, in the list of steps.';
+ return null;
+}
+function jumps7(){
+ document.querySelectorAll('button, a.btn').forEach(b=>{
+  if(b.dataset.l7jump)return;
+  const lab=(b.textContent||'').replace(/\s+/g,' ').trim();
+  const txt=jumpText(lab);
+  if(!txt)return;
+  const p=document.createElement('p');p.className='muted l7-jump';p.textContent=txt;
+  b.dataset.l7jump='1';b.replaceWith(p);
+ });
+}
+
 let busy=false;
-function run7(){if(busy)return;busy=true;try{style7();brand();navActive();const m=document.getElementById('main');if(m){dash(m);profileSum(m);}texts7();const d=dlg();if(d&&d.open){step11(d);step17(d);if(d.querySelector('[data-g1radio^="g2r|"]'))revSection(d);}}catch(e){console.warn('ll7',e);}finally{busy=false;}}
+function run7(){if(busy)return;busy=true;try{style7();brand();navActive();copy7();jumps7();const m=document.getElementById('main');if(m){dash(m);profileSum(m);}texts7();const d=dlg();if(d&&d.open){step11(d);step17(d);if(d.querySelector('[data-g1radio^="g2r|"]'))revSection(d);}}catch(e){console.warn('ll7',e);}finally{busy=false;}}
 new MutationObserver(()=>{if(!busy)requestAnimationFrame(run7);}).observe(document.body,{childList:true,subtree:true});
 window.LL7={priceNext,show,months,run:run7,Y,isOpen,get busy(){return busy;}};
 run7();

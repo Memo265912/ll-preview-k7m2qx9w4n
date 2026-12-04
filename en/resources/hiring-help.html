@@ -381,11 +381,17 @@ footer.pg{max-width:none;margin:0;background:#0f2d26;color:#a9c4b6;border:0;padd
 <label>Homes per week with a helper<input class="f" id="c_help" inputmode="numeric" min="0" step="1" type="number" value="8"/></label>
 <label>Helper’s hourly pay (USD)<input class="f" id="c_rate" inputmode="decimal" min="0" step="0.5" type="number" value="18"/></label>
 <label>Helper’s hours per home<input class="f" id="c_hrs" inputmode="decimal" min="0" step="0.5" type="number" value="3"/></label>
+<label style="grid-column:1/-1">Who brings the supplies?
+<small>This changes what you keep under “With a helper” and “Pass the work on.”</small>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-weight:500">
+<label class="cb" style="font-weight:500"><input type="radio" name="c_who" value="me" checked/> I bring them</label>
+<label class="cb" style="font-weight:500"><input type="radio" name="c_who" value="other"/> My helper or the person who cleans brings them</label>
+</div></label>
 <label>Homes you pass to someone else per week<small>On top of the ones you clean yourself.</small><input class="f" id="c_pass" inputmode="numeric" min="0" step="1" type="number" value="3"/></label>
 <label>What you keep from each home you pass on (%)<small>Many people use 20%. You agree on it together.</small><input class="f" id="c_pct" inputmode="decimal" min="0" max="100" step="1" type="number" value="20"/></label>
 </div>
 <div aria-live="polite" id="c_out"></div>
-<p class="small muted">This is an estimate. A month counts as 4.3 weeks. Under “Pass the work on,” the other person brings their own supplies for the homes they clean; if you supply them, add that to your costs. If your helper is an employee, there are also payroll taxes and insurance (see sections 2 and 3).</p>
+<p class="small muted">This is an estimate. A month counts as 4.3 weeks. If you bring the supplies, they’re subtracted for every home, including the ones someone else cleans. If they bring them, they’re subtracted only for the homes you clean yourself. If your helper is an employee, there are also payroll taxes and insurance (see sections 2 and 3).</p>
 <p class="h7-warn"><b>It only pays off if the extra clients really exist.</b> If you don’t have them yet, find them first, then look for help.</p>
 </div>
 <p>Minimum wage and other pay rules change by state and city. See: <a href="https://www.dol.gov/agencies/whd/minimum-wage/state" rel="noopener noreferrer" target="_blank">U.S. Department of Labor: minimum wage by state</a> (it’s a table; find your state and look at the minimum wage column).</p>
@@ -502,16 +508,16 @@ We are an equal opportunity employer.</div>
   L.r.forEach(function(lab,i){h+='<tr'+(i===5?' class="h7-k"':'')+'><td>'+lab+'</td>'+rows.map(function(r){return '<td>'+(i===0?Math.round(r[0]):m(r[i]))+'</td>';}).join('')+'</tr>';});
   return h+'</tbody></table>';}
  function upd(){
-  var P=v('c_price'),pp=v('c_prod')||0,S=v('c_solo'),H=v('c_help'),rt=v('c_rate')||0,hh=v('c_hrs')||0,N=v('c_pass')||0,pc=v('c_pct');if(pc===null)pc=20;pc=Math.min(pc,100)/100;
+  var P=v('c_price'),pp=v('c_prod')||0,S=v('c_solo'),H=v('c_help'),rt=v('c_rate')||0,hh=v('c_hrs')||0,N=v('c_pass')||0,pc=v('c_pct');if(pc===null)pc=20;pc=Math.min(pc,100)/100;var me=(document.querySelector('input[name="c_who"]:checked')||{value:'me'}).value!=='other';
   var out=$('c_out');if(P===null||S===null||H===null){out.textContent=L.fill;return;}
-  var a={h:S,inc:S*P,prod:S*pp,help:0,pass:0},b={h:H,inc:H*P,prod:H*pp,help:H*hh*rt,pass:0},c={h:S+N,inc:(S+N)*P,prod:S*pp,help:0,pass:N*P*(1-pc)};
+  var a={h:S,inc:S*P,prod:S*pp,help:0,pass:0},b={h:H,inc:H*P,prod:(me?H:0)*pp,help:H*hh*rt,pass:0},c={h:S+N,inc:(S+N)*P,prod:(me?S+N:S)*pp,help:0,pass:N*P*(1-pc)};
   [a,b,c].forEach(function(x){x.keep=x.inc-x.prod-x.help-x.pass;});
-  var M=4.3,d=[(b.keep-a.keep)*M,(c.keep-a.keep)*M],lines=[];
+  var M=4.3,rnd=function(x){return Math.round(x);},d=[rnd(b.keep*M)-rnd(a.keep*M),rnd(c.keep*M)-rnd(a.keep*M)],lines=[];
   var any=false;d.forEach(function(x,i){if(x>=1){any=true;lines.push('<p>'+L.more(L.names[i],m(x))+'</p>');}else if(x<=-1)lines.push('<p>'+L.less(L.names[i],m(-x))+'</p>');});
   if(!any)lines=['<p>'+L.none+'</p>'];
   out.innerHTML=tbl(L.w,1,[a,b,c])+tbl(L.m,M,[a,b,c])+'<div class="h7-diff">'+lines.join('')+'</div>';
  }
- ['c_price','c_prod','c_solo','c_help','c_rate','c_hrs','c_pass','c_pct'].forEach(function(i){$(i).addEventListener('input',upd);});upd();
+ ['c_price','c_prod','c_solo','c_help','c_rate','c_hrs','c_pass','c_pct'].forEach(function(i){$(i).addEventListener('input',upd);});document.querySelectorAll('input[name="c_who"]').forEach(function(i){i.addEventListener('change',upd);});upd();
  window.__h7=upd;
 })();
 
