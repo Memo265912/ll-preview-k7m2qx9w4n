@@ -43,6 +43,27 @@
 <style>.where{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}.where li a{display:block;padding:11px 14px;border:1px solid #cfdccf;border-radius:10px;background:#fff;color:var(--green);font-weight:700;text-decoration:none;min-height:44px;overflow-wrap:anywhere}.where li a:hover{background:var(--mint)}.where li a small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}</style>
 <style id="prueba">[data-action="tests"],#testDialog [data-sample]{display:none!important}</style>
 <meta name="limpieza-lista-version" content="prueba-20261120">
+
+<style id="ll-b9-phone">
+/* ll-b9: phone tap targets and stacked action buttons */
+.close{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.filters button{min-height:44px;padding:9px 13px}
+.l7-fchip{min-height:44px;padding:10px 13px}
+details>summary{min-height:44px;display:flex;align-items:center}
+.xfer-more summary{min-height:44px}
+.btn.quiet.g2-change{min-height:44px;padding:8px 4px;display:inline-flex;align-items:center}
+@media(max-width:600px){
+  .dialogbody .actions,
+  .dialogfoot .actions,
+  .actions{flex-direction:column;align-items:stretch}
+  .dialogbody .actions>.btn,
+  .dialogfoot .actions>.btn,
+  .actions>.btn{flex:1 1 auto;width:100%;max-width:100%}
+  .connected{grid-template-columns:1fr}
+  .v5-summary li:has(>.btn){grid-template-columns:1fr}
+  .v5-summary li>.btn{width:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
@@ -6238,4 +6259,22 @@ try{store();}catch(e){}document.addEventListener('click',e=>{const a=e.target.cl
 window.LL7LOGO={saved,svg,iconSvg,pdf,screen,store,IC,COL};
 })();
 </script><!--LLFIX-END-->
+
+<script>
+(function(){const s=document.createElement('style');s.id='ll-b9-phone-runtime';s.textContent=`
+.close{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.filters button{min-height:44px;min-width:44px;padding:9px 13px}
+.l7-fchip{min-height:44px;padding:10px 13px}
+details>summary,details>summary.ll-pipe2,.ll-pipe2 summary{min-height:44px;display:flex;align-items:center}
+.xfer-more summary{min-height:44px}
+.btn.quiet.g2-change{min-height:44px!important;padding:8px 4px!important;display:inline-flex;align-items:center}
+@media(max-width:600px){
+  .dialogbody .actions,.dialogfoot .actions,.actions{flex-direction:column;align-items:stretch}
+  .dialogbody .actions>.btn,.dialogfoot .actions>.btn,.actions>.btn{flex:1 1 auto;width:100%;max-width:100%}
+  .connected{grid-template-columns:1fr}
+  .v5-summary li:has(>.btn){grid-template-columns:1fr}
+  .v5-summary li>.btn{width:100%}
+}
+`;document.head.appendChild(s);})();
+</script>
 </body></html>

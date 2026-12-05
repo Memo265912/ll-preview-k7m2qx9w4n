@@ -295,7 +295,12 @@ body[data-view="es"] #bEs,body[data-view="en"] #bEn,body[data-view="both"] #bBot
 footer.pg{max-width:none;margin:0;background:#0f2d26;color:#a9c4b6;border:0;padding:26px 18px 32px;text-align:center;font-size:.84rem;line-height:1.6}
 .pill{background:var(--tint2);color:var(--accd)}
 }
-/*v6-end*/</style>
+/*v6-end*/
+/* ll-b9: phone tap targets and table overflow */
+.toplinks a, header nav a, nav.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.btn, button.btn, .btn.small, .btn.print, .btn.quiet{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+@media(max-width:600px){.nowrap{white-space:normal;overflow-wrap:anywhere}}
+</style>
 <style id="hire7">
 .h7-in{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
 @media(max-width:520px){.h7-in{grid-template-columns:1fr}}

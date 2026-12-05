@@ -218,6 +218,11 @@ footer.pg{border-top:1px solid var(--line);padding-top:18px}
  .fill{border:1px dashed #b07d12}
 }
 iframe.tpl{display:block;width:100%;max-width:680px;margin:0 auto;border:0;background:transparent;min-height:400px}
+
+/* ll-b9: phone tap targets and table overflow */
+.toplinks a, header nav a, nav.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.btn, button.btn, .btn.small, .btn.print, .btn.quiet{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+@media(max-width:600px){.nowrap{white-space:normal;overflow-wrap:anywhere}}
 </style>
 </head>
 <body >

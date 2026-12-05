@@ -321,7 +321,12 @@ body[data-view="es"] #bEs,body[data-view="en"] #bEn,body[data-view="both"] #bBot
 footer.pg{max-width:none;margin:0;background:#0f2d26;color:#a9c4b6;border:0;padding:26px 18px 32px;text-align:center;font-size:.84rem;line-height:1.6}
 .pill{background:var(--tint2);color:var(--accd)}
 }
-/*v6-end*/</style>
+/*v6-end*/
+/* ll-b9: phone tap targets and table overflow */
+.toplinks a, header nav a, nav.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.btn, button.btn, .btn.small, .btn.print, .btn.quiet{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+@media(max-width:600px){.nowrap{white-space:normal;overflow-wrap:anywhere}}
+</style>
 </head>
 <body >
 <header class="top"><div class="topin"><a class="brand" href="index.html"><span class="mark" aria-hidden="true" style="background:none;padding:0"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#eaf2e9"/><path d="M24 50 V78 H76 V50" fill="none" stroke="#17634e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 54 L50 22 L84 54" fill="none" stroke="#17634e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 -2) rotate(22 50 72)"><path d="M50 30 V56" stroke="#78501b" stroke-width="6" stroke-linecap="round"/><rect x="44" y="54" width="12" height="6" rx="1.5" fill="#78501b"/><path d="M44.5 61 H55.5 L62 75 H38 Z" fill="#78501b" stroke="#78501b" stroke-width="1.5" stroke-linejoin="round"/><path d="M47 64 L44.5 74 M50 64 V74 M53 64 L55.5 74" stroke="#eaf2e9" stroke-width="1.6" stroke-linecap="round"/></g></svg></span>Limpieza Lista <span class="tag">RECURSOS</span></a><nav class="toplinks" aria-label="Navegación"><a href="../herramienta.html">Volver a la guía</a><a href="index.html">Recursos extra</a><button class="btn print" type="button" data-print="">Imprimir / Guardar PDF</button></nav></div></header>
