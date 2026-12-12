@@ -553,6 +553,16 @@
       @media (min-width: 900px) { body { padding-bottom: 0; } }
 
 
+      /* hero persuasive copy + value anchor (Dec 11, 2026) */
+      .hero .sub + .sub { margin-top: 14px; }
+      .hero .hero-promise { color: var(--ink); }
+      .hero-benefits { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-width: 36em; }
+      .hero-benefits li { position: relative; padding-left: 28px; font-size: 1.02rem; color: var(--ink-2); line-height: 1.5; }
+      .hero-benefits li::before { content: ""; position: absolute; left: 0; top: .38em; width: 17px; height: 17px; border-radius: 50%; background: #e3efe4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M4 12.5l5.2 5L20 6.5' stroke='%231c6a4a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+      .hero-benefits li strong { color: var(--ink); }
+      .value-anchor { margin: 14px auto 0; max-width: 30em; font-weight: 700; color: var(--brand); }
+      .price-buy .value-anchor.light { margin: 12px 0 14px; color: #eaf4e6; font-size: .98rem; line-height: 1.45; }
+      @media (max-width: 559px) { .hero-benefits li { font-size: .97rem; } }
 </style>
   </head>
   <body>
@@ -576,8 +586,17 @@
         <div class="wrap hero-grid">
           <div>
             <span class="kicker">Guía interactiva en español · 18 pasos</span>
-            <h1>Empieza tu propio negocio de limpieza y aprende <em>cuánto cobrar</em>, con o sin experiencia.</h1>
-            <p class="sub">Ya limpies para otros o nunca lo hayas hecho, deja de adivinar precios. Limpieza Lista te lleva paso a paso a tener tus propios clientes, con un precio claro desde el primer trabajo — en cualquier estado de Estados Unidos.</p>
+            <h1>Deja de limpiar para otros — o de adivinar precios — y ten tu propio negocio de limpieza listo para arrancar <em>en menos de 14 días</em>.</h1>
+            <p class="sub">Tú ya sabes trabajar duro. Lo que te frena no es limpiar: es el miedo de dar un precio y salir perdiendo, no saber por dónde empezar con los papeles en Estados Unidos (LLC, EIN, permisos, seguro), y no tener idea de cómo conseguir tus primeros clientes sin tirar tu dinero en anuncios o aplicaciones.</p>
+            <p class="sub">Mientras sigues buscando videos sueltos en internet, pasan los meses y sigues en el mismo lugar — o trabajando para alguien que se queda con la mayor parte de tu esfuerzo.</p>
+            <p class="sub hero-promise"><strong>Limpieza Lista te quita esa confusión de encima desde el primer día.</strong> Es tu hoja de ruta completa en tu teléfono, paso a paso y en español, para que arranques como un negocio real y ahorres semanas de prueba y error.</p>
+            <ul class="hero-benefits">
+              <li><strong>Cobra con seguridad desde la primera casa:</strong> nuestra calculadora según tu zona te dice cuánto cobrar y cuánto te queda de verdad, para que nunca regales tu trabajo.</li>
+              <li><strong>Haz los trámites en EE. UU. en el orden correcto:</strong> cómo registrar tu negocio, pedir tu EIN gratis en el IRS, revisar permisos y licencias locales, y evaluar tu seguro — sin pagar de más a intermediarios.</li>
+              <li><strong>Consigue clientes en tu zona sin pagar por contactos:</strong> plan de 7 días y guía completa para aparecer gratis en Google, Nextdoor, Facebook y Yelp (y evitar perder dinero pagando por contactos en aplicaciones).</li>
+              <li><strong>Llega como profesional desde el primer trabajo:</strong> cotizaciones, acuerdo de servicio, volantes, tarjetas, colgadores de puerta y guiones listos para copiar — en español y en inglés para tus clientes.</li>
+              <li><strong>Lleva tu dinero en orden:</strong> plantilla sencilla de ingresos, gastos e impuestos para que sepas exactamente cuánto estás ganando.</li>
+            </ul>
             <div class="cta-block">
               <a class="btn" href="#precio">Empezar mi negocio hoy
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -770,7 +789,7 @@
               </ul>
             </article>
           </div>
-          <p class="route-total"><strong>18 pasos</strong> · a tu ritmo · tu progreso se guarda · funciona también sin internet</p>
+          <p class="route-total"><strong>18 pasos</strong> · a tu ritmo · tu progreso se guarda en línea con tu código</p>
         </div>
       </section>
 
@@ -890,7 +909,7 @@
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Cotizaciones de ejemplo, ES y EN</strong><span>Listas para imprimir, guardar como PDF o enviar por WhatsApp.</span></div></li>
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Contrato de servicio completo</strong><span>Qué se limpia, precio, cancelaciones, llaves y mascotas — en español e inglés.</span></div></li>
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Guía de visita y precio</strong><span>Qué preguntar y qué revisar en la casa antes de dar tu precio, en los dos idiomas.</span></div></li>
-              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Guía de Perfil de Empresa en Google</strong><span>La lista paso a paso para aparecer en las búsquedas locales de tu zona.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Que te encuentren en tu zona</strong><span>Perfiles gratis en Google, Nextdoor, Facebook y Yelp, con descripciones para copiar y pegar, una lista de fotos y un guion para pedir reseñas — sin pagar por contactos en Yelp, Thumbtack ni Angi.</span></div></li>
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Plan y guiones para conseguir clientes</strong><span>Qué decir en la primera llamada, el seguimiento y al pedir una reseña, ES y EN.</span></div></li>
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Volante, tarjeta y colgante para la puerta</strong><span>Plantillas listas para imprimir o editar en Canva, en español e inglés.</span></div></li>
               <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Textos listos para redes sociales</strong><span>Publicaciones que puedes copiar y pegar en Facebook e Instagram.</span></div></li>
@@ -902,6 +921,7 @@
               <p class="t1">La guía + la calculadora + los recursos — 12 componentes en total</p>
               <p class="t2">Todo incluido por un solo pago de $147 USD</p>
               <p class="t3">Sin suscripción · Sin pagos mensuales · Tuyo para siempre</p>
+              <p class="value-anchor">Un solo error de precio o un solo trámite mal hecho cuesta mucho más que esta guía.</p>
               <p style="margin-top:20px"><a class="btn" href="#precio">Empezar mi negocio hoy</a></p>
             </div>
           </div>
@@ -1015,11 +1035,11 @@
             </details>
             <details>
               <summary>¿Cómo recibo la guía después de pagar?</summary>
-              <p>Al completar tu pago en Payhip, recibes <strong>acceso y descarga inmediata</strong> por correo electrónico. Abres el archivo de inicio y sigues los pasos; también trae un modo de práctica con datos de ejemplo para que la pruebes sin poner tus datos.</p>
+              <p>Al completar tu pago en Payhip, recibes por correo electrónico un <strong>PDF de una página y tu código de compra (License Key)</strong>. Abres el PDF, tocas el botón para entrar a tu guía en línea y pegas tu código la primera vez. La guía también trae un modo de práctica con datos de ejemplo para que la pruebes sin poner tus datos.</p>
             </details>
             <details>
               <summary>¿Funciona en mi teléfono?</summary>
-              <p><strong>Sí.</strong> Funciona en el navegador de tu teléfono y de tu computadora, y una vez descargada <strong>también funciona sin internet</strong>. Tu progreso se guarda en el dispositivo que estás usando.</p>
+              <p><strong>Sí.</strong> Funciona en línea en el navegador de tu teléfono o computadora. Al comprar recibes un PDF de una página y tu código de compra (License Key) — tu progreso se guarda en línea con tu código para que puedas continuar en otro dispositivo.</p>
             </details>
             <details>
               <summary>¿Y si no me sirve?</summary>
@@ -1047,14 +1067,15 @@
                 <ul>
                   <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>La guía interactiva de 18 pasos en 4 partes, en español</li>
                   <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Calculadora de precios con cotizaciones en español e inglés</li>
-                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Contrato de servicio completo, guía de visita y precios, y guía de perfil de Google</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Contrato de servicio completo, guía de visita y precios, y la guía «Que te encuentren en tu zona» (Google, Nextdoor, Facebook y Yelp)</li>
                   <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Volante, tarjeta y colgante para la puerta, más textos listos para redes</li>
                   <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plantilla de registros, lista de productos, listas de limpieza y guiones para clientes</li>
-                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Modo de práctica con datos de ejemplo y uso sin internet</li>
+                  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Modo de práctica con datos de ejemplo y acceso en línea con tu código</li>
                 </ul>
               </div>
               <div class="price-buy">
                 <span class="p-label">Pago único · Sin suscripción</span>
+                <p class="value-anchor light">Un solo error de precio o un solo trámite mal hecho cuesta mucho más que esta guía.</p>
                 <div class="p-amount">$147 <span style="font-size:1.4rem">USD</span></div>
                 <p class="p-sub">Acceso inmediato después del pago</p>
                 <a class="btn" href="https://payhip.com/b/c27lL" aria-label="Comprar Limpieza Lista por 147 dólares, pago único">Empezar mi negocio hoy</a>
