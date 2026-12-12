@@ -569,8 +569,24 @@
       .price-buy .value-anchor.light { margin: 12px 0 14px; color: #eaf4e6; font-size: .98rem; line-height: 1.45; }
       @media (max-width: 559px) { .hero-benefits li { font-size: .97rem; } }
 </style>
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1948462033184424');
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', { content_name: 'Broom to Business', content_ids: ['9LkwN'], content_type: 'product', value: 147, currency: 'USD' });
+    </script>
+    <!-- End Meta Pixel Code -->
   </head>
   <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1948462033184424&ev=PageView&noscript=1" alt="" /></noscript>
     <header class="topbar">
       <div class="wrap topbar-in">
         <a class="logo" href="#inicio" aria-label="Broom to Business — top of page">
@@ -1205,6 +1221,14 @@
           btn.classList.remove('is-hidden');
         });
       })();
+    </script>
+    <script>
+      document.addEventListener('click', function (event) {
+        var node = event.target;
+        if (!node || !node.closest) return;
+        if (!node.closest('a[href*="payhip.com/b/"]')) return;
+        if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { content_name: 'Broom to Business', content_ids: ['9LkwN'], content_type: 'product', value: 147, currency: 'USD' }); }
+      });
     </script>
   </body>
 </html>
