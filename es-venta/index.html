@@ -160,19 +160,25 @@
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         box-shadow: var(--shadow); overflow: hidden;
       }
-      .video-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); }
-      .video-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0f291e; }
+      .video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
       .play-badge {
         position: absolute; inset: 0; display: grid; place-items: center;
         background: linear-gradient(180deg, transparent 55%, rgba(10, 35, 24, .45));
+        border: 0; padding: 0; cursor: pointer; width: 100%; height: 100%;
+        transition: opacity .2s ease;
       }
+      .play-badge.is-hidden { opacity: 0; pointer-events: none; }
       .play-circle {
         width: 76px; height: 76px; border-radius: 50%; background: var(--brand);
         display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
         border: 3px solid rgba(255,255,255,.85);
+        transition: transform .2s ease;
       }
+      .play-badge:hover .play-circle,
+      .play-badge:focus-visible .play-circle { transform: scale(1.08); }
       .video-cap { padding: 16px 20px; display: flex; gap: 12px; align-items: baseline; }
-      .video-cap strong { font-size: 1rem; }
+      .video-cap strong { font-size: 1rem; white-space: nowrap; }
       .video-cap span { color: var(--muted); font-size: .92rem; }
       .hero-note { margin-top: 14px; font-size: .9rem; color: var(--muted); text-align: center; }
 
@@ -612,16 +618,19 @@
           <div>
             <figure class="video-card" style="margin:0">
               <div class="video-frame">
-                <img src="assets/demo-poster.webp" alt="Pantalla de inicio de la herramienta Limpieza Lista: «Tu punto de partida», con las opciones para quien trabaja limpiando para otra persona, ya limpia por su cuenta o empieza desde cero." width="1280" height="800" />
-                <div class="play-badge" aria-hidden="true">
-                  <span class="play-circle">
+                <video id="demo-video" controls playsinline preload="metadata" poster="assets/poster-es.webp" width="1280" height="720">
+                  <source src="assets/demo-es-16x9.mp4" type="video/mp4" />
+                  Tu navegador no soporta video HTML5.
+                </video>
+                <button type="button" class="play-badge" id="demo-play-btn" aria-label="Reproducir video demo de 35 segundos">
+                  <span class="play-circle" aria-hidden="true">
                     <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#fff"/></svg>
                   </span>
-                </div>
+                </button>
               </div>
               <figcaption class="video-cap">
-                <strong>Video demo</strong>
-                <span>Mira cómo funciona por dentro, antes de decidir.</span>
+                <strong>Video demo (35 s)</strong>
+                <span>Mira cómo funciona por dentro, sin sonido necesario.</span>
               </figcaption>
             </figure>
             <p class="hero-note">La guía completa está en español. Las cotizaciones, el contrato y los guiones también vienen en inglés, para tus clientes.</p>
@@ -1207,6 +1216,23 @@
             if (opts[0]) opts[0].focus({ preventScroll: true });
           });
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById('demo-play-btn');
+        var video = document.getElementById('demo-video');
+        if (!btn || !video) return;
+        btn.addEventListener('click', function () {
+          btn.classList.add('is-hidden');
+          video.play();
+        });
+        video.addEventListener('play', function () {
+          btn.classList.add('is-hidden');
+        });
+        video.addEventListener('ended', function () {
+          btn.classList.remove('is-hidden');
+        });
       })();
     </script>
   </body>
