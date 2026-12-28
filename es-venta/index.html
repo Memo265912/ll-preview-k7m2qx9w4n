@@ -569,6 +569,61 @@
       .value-anchor { margin: 14px auto 0; max-width: 30em; font-weight: 700; color: var(--brand); }
       .price-buy .value-anchor.light { margin: 12px 0 14px; color: #eaf4e6; font-size: .98rem; line-height: 1.45; }
       @media (max-width: 559px) { .hero-benefits li { font-size: .97rem; } }
+
+      /* hero jump to free guide + lead-magnet opt-in */
+      html { scroll-padding-top: 84px; }
+      #guia-gratis { scroll-margin-top: 88px; }
+      .hero-free-jump {
+        margin: 14px 0 0;
+        font-size: .92rem;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .hero-free-jump a {
+        color: var(--muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      .hero-free-jump a:hover,
+      .hero-free-jump a:focus-visible { color: var(--brand); }
+      .guia-gratis-sec { padding-top: 8px; }
+      .guia-gratis-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 30px 24px; max-width: 720px; margin: 0 auto;
+      }
+      @media (min-width: 720px) { .guia-gratis-card { padding: 40px 44px; } }
+      .guia-gratis-card h2 { font-size: clamp(1.55rem, 4.6vw, 2.15rem); }
+      .guia-gratis-lead {
+        margin: 14px auto 0; max-width: 36em; color: var(--muted); font-size: 1.05rem;
+      }
+      .ml-form-shell {
+        margin: 26px auto 0; max-width: 440px;
+        background: #ffffff; color: #16382a;
+        border: 1px solid #dde5d2; border-radius: 16px;
+        padding: 10px 8px 14px; overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) {
+        .ml-form-shell {
+          background: #ffffff; color: #16382a;
+          border-color: #c5d4c0;
+          box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .55);
+        }
+      }
+      .ml-form-shell .ml-embedded,
+      .ml-form-shell .ml-form-embedContainer,
+      .ml-form-shell .ml-form-embedWrapper {
+        width: 100% !important; max-width: 100% !important;
+      }
+      .ml-form-shell .ml-form-embedContainer { display: block !important; }
+      .ml-form-shell .ml-form-align-center,
+      .ml-form-shell .ml-form-align-default { display: block !important; }
+      @media (max-width: 600px) {
+        .hero-free-jump { margin-top: 12px; font-size: .88rem; }
+        .guia-gratis-card { padding: 26px 18px; }
+        .guia-gratis-lead { font-size: 1rem; }
+        .ml-form-shell { margin-top: 22px; padding: 8px 4px 12px; }
+      }
 </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -626,6 +681,7 @@
               <div class="trust-row">
                 <span style="display:flex;align-items:flex-start;max-width:100%;white-space:normal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-top:.28em"><path d="M4 12.5l5.2 5L20 6.5" stroke="#1c6a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="display:block;min-width:0"><strong>$147 USD, un solo pago</strong>, menos que el precio sugerido de una limpieza regular en el ejemplo de abajo ($160). <span style="display:block">Acceso inmediato · <span style="display:inline;white-space:nowrap">Garantía de 14 días · Sin suscripción</span></span></span></span>
               </div>
+              <p class="hero-free-jump"><a href="#guia-gratis">¿Aún no estás listo? Descarga gratis la guía de los 7 errores al empezar ↓</a></p>
             </div>
           </div>
           <div>
@@ -1075,6 +1131,22 @@
         </div>
       </section>
 
+      <!-- ===== Guía gratis ===== -->
+      <section class="guia-gratis-sec" id="guia-gratis" aria-labelledby="guia-gratis-t">
+        <div class="wrap">
+          <div class="guia-gratis-card">
+            <div class="center">
+              <span class="kicker">Recurso gratis</span>
+              <h2 id="guia-gratis-t">¿Aún no estás listo para la guía completa? Empieza gratis</h2>
+              <p class="guia-gratis-lead">Recibe en tu correo el PDF "7 errores que te cuestan dinero al empezar tu negocio de limpieza en EE. UU." con una autoevaluación rápida de 2 minutos.</p>
+            </div>
+            <div class="ml-form-shell">
+              <div class="ml-embedded" data-form="sydrhR"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== Precio final ===== -->
       <section class="price-sec" id="precio" aria-labelledby="precio-t">
         <div class="wrap">
@@ -1256,5 +1328,11 @@
         if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { content_name: 'Limpieza Lista', content_ids: ['c27lL'], content_type: 'product', value: 147, currency: 'USD' }); }
       });
     </script>
+    <!-- MailerLite Universal -->
+    <script>
+      (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+      ml('account', '2891178');
+    </script>
+    <!-- End MailerLite Universal -->
   </body>
 </html>
