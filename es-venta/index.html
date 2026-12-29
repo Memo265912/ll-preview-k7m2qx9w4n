@@ -1328,6 +1328,35 @@
         if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { content_name: 'Limpieza Lista', content_ids: ['c27lL'], content_type: 'product', value: 147, currency: 'USD' }); }
       });
     </script>
+    <!-- Meta Pixel: successful free-guide signup -->
+    <script>
+      (function () {
+        var root = document.querySelector('#guia-gratis .ml-embedded[data-form="sydrhR"]');
+        if (!root || !('MutationObserver' in window)) return;
+        var tracked = false;
+        var observer = new MutationObserver(check);
+        function check() {
+          if (tracked) return;
+          var success = root.querySelector('.ml-form-successBody.row-success');
+          var form = root.querySelector('.ml-form-embedBody.row-form');
+          if (!success || !form) return;
+          if (window.getComputedStyle(success).display !== 'none' && window.getComputedStyle(form).display === 'none') {
+            tracked = true;
+            observer.disconnect();
+            try {
+              if (typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead', {
+                  content_name: 'Limpieza Lista - 7 errores',
+                  content_category: 'Free guide'
+                });
+              }
+            } catch (e) {}
+          }
+        }
+        observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        check();
+      })();
+    </script>
     <!-- MailerLite Universal -->
     <script>
       (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
